@@ -33,7 +33,7 @@ if ([string]::IsNullOrWhiteSpace($Version)) {
     $Version = if ($suffix) { "$prefix-$suffix" } else { $prefix }
 }
 
-$tmpRoot = Join-Path $env:TEMP ('scimkit-consumer-' + [Guid]::NewGuid().ToString('N'))
+$tmpRoot = Join-Path ([System.IO.Path]::GetTempPath()) ('scimkit-consumer-' + [Guid]::NewGuid().ToString('N'))
 $packageCache = Join-Path $tmpRoot 'nuget-cache'
 New-Item -ItemType Directory -Force -Path $tmpRoot, $packageCache | Out-Null
 $token = 'consumer-token-0123456789'
