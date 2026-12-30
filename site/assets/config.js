@@ -11,9 +11,9 @@
 // scripts/update-legal-hashes.ps1 to refresh termsHash and licenseHash.
 window.SCIMKIT_CONFIG = {
   paddle: {
-    environment: "sandbox", // TEMPORARY SANDBOX TEST - restore "production" after testing
-    clientToken: "test_dd6c1b83a8f2b3ff7694c3f3bae", // Paddle sandbox client-side token
-    priceId: "pri_01mb3pa7tz0q3g5j15hx481hst" // ScimKit Commercial Standard $199/year sandbox price
+    environment: "production", // "sandbox" or "production"
+    clientToken: "live_7ff91de75deba7054ba3b8bed69", // Paddle client-side token (test_... or live_...)
+    priceId: "pri_01mb3kgs3wbn2q7b96nv6pxt6c" // ScimKit Commercial Standard $199/year (Paddle price ID)
   },
   termsVersion: "2026-12-30",
   licenseVersion: "2026-12-30",
