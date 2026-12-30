@@ -1,0 +1,25 @@
+name = "scimkit-license-api-sandbox"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+# Sandbox worker for Paddle Sandbox end-to-end tests. Kept separate from the live worker and live D1.
+routes = [
+  { pattern = "scimkit-api-sandbox.codeblinders.dev", custom_domain = true }
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "scimkit-licenses-sandbox"
+database_id = "84855248-8d8d-480c-8355-e2414b92165f"
+migrations_dir = "migrations"
+
+[vars]
+PADDLE_API_BASE = "https://sandbox-api.paddle.com"
+STANDARD_PRICE_ID = "pri_01mb3pa7tz0q3g5j15hx481hst"
+MAIL_FROM = "ScimKit Sandbox <sales@codeblinders.dev>"
+ADMIN_EMAIL = "sales@codeblinders.dev"
+SUPPORT_EMAIL = "support@codeblinders.dev"
+PUBLIC_SITE_URL = "https://scimkit.codeblinders.dev"
+LICENSE_VERSION = "2026-12-30"
+TERMS_VERSION = "2026-12-30"
