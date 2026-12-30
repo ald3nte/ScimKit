@@ -46,6 +46,16 @@ Repository hardening enabled: secret scanning + push protection, Dependabot aler
 
 Live provider lifecycle evidence for Microsoft Entra ID (Free), Okta (Integrator Free) and Google Workspace (custom SCIM beta) is recorded in [`live-provider-evidence.md`](live-provider-evidence.md). Unverified live items are explicitly marked: Entra ID group provisioning requires P1+, and Okta Push Groups was not exercised live.
 
+## Post-release verification (NuGet and GitHub Release)
+
+- NuGet Trusted Publishing workflow `Publish NuGet packages (Trusted Publishing)` run `52797847191` (environment `nuget-release` approved) completed successfully from tag `v1.0.0` / commit `9c4f0d3d90f6ffb7c6e049fff50c6c4b5a841cef`.
+- All four `.nupkg` and all four `.snupkg` packages were pushed: `ScimKit`, `ScimKit.AspNetCore`, `ScimKit.EntityFrameworkCore`, `ScimKit.Testing` version `1.0.0`.
+- Flat-container v3 and NuGet search now list `1.0.0` for all four IDs. Package pages show the bundled README, icon, dual-license files, repository link and `net10.0`/`net11.0` TFMs.
+- `dotnet nuget verify --all` on packages downloaded from nuget.org confirms `Repository` signature by `CN=NuGet.org Repository by Microsoft` for all four packages.
+- Remote-only fresh consumer pilot (NuGet.config pointing only to nuget.org, isolated package cache): host projects on `net10.0` and `net11.0` restored `ScimKit.AspNetCore 1.0.0` + `ScimKit.EntityFrameworkCore 1.0.0` from nuget.org, built with 0 warnings/errors, created a user via EF Core SQLite and returned `201 Created`.
+- GitHub Release <https://github.com/ald3nte/ScimKit/releases/tag/v1.0.0> published with 9 assets (4 `.nupkg`, 4 `.snupkg`, `SHA256SUMS.txt`) and immutable-release protection enabled.
+- Documentation site and API reference are live at <https://scimkit.codeblinders.dev/> and <https://scimkit.codeblinders.dev/docs/api/>.
+
 ## Known limitations and deferred items
 
 - No `/Bulk`, no custom schema persistence, EF Core supports only documented indexed filter/sort attributes, no bundled migrations, no rate limiting.
