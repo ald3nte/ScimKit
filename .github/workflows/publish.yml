@@ -101,6 +101,9 @@ jobs:
       - name: Verify packages
         shell: pwsh
         run: pwsh -NoProfile -File scripts/verify-packages.ps1 -PackageDirectory artifacts/packages
+      - name: Verify fresh consumer projects from local feed
+        shell: pwsh
+        run: pwsh -NoProfile -File scripts/verify-consumer.ps1 -Dotnet dotnet -PackageDirectory artifacts/packages
       - name: Upload packages for publish job
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -130,11 +133,30 @@ jobs:
       - name: Verify downloaded packages
         shell: pwsh
         run: pwsh -NoProfile -File scripts/verify-packages.ps1 -PackageDirectory artifacts/packages
+      - name: Preflight - ensure all four package versions are unpublished
+        env:
+          VERSION: ${{ needs.resolve.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for id in scimkit scimkit.aspnetcore scimkit.entityframeworkcore scimkit.testing; do
+            url="https://api.nuget.org/v3-flatcontainer/${id}/index.json"
+            status=$(curl -sS -o /tmp/nuget-index.json -w '%{http_code}' "$url")
+            if [ "$status" = "200" ]; then
+              if grep -q "\"${VERSION}\"" /tmp/nuget-index.json; then
+                echo "Package ${id} ${VERSION} is already published; refusing to continue." >&2
+                exit 1
+              fi
+            elif [ "$status" != "404" ]; then
+              echo "Unexpected HTTP ${status} checking ${url}; refusing to continue." >&2
+              exit 1
+            fi
+          done
       - name: NuGet trusted publishing login
         id: nuget-login
         uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
         with:
-          user: ${{ vars.NUGET_USER }}
+          user: ${{ vars.NUGET_USER || 'ald3nte' }}
       - name: Push packages in dependency order
         env:
           NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}

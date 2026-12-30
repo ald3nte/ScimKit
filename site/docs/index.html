@@ -38,6 +38,7 @@
       <a href="security.html">Security &amp; operations</a>
       <a href="testing.html">Testing</a>
       <a href="integrations.html">Provider integrations</a>
+      <a href="api/">API reference</a>
     </aside>
 
     <article class="docs-content">
@@ -56,6 +57,7 @@
         <a class="card" href="security.html"><h3>Security &amp; operations</h3><p>Authentication, isolation, request limits, telemetry, PII masker and a production checklist.</p></a>
         <a class="card" href="testing.html"><h3>Testing</h3><p><code>ScimTestServer</code>, <code>ScimTestClient</code>, scenarios and <code>ScimWebApplicationFactory</code>.</p></a>
         <a class="card" href="integrations.html"><h3>Provider integrations</h3><p>Entra ID, Okta and Google Workspace setup notes and known limitations.</p></a>
+        <a class="card" href="api/"><h3>API reference</h3><p>Generated XML API documentation for <code>ScimKit</code>, <code>ScimKit.AspNetCore</code>, <code>ScimKit.EntityFrameworkCore</code> and <code>ScimKit.Testing</code>.</p></a>
         <a class="card" href="https://github.com/ald3nte/ScimKit/tree/main/samples/ScimKit.MinimalApp"><h3>MinimalApp sample</h3><p>A minimal SQLite-backed host with all three provider tenants and an end-to-end smoke script.</p></a>
       </div>
 
@@ -85,7 +87,7 @@
         <li>No built-in OAuth/OIDC/SAML server, hosted admin UI or .NET Framework support.</li>
         <li>Core + enterprise user extension only; unknown attributes and extension URNs are ignored on write, custom schemas are not persisted/echoed.</li>
         <li>EF Core filters and sorts only the documented indexed attributes; other paths return <code>400 invalidFilter</code>.</li>
-        <li>EF Core is covered by SQLite tests; SQL Server and PostgreSQL are expected to work with an EF Core relational provider but are not yet tested.</li>
+        <li>EF Core is covered by CI tests on SQLite, SQL Server 2022 and PostgreSQL 17; ScimKit ships the EF model, not provider migrations.</li>
         <li>No bundled migrations, rate limiter or background provisioning jobs; host owns TLS, WAF, backups and rate limiting.</li>
         <li>No <code>password</code> changes (<code>changePassword.supported=false</code>); <code>password</code> is never stored or returned.</li>
       </ul>

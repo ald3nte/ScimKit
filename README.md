@@ -108,8 +108,8 @@ using ScimKit.EntityFrameworkCore;
 
 builder.Services.AddDbContext<ScimDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("Scim")));
-    // SQLite is covered by the test matrix. SQL Server / PostgreSQL are expected
-    // to work with an EF Core relational provider, but are not tested yet.
+    // SQLite, SQL Server and PostgreSQL are covered by the CI test matrix.
+    // Other EF Core relational providers can be used with the documented model.
 
 builder.Services.AddScimKit(options =>
 {
@@ -131,7 +131,7 @@ Schema and behavior notes:
 
 - Tables: `ScimUsers`, `ScimGroups`, `ScimGroupMembers`. Keys are composite `(TenantId, Id)`; unique indexes on `(TenantId, UserNameNormalized)` and `(TenantId, DisplayNameNormalized)`.
 - Every store query includes an explicit `TenantId` predicate (no ambient global query filters).
-- Case-insensitive string filters/sorts use pre-normalized columns computed in .NET with `ToLowerInvariant()` (`UserNameNormalized`, `DisplayNameNormalized`, `ExternalIdNormalized`). This keeps Unicode (non-ASCII) filtering correct on SQLite and other providers instead of relying on SQL `LOWER()`/`LIKE` ASCII semantics.
+- Case-insensitive string filters/sorts use pre-normalized columns computed in .NET with `ToLowerInvariant()` (`UserNameNormalized`, `DisplayNameNormalized`, `ExternalIdNormalized`). This keeps Unicode (non-ASCII) filtering correct on SQLite, SQL Server and PostgreSQL instead of relying on SQL `LOWER()`/`LIKE` ASCII semantics. Ordinal `sortBy` ordering uses provider binary collations (`BINARY` on SQLite, `Latin1_General_100_BIN2` on SQL Server, `C` on PostgreSQL).
 - Group membership replacement loads only lightweight member projections (`MemberId`, `MemberType`, `Display`) with `AsNoTracking()` and never attaches the collection to the change tracker. Removals use `ExecuteDeleteAsync`; retained members whose `display`/`type` changed (e.g. after a user rename) are persisted with `ExecuteUpdateAsync`; new members are inserted. Replacing members with an empty list issues one set-based delete without loading IDs.
 - Membership changes and transactional resource deletes run inside `Database.CreateExecutionStrategy()`, so consumers using retry-on-failure execution strategies (for example SQL Server `EnableRetryOnFailure()`) are supported. Each retry starts with `ChangeTracker.Clear()` so entities are reloaded and post-save state is not reused. ScimKit stores expect a scoped per-request `DbContext`; if you reuse one context for unrelated tracked writes around a store call, those tracked entities will be detached by the clear.
 - Preview schema note: if you created a database from an earlier ScimKit preview build, add a migration for the normalized columns (`DisplayNameNormalized`, `ExternalIdNormalized` on `ScimUsers`; `ExternalIdNormalized` on `ScimGroups`) and backfill them with `ToLowerInvariant()` values before relying on case-insensitive filters/sorts.
@@ -211,6 +211,7 @@ For applications that already call `AddScimKit` and `MapScimKit`, `ScimWebApplic
 ## Documentation
 
 - [Documentation website](https://scimkit.codeblinders.dev/) — landing page, quick start and protocol guides (GitHub Pages).
+- [API reference](https://scimkit.codeblinders.dev/docs/api/) — generated XML API documentation for all four packages.
 - [Integration runbooks](https://github.com/ald3nte/ScimKit/tree/main/docs/integrations) — Entra ID, Okta and Google Workspace step-by-step setup.
 - [Architecture Decision Records](https://github.com/ald3nte/ScimKit/tree/main/docs/architecture/adr) — package layout, EF Core store model, filter engine, security, PATCH/ETag, AOT and testing.
 - [Build and operations checklist](https://github.com/ald3nte/ScimKit/blob/main/docs/operations/release-checklist.md) - local verification, packaging and production operation notes.

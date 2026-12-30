@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "docs/docfx.json"
+      - "docs/index.md"
+      - "docs/toc.yml"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -23,11 +26,23 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - name: Build API reference with DocFX
+        run: |
+          set -euo pipefail
+          dotnet tool install docfx --tool-path .docfx-tool --version 2.82.0
+          ./.docfx-tool/docfx docs/docfx.json
+          mkdir -p site/docs/api
+          cp -R artifacts/docs-api/. site/docs/api/
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

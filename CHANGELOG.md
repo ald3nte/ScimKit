@@ -22,10 +22,18 @@ All notable changes to ScimKit are documented here. The format follows Keep a Ch
 ### Fixed
 - Okta SCIM 2.0 Header Auth API token documentation now requires the literal `Bearer ` prefix.
 - EF Core transactional and retry behavior covered for group membership updates and atomic deletes; added regression coverage for concurrency, normalized Unicode filters and package metadata.
+- EF Core `sortBy` ordering now applies provider binary collations so ordinal ordering of normalized attributes matches across SQLite, SQL Server and PostgreSQL.
+
+### Security and release engineering
+- `ScimKitOptions.Tokens` is no longer publicly exposed, bearer tokens are trimmed consistently on configuration, and `MapScimKit` no longer mutates the shared options instance.
+- Added PublicApiAnalyzers with shipped/unshipped API baselines, SourceLink, deterministic symbol packages (`.snupkg`), package validation and NuGet audit policy.
+- CI matrix expanded to Windows/Linux, `net10.0`/`net11.0`, SQL Server 2022 and PostgreSQL 17 provider tests, package content/consumer verification, dependency review, CodeQL and Dependabot.
+- Added `scripts/verify-packages.ps1` and `scripts/verify-consumer.ps1`; verification builds a fresh consumer host against the local package feed on both target frameworks.
 
 ### Known limitations
 - No `/Bulk`, no custom schema persistence, EF Core supports only documented indexed filter/sort attributes, no bundled migrations, no rate limiting.
-- EF Core is tested against SQLite; SQL Server and PostgreSQL are expected to work with an EF Core relational provider but are not yet covered by the test matrix.
+- EF Core is tested against SQLite, SQL Server 2022 and PostgreSQL 17 on `net10.0` and `net11.0` (schema and operations; ScimKit does not ship provider migrations). Other relational providers are not covered by the CI matrix.
+- Entra ID group provisioning (requires Entra ID P1 or higher) and Okta Push Groups were not exercised live; see `docs/operations/live-provider-evidence.md`.
 
 ## [1.0.0-preview.1] - 2026-12-28
 

@@ -8,6 +8,7 @@ obj/
 TestResults/
 BenchmarkDotNet.Artifacts/
 artifacts/
+docs/api/
 .wrangler/
 packages/
 *.nupkg

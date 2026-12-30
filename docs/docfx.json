@@ -1,0 +1,54 @@
+{
+  "metadata": [
+    {
+      "src": [
+        {
+          "src": "../src",
+          "files": [
+            "ScimKit/ScimKit.csproj",
+            "ScimKit.AspNetCore/ScimKit.AspNetCore.csproj",
+            "ScimKit.EntityFrameworkCore/ScimKit.EntityFrameworkCore.csproj",
+            "ScimKit.Testing/ScimKit.Testing.csproj"
+          ],
+          "exclude": [
+            "**/bin/**",
+            "**/obj/**"
+          ]
+        }
+      ],
+      "dest": "api",
+      "properties": {
+        "TargetFramework": "net11.0",
+        "Configuration": "Release"
+      }
+    }
+  ],
+  "build": {
+    "content": [
+      {
+        "files": [
+          "api/**.yml",
+          "api/**.md",
+          "toc.yml",
+          "index.md"
+        ]
+      }
+    ],
+    "dest": "../artifacts/docs-api",
+    "template": [
+      "default",
+      "modern"
+    ],
+    "globalMetadata": {
+      "_appTitle": "ScimKit API reference",
+      "_appFooter": "ScimKit - SCIM 2.0 for ASP.NET Core and EF Core",
+      "_enableSearch": true,
+      "_disableContribution": true
+    },
+    "markdownEngineName": "markdig",
+    "noLangKeyword": false,
+    "keepFileLink": false,
+    "cleanFileCache": true,
+    "disableGitFeatures": true
+  }
+}

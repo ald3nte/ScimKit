@@ -38,6 +38,7 @@
       <a href="security.html">Security &amp; operations</a>
       <a href="testing.html">Testing</a>
       <a href="integrations.html">Provider integrations</a>
+      <a href="api/">API reference</a>
     </aside>
 
     <article class="docs-content">
@@ -76,15 +77,15 @@ app.Run();</code></pre>
       <p>Point an identity provider at <code>https://your-app.example.com/scim/v2</code> and configure a bearer token from the tenant's <code>Tokens</code>. Every request is mapped to the tenant that owns the token; a resource from another tenant is indistinguishable from a missing one (<code>404</code>).</p>
 
       <h2>3. EF Core host</h2>
-      <p>The EF Core package provides <code>ScimDbContext</code>, tenant-isolated stores and an EF filter translator. SQLite is covered by the test matrix; SQL Server and PostgreSQL are expected to work with an EF Core relational provider but are not yet tested.</p>
+      <p>The EF Core package provides <code>ScimDbContext</code>, tenant-isolated stores and an EF filter translator. SQLite, SQL Server and PostgreSQL are covered by the CI test matrix on <code>net10.0</code> and <code>net11.0</code>.</p>
       <pre><code>using Microsoft.EntityFrameworkCore;
 using ScimKit.AspNetCore;
 using ScimKit.EntityFrameworkCore;
 
 builder.Services.AddDbContext&lt;ScimDbContext&gt;(options =&gt;
     options.UseSqlite(builder.Configuration.GetConnectionString("Scim")));
-    // SQL Server / PostgreSQL are expected to work with an EF Core
-    // relational provider, but are not tested yet.
+    // SQLite, SQL Server and PostgreSQL are covered by CI tests.
+    // Other EF Core relational providers can be used with the model.
 
 builder.Services.AddScimKit(options =&gt;
 {
@@ -104,7 +105,7 @@ dotnet ef database update --context ScimDbContext</code></pre>
       <ul>
         <li>Tables: <code>ScimUsers</code>, <code>ScimGroups</code>, <code>ScimGroupMembers</code>. Keys are composite <code>(TenantId, Id)</code>; unique indexes cover normalized <code>UserName</code> and <code>DisplayName</code> per tenant.</li>
         <li>Every store query includes an explicit <code>TenantId</code> predicate; no ambient global query filters are used.</li>
-        <li>Case-insensitive filters/sorts use pre-normalized columns computed with <code>ToLowerInvariant()</code>, so Unicode filtering works consistently on SQLite and other providers.</li>
+        <li>Case-insensitive filters/sorts use pre-normalized columns computed with <code>ToLowerInvariant()</code>, so Unicode filtering works consistently on SQLite, SQL Server and PostgreSQL.</li>
         <li>Group membership changes load lightweight projections and use <code>ExecuteDeleteAsync</code> / <code>ExecuteUpdateAsync</code>; transactional operations run inside <code>Database.CreateExecutionStrategy()</code> and clear the change tracker per retry attempt.</li>
         <li>Deleting a user or group also cleans up group memberships in the same transaction through <code>IScimAtomicStore</code> when using the built-in stores.</li>
         <li><code>DataJson</code> stores the canonical SCIM resource; indexed columns are authoritative and overlaid on reads.</li>
@@ -119,7 +120,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\smoke-minimal-app.ps
       <p>The sample ships with public loopback-only demo tokens. For a live integration, generate random tokens (at least 16 characters) in <code>appsettings.Local.json</code> or environment variables; the sample fails fast if demo tokens are combined with forwarded headers or a non-loopback URL.</p>
 
       <div class="callout">
-        <strong>Next:</strong> choose a provider setup in <a href="integrations.html">Provider integrations</a>, review <a href="security.html">Security &amp; operations</a>, or check <a href="endpoints.html">Endpoints &amp; protocol</a>.
+        <strong>Next:</strong> choose a provider setup in <a href="integrations.html">Provider integrations</a>
+      <a href="api/">API reference</a>, review <a href="security.html">Security &amp; operations</a>, or check <a href="endpoints.html">Endpoints &amp; protocol</a>.
       </div>
     </article>
   </div>

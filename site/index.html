@@ -65,7 +65,7 @@ dotnet add package ScimKit.Testing --prerelease</code></pre>
         <div class="card">
           <span class="badge">net10.0 · net11.0</span>
           <h3><code>ScimKit.EntityFrameworkCore</code></h3>
-          <p><code>ScimDbContext</code> model, tenant-isolated stores, EF filter translator and set-based group membership updates inside transactions. SQLite is tested; SQL Server/PostgreSQL are expected but untested.</p>
+          <p><code>ScimDbContext</code> model, tenant-isolated stores, EF filter translator and set-based group membership updates inside transactions. Tested on SQLite, SQL Server 2022 and PostgreSQL 17.</p>
         </div>
         <div class="card">
           <span class="badge">net10.0 · net11.0</span>
@@ -101,15 +101,15 @@ app.MapScimKit(); // default base path: /scim/v2
 app.Run();</code></pre>
         </div>
         <div>
-          <h3>EF Core host (SQLite tested)</h3>
+          <h3>EF Core host (SQLite, SQL Server, PostgreSQL)</h3>
           <pre><code>using Microsoft.EntityFrameworkCore;
 using ScimKit.AspNetCore;
 using ScimKit.EntityFrameworkCore;
 
 builder.Services.AddDbContext&lt;ScimDbContext&gt;(options =&gt;
     options.UseSqlite(builder.Configuration.GetConnectionString("Scim")));
-    // SQL Server / PostgreSQL are expected to work with an
-    // EF Core relational provider, but are not tested yet.
+    // SQLite, SQL Server and PostgreSQL are covered by CI tests.
+    // Other EF Core relational providers can be used with the model.
 
 builder.Services.AddScimKit(options =&gt;
 {
