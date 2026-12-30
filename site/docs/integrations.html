@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Provider integrations — ScimKit</title>
+  <meta name="description" content="Connect ScimKit to Microsoft Entra ID, Okta and Google Workspace: endpoints, bearer token formats, mappings and known limitations.">
+  <link rel="canonical" href="https://scimkit.codeblinders.dev/docs/integrations.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Provider integrations — ScimKit">
+  <meta property="og:description" content="Entra ID, Okta and Google Workspace provisioning setup for ScimKit.">
+  <meta property="og:url" content="https://scimkit.codeblinders.dev/docs/integrations.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="32" height="32">ScimKit</a>
+    <nav aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="index.html" aria-current="page">Docs</a>
+      <a href="integrations.html" aria-current="page">Integrations</a>
+      <a href="https://github.com/ald3nte/ScimKit">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap docs-layout">
+    <aside class="docs-sidebar" aria-label="Documentation">
+      <h2>Documentation</h2>
+      <a href="index.html">Overview</a>
+      <a href="quickstart.html">Quick start</a>
+      <a href="endpoints.html">Endpoints &amp; protocol</a>
+      <a href="security.html">Security &amp; operations</a>
+      <a href="testing.html">Testing</a>
+      <a href="integrations.html" aria-current="page">Provider integrations</a>
+    </aside>
+
+    <article class="docs-content">
+      <p class="eyebrow">Integrations</p>
+      <h1>Entra ID, Okta and Google Workspace</h1>
+      <p class="lead">All three providers talk to the same base URL (<code>https://&lt;host&gt;/scim/v2</code>) and a tenant bearer token. The differences are in token formatting, app setup and provider-specific provisioning behavior.</p>
+
+      <div class="callout">Full step-by-step runbooks are in the repository (in Polish): <a href="https://github.com/ald3nte/ScimKit/blob/main/docs/integrations/entra-id.md">Entra ID</a>, <a href="https://github.com/ald3nte/ScimKit/blob/main/docs/integrations/okta.md">Okta</a>, <a href="https://github.com/ald3nte/ScimKit/blob/main/docs/integrations/google-workspace.md">Google Workspace</a>. The notes below summarize the key technical details in English.</div>
+
+      <h2>Microsoft Entra ID</h2>
+      <h3>Setup</h3>
+      <ol>
+        <li>In the Entra admin center, go to <strong>Enterprise applications</strong> → <strong>New application</strong> → <strong>Create your own application</strong>, and choose a non-gallery integration.</li>
+        <li>Open <strong>Provisioning</strong> and configure <strong>Tenant URL</strong> / <strong>Address URL</strong> as <code>https://&lt;host&gt;/scim/v2</code>.</li>
+        <li>Set <strong>Secret Token</strong> to the tenant's raw bearer token — <strong>without</strong> a <code>Bearer </code> prefix. Entra adds the header itself.</li>
+        <li>Run <strong>Test Connection</strong>, then create the configuration and assign users under <strong>Users and groups</strong>.</li>
+      </ol>
+      <h3>Behavior and limitations</h3>
+      <ul>
+        <li>User provisioning works with Entra ID Free; <strong>group provisioning and provisioning logs require Entra ID P1 or higher</strong>. On Free, assigning groups is blocked by the plan restriction.</li>
+        <li>Map <code>userName</code> as the matching attribute; ScimKit accepts Entra-style PATCH payloads, including string <code>"True"</code>/<code>"False"</code> for <code>active</code> and multiple <code>members</code> shapes.</li>
+        <li>New provisioning wizard: if the Base/Address URL changes after the configuration is created, re-enter the Secret Token, otherwise Test Connection fails with <code>Invalid bearer token</code> / <code>401</code>.</li>
+        <li>Use <strong>Provision on demand</strong> for quick verification of create/update/deactivate instead of waiting for the sync cycle.</li>
+      </ul>
+
+      <h2>Okta</h2>
+      <h3>Setup</h3>
+      <ol>
+        <li>Add the <strong>SCIM 2.0 Test App (Header Auth)</strong> from the App Catalog (or use a custom SCIM integration in the classic engine).</li>
+        <li>In <strong>Provisioning</strong>, set the connector base URL to <code>https://&lt;host&gt;/scim/v2</code> and choose <code>userName</code> as the unique identifier field if prompted.</li>
+        <li>Enable <strong>Create Users</strong>, <strong>Update User Attributes</strong> and <strong>Deactivate Users</strong> as needed.</li>
+        <li>For <strong>API Token</strong>, enter literally <code>Bearer &lt;tenant-token&gt;</code> — a raw token without the <code>Bearer </code> prefix returns <code>401</code> because Okta sends the field value unchanged as <code>Authorization</code>.</li>
+        <li>Run <strong>Test API Credentials</strong> and enable provisioning to the app.</li>
+      </ol>
+      <h3>Behavior and limitations</h3>
+      <ul>
+        <li>Okta's SCIM 2.0 header-auth test app uses lowercase PATCH operations and boolean <code>active</code> values; ScimKit supports both.</li>
+        <li>Optional <strong>Push Groups</strong> requires unique group <code>displayName</code> per tenant and uses <code>GET /Groups?excludedAttributes=members</code> plus PATCH on <code>members</code>.</li>
+        <li>Deleting a user removes group memberships in the same transaction (group ETag changes).</li>
+      </ul>
+
+      <h2>Google Workspace (custom SCIM profiles, beta)</h2>
+      <div class="callout warn"><strong>Beta feature:</strong> availability of custom SCIM profiles varies by tenant and is not guaranteed. First set up a custom SAML app and check whether <strong>Autoprovisioning</strong> is available in the Admin console. If it is not visible, the integration cannot be enabled yet; use the simulated Google scenario in tests instead.</div>
+      <h3>Setup</h3>
+      <ol>
+        <li>Prepare a Google Workspace / Cloud Identity account with your own domain and a custom SAML app enabled for at least one user.</li>
+        <li>In the SAML app, open <strong>Autoprovisioning</strong> (Polish console: “Automatyczna obsługa administracyjna BETA”).</li>
+        <li>Use the raw tenant bearer token (no <code>Bearer </code> prefix) as the <strong>Access token</strong>; Google adds the <code>Authorization: Bearer ...</code> header itself.</li>
+        <li>Set the endpoint URL to <code>https://&lt;host&gt;/scim/v2</code>. Google performs discovery through <code>GET /Schemas</code>, which requires authentication in ScimKit.</li>
+        <li>Run <strong>Test Connection</strong>. Google creates a temporary user with <code>POST /Users</code> (must return <code>201</code>), updates it, then deletes it.</li>
+      </ol>
+      <h3>Behavior and limitations</h3>
+      <ul>
+        <li><strong>POST must return 201</strong> for Test Connection; if it returns anything else, Google skips update/delete and the test fails. A leftover duplicate user returning <code>409</code> must be cleaned up before retrying.</li>
+        <li>Google sends update via PATCH with a PUT fallback; both are supported.</li>
+        <li>Suspend maps to <code>PATCH/PUT active=false</code>; hard delete uses <code>DELETE /Users/{id}</code> and may be delayed by the retention setting chosen in Google (for example 24h/1d/7d/21d). Do not expect immediate deletion.</li>
+        <li>Group scope in Google only filters which users are provisioned; Google does not send group membership changes through SCIM in this integration. Endpoints <code>/Groups</code> exist in ScimKit but are not used by Google here.</li>
+        <li>Live verification (one tenant, 2026-12) confirmed discovery, create/update/suspend and the Test Connection flow. Availability in other tenants is still not guaranteed.</li>
+      </ul>
+
+      <h2>Common operational tasks</h2>
+      <ul class="checks">
+        <li>Use a fresh SQLite database for each live test; <code>EnsureCreated</code> does not migrate an existing schema.</li>
+        <li>Expose the local host through an HTTPS tunnel and enable forwarded headers only for that test. Do not combine demo tokens with forwarded headers or non-loopback URLs; the sample fails fast.</li>
+        <li>Rotate tenant tokens after testing: add the new token alongside the old one in <code>Tokens</code>, update the provider, then remove the old value.</li>
+        <li>Clean up test users/groups in both the provider and your local database, and remove local secret files from the repository.</li>
+      </ul>
+    </article>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 ScimKit contributors. ScimKit is an independent project, not affiliated with Microsoft, Entra ID, Okta or Google.</p>
+    <div class="links">
+      <a href="https://github.com/ald3nte/ScimKit">GitHub</a>
+      <a href="https://github.com/ald3nte/ScimKit/blob/main/README.md">README</a>
+      <a href="https://github.com/ald3nte/ScimKit/blob/main/LICENSE">License</a>
+      <a href="https://github.com/ald3nte/ScimKit/issues">Issues</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

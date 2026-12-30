@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing — ScimKit</title>
+  <meta name="description" content="Use ScimTestServer, ScimTestClient, provider scenarios and ScimWebApplicationFactory to test ScimKit integrations.">
+  <link rel="canonical" href="https://scimkit.codeblinders.dev/docs/testing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Testing — ScimKit">
+  <meta property="og:description" content="Test harness and ready-made provisioning scenarios for ScimKit.">
+  <meta property="og:url" content="https://scimkit.codeblinders.dev/docs/testing.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="32" height="32">ScimKit</a>
+    <nav aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="index.html" aria-current="page">Docs</a>
+      <a href="integrations.html">Integrations</a>
+      <a href="https://github.com/ald3nte/ScimKit">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap docs-layout">
+    <aside class="docs-sidebar" aria-label="Documentation">
+      <h2>Documentation</h2>
+      <a href="index.html">Overview</a>
+      <a href="quickstart.html">Quick start</a>
+      <a href="endpoints.html">Endpoints &amp; protocol</a>
+      <a href="security.html">Security &amp; operations</a>
+      <a href="testing.html" aria-current="page">Testing</a>
+      <a href="integrations.html">Provider integrations</a>
+    </aside>
+
+    <article class="docs-content">
+      <p class="eyebrow">Testing</p>
+      <h1>Test provisioning without external accounts</h1>
+      <p class="lead"><code>ScimKit.Testing</code> provides an in-memory store, an isolated test server, a typed client, provider lifecycle scenarios and a helper for applications that already call <code>AddScimKit</code>/<code>MapScimKit</code>.</p>
+
+      <h2>ScimTestServer and ScimTestClient</h2>
+      <pre><code>using ScimKit.Testing;
+
+await using var server = await ScimTestServer.CreateAsync();
+var client = server.CreateClient(); // test-tenant / test-token-0123456789
+
+var result = await ScimScenarioRunner.RunEntraIdUserLifecycleAsync(client);
+Assert.True(result.Passed, result.ToString());</code></pre>
+      <p>A second tenant is available via <code>server.CreateClient(ScimTestServer.OtherTenantId)</code>. <code>ScimTestClient</code> never throws on 4xx/5xx: it returns <code>ScimResponse&lt;T&gt;</code> with <code>StatusCode</code>, <code>Resource</code>, <code>Error</code>, <code>ETag</code>, <code>Location</code>, <code>RawBody</code> and <code>ContentType</code>. Use <code>SendRawAsync</code> for invalid payloads or content types.</p>
+
+      <h2>Ready-made scenarios</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Scenario</th><th>What it exercises</th></tr></thead>
+          <tbody>
+            <tr><td><code>RunEntraIdUserLifecycleAsync</code></td><td>Entra-style create, filter, PATCH (including string <code>active</code>), PUT and cleanup.</td></tr>
+            <tr><td><code>RunEntraIdGroupMembershipAsync</code></td><td>Group creation, member hydration, membership changes and user deletion cleanup.</td></tr>
+            <tr><td><code>RunOktaUserLifecycleAsync</code></td><td>Okta-style lowercase PATCH ops, active updates and lifecycle flow.</td></tr>
+            <tr><td><code>RunOktaGroupLifecycleAsync</code></td><td>Okta-compatible group member payloads and Push Group-style updates.</td></tr>
+            <tr><td><code>RunGoogleWorkspaceUserLifecycleAsync</code></td><td>Discovery via <code>/Schemas</code>, create, duplicate <code>409</code> cleanup/retry, suspend, PUT fallback, delete and no automatic group membership.</td></tr>
+            <tr><td><code>RunTenantIsolationAsync</code></td><td>Cross-tenant visibility checks: same user name across tenants, foreign IDs return <code>404</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Testing an existing ASP.NET Core app</h2>
+      <p>For applications that already call <code>AddScimKit</code> and <code>MapScimKit</code>, <code>ScimWebApplicationFactory&lt;TEntryPoint&gt;</code> registers the in-memory store and default test tenants and exposes <code>CreateScimClient()</code>.</p>
+
+      <h2>MinimalApp smoke test</h2>
+      <p>The repository includes a local smoke script that runs the minimal SQLite host against all three tenants with random tokens and no external accounts:</p>
+      <pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File scripts\smoke-minimal-app.ps1</code></pre>
+      <p>It covers authentication failures, tenant isolation, CRUD and lifecycle behavior for Entra/Okta/Google profiles, forwarded headers, the demo-token loopback guard, configuration precedence and group cleanup. The current suite passes 188 checks.</p>
+
+      <div class="callout">More details and the sample host are in the <a href="https://github.com/ald3nte/ScimKit/tree/main/samples/ScimKit.MinimalApp">MinimalApp README</a>.</div>
+    </article>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 ScimKit contributors. ScimKit is an independent project, not affiliated with Microsoft, Entra ID, Okta or Google.</p>
+    <div class="links">
+      <a href="https://github.com/ald3nte/ScimKit">GitHub</a>
+      <a href="https://github.com/ald3nte/ScimKit/blob/main/README.md">README</a>
+      <a href="https://github.com/ald3nte/ScimKit/blob/main/LICENSE">License</a>
+      <a href="https://github.com/ald3nte/ScimKit/issues">Issues</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

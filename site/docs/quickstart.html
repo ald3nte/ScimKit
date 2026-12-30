@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick start — ScimKit</title>
+  <meta name="description" content="Install ScimKit, configure tenants, choose InMemory or EF Core stores, and run a minimal SCIM 2.0 host in ASP.NET Core.">
+  <link rel="canonical" href="https://scimkit.codeblinders.dev/docs/quickstart.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Quick start — ScimKit">
+  <meta property="og:description" content="Add SCIM 2.0 provisioning to an ASP.NET Core app with ScimKit.">
+  <meta property="og:url" content="https://scimkit.codeblinders.dev/docs/quickstart.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="32" height="32">ScimKit</a>
+    <nav aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="index.html" aria-current="page">Docs</a>
+      <a href="integrations.html">Integrations</a>
+      <a href="https://github.com/ald3nte/ScimKit">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap docs-layout">
+    <aside class="docs-sidebar" aria-label="Documentation">
+      <h2>Documentation</h2>
+      <a href="index.html">Overview</a>
+      <a href="quickstart.html" aria-current="page">Quick start</a>
+      <a href="endpoints.html">Endpoints &amp; protocol</a>
+      <a href="security.html">Security &amp; operations</a>
+      <a href="testing.html">Testing</a>
+      <a href="integrations.html">Provider integrations</a>
+    </aside>
+
+    <article class="docs-content">
+      <p class="eyebrow">Quick start</p>
+      <h1>Add ScimKit to your ASP.NET Core app</h1>
+      <p class="lead">ScimKit runs in-process. You register tenants, choose a store, map the endpoints, and point your identity provider at <code>https://your-app.example.com/scim/v2</code>.</p>
+
+      <h2>1. Add the packages</h2>
+      <p>Install the packages your app needs. <code>ScimKit</code> is pulled in transitively by the host packages.</p>
+      <pre><code>dotnet add package ScimKit.AspNetCore --prerelease
+dotnet add package ScimKit.EntityFrameworkCore --prerelease   # optional: EF Core stores
+dotnet add package ScimKit.Testing --prerelease              # optional: tests</code></pre>
+
+      <div class="callout warn"><strong>Preview:</strong> <code>1.0.0-preview.1</code> is a pre-release; public APIs may change before <code>1.0.0</code>. .NET 8 and .NET 9 are not supported; target <code>net10.0</code> or <code>net11.0</code>.</div>
+
+      <h2>2. In-memory host</h2>
+      <p>Good for prototypes and tests. Configure at least one tenant and at least one bearer token per tenant.</p>
+      <pre><code>using ScimKit.AspNetCore;
+using ScimKit.Testing;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddScimKit(options =&gt;
+{
+    // Multiple tokens per tenant allow zero-downtime rotation.
+    options.AddTenant("acme", "current-bearer-token-0123456789", "previous-bearer-token-0123456789");
+    options.AddTenant("globex", "globex-bearer-token-0123456789");
+});
+
+builder.Services.AddScimKitInMemoryStores();
+
+var app = builder.Build();
+app.MapScimKit(); // default base path: /scim/v2
+app.Run();</code></pre>
+
+      <p>Point an identity provider at <code>https://your-app.example.com/scim/v2</code> and configure a bearer token from the tenant's <code>Tokens</code>. Every request is mapped to the tenant that owns the token; a resource from another tenant is indistinguishable from a missing one (<code>404</code>).</p>
+
+      <h2>3. EF Core host</h2>
+      <p>The EF Core package provides <code>ScimDbContext</code>, tenant-isolated stores and an EF filter translator. SQLite is covered by the test matrix; SQL Server and PostgreSQL are expected to work with an EF Core relational provider but are not yet tested.</p>
+      <pre><code>using Microsoft.EntityFrameworkCore;
+using ScimKit.AspNetCore;
+using ScimKit.EntityFrameworkCore;
+
+builder.Services.AddDbContext&lt;ScimDbContext&gt;(options =&gt;
+    options.UseSqlite(builder.Configuration.GetConnectionString("Scim")));
+    // SQL Server / PostgreSQL are expected to work with an EF Core
+    // relational provider, but are not tested yet.
+
+builder.Services.AddScimKit(options =&gt;
+{
+    options.AddTenant("acme", "current-bearer-token-0123456789");
+});
+builder.Services.AddScimKitEntityFrameworkCore&lt;ScimDbContext&gt;();
+
+var app = builder.Build();
+app.MapScimKit();
+app.Run();</code></pre>
+
+      <p>Create the schema with EF Core migrations in your application (ScimKit ships the model, not provider-specific migrations):</p>
+      <pre><code>dotnet ef migrations add InitialScim --context ScimDbContext
+dotnet ef database update --context ScimDbContext</code></pre>
+
+      <h3>EF Core behavior notes</h3>
+      <ul>
+        <li>Tables: <code>ScimUsers</code>, <code>ScimGroups</code>, <code>ScimGroupMembers</code>. Keys are composite <code>(TenantId, Id)</code>; unique indexes cover normalized <code>UserName</code> and <code>DisplayName</code> per tenant.</li>
+        <li>Every store query includes an explicit <code>TenantId</code> predicate; no ambient global query filters are used.</li>
+        <li>Case-insensitive filters/sorts use pre-normalized columns computed with <code>ToLowerInvariant()</code>, so Unicode filtering works consistently on SQLite and other providers.</li>
+        <li>Group membership changes load lightweight projections and use <code>ExecuteDeleteAsync</code> / <code>ExecuteUpdateAsync</code>; transactional operations run inside <code>Database.CreateExecutionStrategy()</code> and clear the change tracker per retry attempt.</li>
+        <li>Deleting a user or group also cleans up group memberships in the same transaction through <code>IScimAtomicStore</code> when using the built-in stores.</li>
+        <li><code>DataJson</code> stores the canonical SCIM resource; indexed columns are authoritative and overlaid on reads.</li>
+        <li>EF Core does not claim Native AOT compatibility. You can derive from <code>ScimDbContext</code> and call <code>ApplyScimKitModel()</code> from <code>OnModelCreating</code>.</li>
+      </ul>
+
+      <h2>4. Run a complete sample</h2>
+      <p>The repository includes <code>samples/ScimKit.MinimalApp</code>: a minimal SQLite-backed host with Entra ID, Okta and Google Workspace tenants side by side, plus an end-to-end smoke script that needs no external accounts.</p>
+      <pre><code># from the repository root
+.\.dotnet\dotnet.exe run --project samples\ScimKit.MinimalApp\ScimKit.MinimalApp.csproj -f net11.0
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\smoke-minimal-app.ps1</code></pre>
+      <p>The sample ships with public loopback-only demo tokens. For a live integration, generate random tokens (at least 16 characters) in <code>appsettings.Local.json</code> or environment variables; the sample fails fast if demo tokens are combined with forwarded headers or a non-loopback URL.</p>
+
+      <div class="callout">
+        <strong>Next:</strong> choose a provider setup in <a href="integrations.html">Provider integrations</a>, review <a href="security.html">Security &amp; operations</a>, or check <a href="endpoints.html">Endpoints &amp; protocol</a>.
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 ScimKit contributors. ScimKit is an independent project, not affiliated with Microsoft, Entra ID, Okta or Google.</p>
+    <div class="links">
+      <a href="https://github.com/ald3nte/ScimKit">GitHub</a>
+      <a href="https://github.com/ald3nte/ScimKit/blob/main/README.md">README</a>
+      <a href="https://github.com/ald3nte/ScimKit/blob/main/LICENSE">License</a>
+      <a href="https://github.com/ald3nte/ScimKit/issues">Issues</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

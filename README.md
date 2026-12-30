@@ -184,6 +184,7 @@ For applications that already call `AddScimKit` and `MapScimKit`, `ScimWebApplic
 
 ## Documentation
 
+- [Documentation website](https://scimkit.codeblinders.dev/) — landing page, quick start and protocol guides (GitHub Pages).
 - [Integration runbooks](docs/integrations/) — Entra ID, Okta and Google Workspace step-by-step setup.
 - [Architecture Decision Records](docs/architecture/adr/) — package layout, EF Core store model, filter engine, security, PATCH/ETag, AOT and testing.
 - [Build and operations checklist](docs/operations/release-checklist.md) — local verification, packaging and production operation notes.
@@ -204,6 +205,7 @@ scripts/smoke-minimal-app.ps1    Local smoke test for ScimKit.MinimalApp
 docs/architecture/adr/           Architecture Decision Records (ADRs)
 docs/integrations/               Entra ID / Okta / Google Workspace runbooks
 docs/operations/                 Build/operations checklist and benchmark snapshot
+site/                            Static documentation website (GitHub Pages)
 ```
 
 Local development uses the repository-local SDK pinned in `global.json` (`.NET SDK 11.0.101` builds both `net10.0` and `net11.0`):

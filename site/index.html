@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScimKit — SCIM 2.0 Server &amp; Provisioning Toolkit for ASP.NET Core</title>
+  <meta name="description" content="Add RFC 7643/7644 SCIM 2.0 provisioning for Entra ID, Okta and Google Workspace to your .NET SaaS in-process. Multi-tenant auth, PATCH/ETag, EF Core stores and a testing harness.">
+  <link rel="canonical" href="https://scimkit.codeblinders.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ScimKit">
+  <meta property="og:title" content="ScimKit — SCIM 2.0 Server &amp; Provisioning Toolkit for ASP.NET Core">
+  <meta property="og:description" content="Add RFC 7643/7644 SCIM 2.0 provisioning for Entra ID, Okta and Google Workspace to your .NET SaaS in-process.">
+  <meta property="og:url" content="https://scimkit.codeblinders.dev/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="32" height="32">ScimKit</a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="docs/">Docs</a>
+      <a href="docs/integrations.html">Integrations</a>
+      <a href="https://github.com/ald3nte/ScimKit">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">SCIM 2.0 for ASP.NET Core · RFC 7643 / 7644</p>
+      <h1>Add SCIM 2.0 provisioning to your .NET SaaS — in-process.</h1>
+      <p class="lead">ScimKit is a multi-tenant SCIM 2.0 server toolkit for Microsoft Entra ID, Okta and Google Workspace. It runs inside your ASP.NET Core application — no external SCIM service and no extra infrastructure.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="docs/quickstart.html">Quick start</a>
+        <a class="btn" href="docs/">Documentation</a>
+        <a class="btn" href="https://github.com/ald3nte/ScimKit">View on GitHub</a>
+      </div>
+      <p class="small">Status: <strong>1.0.0-preview.1</strong> · pre-release · NuGet publication pending · <code>net10.0</code> / <code>net11.0</code></p>
+      <pre><code>dotnet add package ScimKit.AspNetCore --prerelease
+dotnet add package ScimKit.EntityFrameworkCore --prerelease
+dotnet add package ScimKit.Testing --prerelease</code></pre>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>Four focused packages</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="badge">net10.0 · net11.0</span>
+          <h3><code>ScimKit</code></h3>
+          <p>Core SCIM models, reflection-free JSON, span-based filter parser/evaluator, PATCH engine, attribute projection, ETag helpers, store contracts and PII masker. Zero external dependencies.</p>
+        </div>
+        <div class="card">
+          <span class="badge">net10.0 · net11.0</span>
+          <h3><code>ScimKit.AspNetCore</code></h3>
+          <p>Minimal API endpoints for <code>/Users</code>, <code>/Groups</code> and discovery, multi-tenant bearer authentication, request limits, RFC 7644 error mapping and OpenTelemetry.</p>
+        </div>
+        <div class="card">
+          <span class="badge">net10.0 · net11.0</span>
+          <h3><code>ScimKit.EntityFrameworkCore</code></h3>
+          <p><code>ScimDbContext</code> model, tenant-isolated stores, EF filter translator and set-based group membership updates inside transactions. SQLite is tested; SQL Server/PostgreSQL are expected but untested.</p>
+        </div>
+        <div class="card">
+          <span class="badge">net10.0 · net11.0</span>
+          <h3><code>ScimKit.Testing</code></h3>
+          <p>In-memory store, <code>ScimTestServer</code>, typed <code>ScimTestClient</code>, ready-made Entra ID / Okta / Google Workspace scenarios and <code>ScimWebApplicationFactory&lt;TEntryPoint&gt;</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>From zero to a SCIM endpoint</h2>
+      <div class="grid">
+        <div>
+          <h3>In-memory host (testing and prototypes)</h3>
+          <pre><code>using ScimKit.AspNetCore;
+using ScimKit.Testing;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddScimKit(options =&gt;
+{
+    // Multiple tokens per tenant = zero-downtime rotation.
+    options.AddTenant("acme", "current-bearer-token-0123456789");
+    options.AddTenant("globex", "globex-bearer-token-0123456789");
+});
+
+builder.Services.AddScimKitInMemoryStores();
+
+var app = builder.Build();
+app.MapScimKit(); // default base path: /scim/v2
+app.Run();</code></pre>
+        </div>
+        <div>
+          <h3>EF Core host (SQLite tested)</h3>
+          <pre><code>using Microsoft.EntityFrameworkCore;
+using ScimKit.AspNetCore;
+using ScimKit.EntityFrameworkCore;
+
+builder.Services.AddDbContext&lt;ScimDbContext&gt;(options =&gt;
+    options.UseSqlite(builder.Configuration.GetConnectionString("Scim")));
+    // SQL Server / PostgreSQL are expected to work with an
+    // EF Core relational provider, but are not tested yet.
+
+builder.Services.AddScimKit(options =&gt;
+{
+    options.AddTenant("acme", "current-bearer-token-0123456789");
+});
+builder.Services.AddScimKitEntityFrameworkCore&lt;ScimDbContext&gt;();
+
+var app = builder.Build();
+app.MapScimKit();
+app.Run();</code></pre>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="docs/quickstart.html">Read the full quick start</a>
+        <a class="btn" href="https://github.com/ald3nte/ScimKit/tree/main/samples/ScimKit.MinimalApp">MinimalApp sample</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>Built for real provisioning traffic</h2>
+      <div class="grid">
+        <div class="card"><h3>Standards-first</h3><p>RFC 7643 resources and RFC 7644 protocol: /Users, /Groups, discovery documents, filters, PATCH, ETags and Error envelopes.</p></div>
+        <div class="card"><h3>Multi-tenant by construction</h3><p>Tenant identity comes only from the authenticated bearer token. Cross-tenant IDs are indistinguishable from missing resources (404).</p></div>
+        <div class="card"><h3>Safe token rotation</h3><p>Multiple tokens per tenant, hashed SHA-256 and compared in fixed time. Tokens are never logged or tagged in telemetry.</p></div>
+        <div class="card"><h3>Entra ID / Okta / Google</h3><p>Compatibility handling for provider dialects: case-insensitive PATCH ops, active as string or bool, provider-specific members payloads and Google defaults.</p></div>
+        <div class="card"><h3>PATCH and ETag semantics</h3><p>No-op PATCH does not bump the version, stale If-Match returns 412, PUT/PATCH use optimistic concurrency, and atomic deletes clean group memberships.</p></div>
+        <div class="card"><h3>Privacy-safe telemetry</h3><p>ActivitySource/Meter tags only operation metadata and a hashed tenant ID. Filters, tokens, request bodies and PII are never logged.</p></div>
+        <div class="card"><h3>AOT/trim friendly core</h3><p><code>ScimKit</code> and <code>ScimKit.AspNetCore</code> declare <code>IsAotCompatible=true</code> with reflection-free JSON and request delegates.</p></div>
+        <div class="card"><h3>Test harness included</h3><p><code>ScimTestServer</code> and ready-made scenarios let you exercise Entra, Okta and tenant isolation without external accounts.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Provider integration runbooks</h2>
+      <div class="grid">
+        <a class="card highlight" href="docs/integrations.html">
+          <h3>Microsoft Entra ID</h3>
+          <p>Non-gallery application provisioning, raw bearer token, attribute mappings, group provisioning notes and live verification findings.</p>
+        </a>
+        <a class="card" href="docs/integrations.html">
+          <h3>Okta</h3>
+          <p>SCIM 2.0 Test App (Header Auth), the required <code>Bearer </code> prefix in the API Token field, lifecycle provisioning and Push Groups.</p>
+        </a>
+        <a class="card" href="docs/integrations.html">
+          <h3>Google Workspace (beta)</h3>
+          <p>Custom SCIM profiles gate, raw access token, <code>GET /Schemas</code> discovery, delayed deletes and user-only synchronization.</p>
+        </a>
+      </div>
+      <p class="small mt-2">All provider names and trademarks belong to their respective owners. ScimKit is an independent project and is not affiliated with or endorsed by Microsoft, Okta or Google.</p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>Documentation</h2>
+      <div class="grid">
+        <a class="card" href="docs/quickstart.html"><h3>Quick start</h3><p>Install, configure tenants, choose InMemory or EF Core, and run the MinimalApp sample.</p></a>
+        <a class="card" href="docs/endpoints.html"><h3>Endpoints &amp; protocol</h3><p>Routes, filters, projection, PATCH/ETag behavior, errors and discovery documents.</p></a>
+        <a class="card" href="docs/security.html"><h3>Security &amp; operations</h3><p>Authentication, tenant isolation, limits, telemetry, PII masking and production checklist.</p></a>
+        <a class="card" href="docs/testing.html"><h3>Testing</h3><p>ScimTestServer, typed client, scenario runner and WebApplicationFactory integration.</p></a>
+      </div>
+      <div class="actions">
+        <a class="btn" href="docs/">Open documentation</a>
+        <a class="btn" href="https://github.com/ald3nte/ScimKit/blob/main/CHANGELOG.md">Changelog</a>
+        <a class="btn" href="https://github.com/ald3nte/ScimKit/blob/main/LICENSE">MIT license</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 ScimKit contributors. ScimKit is an independent project, not affiliated with Microsoft, Entra ID, Okta or Google.</p>
+    <div class="links">
+      <a href="https://github.com/ald3nte/ScimKit">GitHub</a>
+      <a href="https://github.com/ald3nte/ScimKit/blob/main/README.md">README</a>
+      <a href="https://github.com/ald3nte/ScimKit/blob/main/LICENSE">License</a>
+      <a href="https://github.com/ald3nte/ScimKit/blob/main/CHANGELOG.md">Changelog</a>
+      <a href="https://github.com/ald3nte/ScimKit/issues">Issues</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

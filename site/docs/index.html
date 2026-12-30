@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation — ScimKit</title>
+  <meta name="description" content="ScimKit documentation: quick start, packages, endpoints, security, testing and Entra ID / Okta / Google Workspace integration guides.">
+  <link rel="canonical" href="https://scimkit.codeblinders.dev/docs/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Documentation — ScimKit">
+  <meta property="og:description" content="Guides for adding SCIM 2.0 provisioning to ASP.NET Core with ScimKit.">
+  <meta property="og:url" content="https://scimkit.codeblinders.dev/docs/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="32" height="32">ScimKit</a>
+    <nav aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="index.html" aria-current="page">Docs</a>
+      <a href="integrations.html">Integrations</a>
+      <a href="https://github.com/ald3nte/ScimKit">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap docs-layout">
+    <aside class="docs-sidebar" aria-label="Documentation">
+      <h2>Documentation</h2>
+      <a href="index.html" aria-current="page">Overview</a>
+      <a href="quickstart.html">Quick start</a>
+      <a href="endpoints.html">Endpoints &amp; protocol</a>
+      <a href="security.html">Security &amp; operations</a>
+      <a href="testing.html">Testing</a>
+      <a href="integrations.html">Provider integrations</a>
+    </aside>
+
+    <article class="docs-content">
+      <p class="eyebrow">Documentation</p>
+      <h1>ScimKit documentation</h1>
+      <p class="lead">Everything needed to add RFC 7643/7644 SCIM 2.0 provisioning to an ASP.NET Core application and connect it to Microsoft Entra ID, Okta or Google Workspace.</p>
+
+      <div class="callout">
+        <strong>Preview status:</strong> the current version is <code>1.0.0-preview.1</code>. Public APIs may change before <code>1.0.0</code>; NuGet publication is pending. Targets <code>net10.0</code> and <code>net11.0</code>; .NET 8 and .NET 9 are not supported.
+      </div>
+
+      <h2>Start here</h2>
+      <div class="grid">
+        <a class="card highlight" href="quickstart.html"><h3>Quick start</h3><p>Add the packages, configure tenants, choose InMemory or EF Core, and run the sample host.</p></a>
+        <a class="card" href="endpoints.html"><h3>Endpoints &amp; protocol</h3><p>CRUD, discovery, filters, projection, PATCH/ETag rules, errors and <code>/Bulk</code> behavior.</p></a>
+        <a class="card" href="security.html"><h3>Security &amp; operations</h3><p>Authentication, isolation, request limits, telemetry, PII masker and a production checklist.</p></a>
+        <a class="card" href="testing.html"><h3>Testing</h3><p><code>ScimTestServer</code>, <code>ScimTestClient</code>, scenarios and <code>ScimWebApplicationFactory</code>.</p></a>
+        <a class="card" href="integrations.html"><h3>Provider integrations</h3><p>Entra ID, Okta and Google Workspace setup notes and known limitations.</p></a>
+        <a class="card" href="https://github.com/ald3nte/ScimKit/tree/main/samples/ScimKit.MinimalApp"><h3>MinimalApp sample</h3><p>A minimal SQLite-backed host with all three provider tenants and an end-to-end smoke script.</p></a>
+      </div>
+
+      <h2>Packages</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Package</th><th>Purpose</th><th>TFMs</th></tr></thead>
+          <tbody>
+            <tr><td><code>ScimKit</code></td><td>Core models, JSON, filter parser/evaluator, PATCH engine, projection, ETags, store contracts, telemetry primitives, PII masker.</td><td><code>net10.0</code>, <code>net11.0</code></td></tr>
+            <tr><td><code>ScimKit.AspNetCore</code></td><td>Minimal API endpoints, multi-tenant bearer auth, limits, error mapping and OpenTelemetry.</td><td><code>net10.0</code>, <code>net11.0</code></td></tr>
+            <tr><td><code>ScimKit.EntityFrameworkCore</code></td><td><code>ScimDbContext</code>, tenant-isolated stores, EF filter translator and transactional membership updates.</td><td><code>net10.0</code>, <code>net11.0</code></td></tr>
+            <tr><td><code>ScimKit.Testing</code></td><td>In-memory store, test host, typed client, provider scenarios and WebApplicationFactory helper.</td><td><code>net10.0</code>, <code>net11.0</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Architecture at a glance</h2>
+      <ol class="steps">
+        <li><h3>Authentication and tenant resolution</h3><p>The <code>ScimBearer</code> scheme validates tokens against configured tenants and sets the tenant context. Cross-tenant resources are invisible.</p></li>
+        <li><h3>HTTP endpoints and protocol rules</h3><p><code>MapScimKit()</code> maps Users, Groups and discovery endpoints under <code>/scim/v2</code> with request size, JSON depth, filter and PATCH limits.</p></li>
+        <li><h3>Services and stores</h3><p>Services normalize inputs and enforce RFC semantics. InMemory and EF Core stores implement the store contracts; custom stores can be plugged in.</p></li>
+      </ol>
+
+      <h2>Known limitations (v1.0)</h2>
+      <ul>
+        <li>No <code>/Bulk</code> endpoint: it advertises <code>bulk.supported=false</code> and returns <code>501</code>.</li>
+        <li>No built-in OAuth/OIDC/SAML server, hosted admin UI or .NET Framework support.</li>
+        <li>Core + enterprise user extension only; unknown attributes and extension URNs are ignored on write, custom schemas are not persisted/echoed.</li>
+        <li>EF Core filters and sorts only the documented indexed attributes; other paths return <code>400 invalidFilter</code>.</li>
+        <li>EF Core is covered by SQLite tests; SQL Server and PostgreSQL are expected to work with an EF Core relational provider but are not yet tested.</li>
+        <li>No bundled migrations, rate limiter or background provisioning jobs; host owns TLS, WAF, backups and rate limiting.</li>
+        <li>No <code>password</code> changes (<code>changePassword.supported=false</code>); <code>password</code> is never stored or returned.</li>
+      </ul>
+
+      <h2>Source, license and support</h2>
+      <ul>
+        <li><a href="https://github.com/ald3nte/ScimKit">GitHub repository</a></li>
+        <li><a href="https://github.com/ald3nte/ScimKit/blob/main/README.md">README</a></li>
+        <li><a href="https://github.com/ald3nte/ScimKit/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/ald3nte/ScimKit/blob/main/LICENSE">MIT license</a></li>
+        <li><a href="https://github.com/ald3nte/ScimKit/issues">Issues</a></li>
+      </ul>
+    </article>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 ScimKit contributors. ScimKit is an independent project, not affiliated with Microsoft, Entra ID, Okta or Google.</p>
+    <div class="links">
+      <a href="https://github.com/ald3nte/ScimKit">GitHub</a>
+      <a href="https://github.com/ald3nte/ScimKit/blob/main/README.md">README</a>
+      <a href="https://github.com/ald3nte/ScimKit/blob/main/LICENSE">License</a>
+      <a href="https://github.com/ald3nte/ScimKit/issues">Issues</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

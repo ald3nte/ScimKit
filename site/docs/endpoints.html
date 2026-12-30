@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Endpoints &amp; protocol — ScimKit</title>
+  <meta name="description" content="ScimKit SCIM 2.0 endpoints, discovery, filters, projection, PATCH/ETag semantics, errors and /Bulk behavior.">
+  <link rel="canonical" href="https://scimkit.codeblinders.dev/docs/endpoints.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Endpoints &amp; protocol — ScimKit">
+  <meta property="og:description" content="SCIM 2.0 routes, filters, PATCH, ETags and discovery in ScimKit.">
+  <meta property="og:url" content="https://scimkit.codeblinders.dev/docs/endpoints.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="32" height="32">ScimKit</a>
+    <nav aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="index.html" aria-current="page">Docs</a>
+      <a href="integrations.html">Integrations</a>
+      <a href="https://github.com/ald3nte/ScimKit">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap docs-layout">
+    <aside class="docs-sidebar" aria-label="Documentation">
+      <h2>Documentation</h2>
+      <a href="index.html">Overview</a>
+      <a href="quickstart.html">Quick start</a>
+      <a href="endpoints.html" aria-current="page">Endpoints &amp; protocol</a>
+      <a href="security.html">Security &amp; operations</a>
+      <a href="testing.html">Testing</a>
+      <a href="integrations.html">Provider integrations</a>
+    </aside>
+
+    <article class="docs-content">
+      <p class="eyebrow">Protocol reference</p>
+      <h1>Endpoints &amp; SCIM behavior</h1>
+      <p class="lead">The default base path is <code>/scim/v2</code>. Responses use <code>application/scim+json; charset=utf-8</code>; errors use the RFC 7644 <code>Error</code> envelope and never echo request values.</p>
+
+      <h2>Routes</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Method</th><th>Path</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td><code>GET/POST</code></td><td><code>/Users</code></td><td>List with <code>filter</code>, <code>startIndex</code>, <code>count</code>, <code>sortBy</code>, <code>sortOrder</code>, <code>attributes</code>, <code>excludedAttributes</code>; create returns <code>201</code>, <code>Location</code> and <code>ETag</code>.</td></tr>
+            <tr><td><code>GET/PUT/PATCH/DELETE</code></td><td><code>/Users/{id}</code></td><td>ETag, <code>If-Match</code>, <code>If-None-Match</code>; <code>password</code> is never stored or returned.</td></tr>
+            <tr><td><code>GET/POST</code></td><td><code>/Groups</code></td><td>Same list/create semantics as Users.</td></tr>
+            <tr><td><code>GET/PUT/PATCH/DELETE</code></td><td><code>/Groups/{id}</code></td><td>Members are validated in the same tenant and hydrated with <code>display</code>, <code>type</code> and <code>$ref</code>.</td></tr>
+            <tr><td><code>GET</code></td><td><code>/ServiceProviderConfig</code>, <code>/ResourceTypes</code>, <code>/ResourceTypes/{id}</code>, <code>/Schemas</code>, <code>/Schemas/{id}</code></td><td>RFC 7644 discovery; authentication is required.</td></tr>
+            <tr><td>any</td><td><code>/Bulk</code></td><td>Returns <code>501</code>; <code>bulk.supported=false</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Filters and sorting</h2>
+      <p>The parser implements RFC 7644 §3.4.2.2 over <code>ReadOnlySpan&lt;char&gt;</code> without regular expressions. Default hard limits: 4096 characters, depth 16, 128 AST nodes and 512 tokens. String comparisons are case-insensitive.</p>
+      <ul>
+        <li><code>ne</code> is true only when the attribute exists and no value equals the literal.</li>
+        <li>Absent attributes compare false; <code>not</code> negates the whole expression.</li>
+        <li><code>valuePath</code> filters (for example <code>emails[type eq "work" and value ew "@example.com"]</code>) are supported by the in-memory evaluator.</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Store</th><th>Filtered and sortable attributes</th></tr></thead>
+          <tbody>
+            <tr><td>In-memory (<code>ScimKit.Testing</code>)</td><td>All core User/Group attributes, enterprise extension, multi-valued <code>valuePath</code> filters and <code>meta.*</code>.</td></tr>
+            <tr><td>EF Core (<code>ScimKit.EntityFrameworkCore</code>)</td><td><strong>User:</strong> <code>id</code>, <code>externalId</code>, <code>userName</code>, <code>displayName</code>, <code>active</code>, <code>meta.created</code>, <code>meta.lastModified</code>. <strong>Group:</strong> <code>id</code>, <code>externalId</code>, <code>displayName</code>, <code>meta.created</code>, <code>meta.lastModified</code>. Other paths return <code>400 invalidFilter</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>EF Core supports <code>eq/ne/co/sw/ew/gt/ge/lt/le/pr</code> where meaningful for the attribute type and sorts by the same attribute set (default: <code>meta.created</code>, then <code>id</code>).</p>
+
+      <h2>Projection</h2>
+      <p><code>attributes</code> and <code>excludedAttributes</code> work on list responses and on every single-resource response (GET by id, POST, PUT, PATCH). <code>schemas</code> and <code>id</code> are always returned; <code>password</code> is never returned; <code>meta</code> is returned by default or when explicitly requested. The <code>ETag</code> and <code>Location</code> headers always describe the full resource.</p>
+
+      <h2>PATCH and ETag behavior</h2>
+      <ul>
+        <li><code>op</code> and attribute names are case-insensitive; <code>active</code> accepts <code>true</code>/<code>false</code> and <code>"True"</code>/<code>"False"</code>; <code>members</code> accepts objects, arrays, string IDs and a single object for a list.</li>
+        <li><code>remove</code> without <code>path</code> returns <code>400 noTarget</code>; removing a required or read-only attribute returns <code>400 mutability</code>.</li>
+        <li><code>replace</code>/<code>add</code> on complex attributes (<code>name</code>, enterprise extension, <code>manager</code>) merge sub-attributes; unspecified sub-attributes stay unchanged.</li>
+        <li><code>replace</code> with a <code>valuePath</code> filter and no match returns <code>400 noTarget</code>; <code>remove</code> with a <code>valuePath</code> filter and no match is an idempotent success.</li>
+        <li>A PATCH that does not change resource content does not bump <code>meta.version</code> or <code>meta.lastModified</code>.</li>
+        <li><code>meta.version</code> is a weak ETag and is also sent as the <code>ETag</code> header. <code>If-Match</code> accepts one tag, a comma-separated list or <code>*</code>; a mismatch returns <code>412 invalidVers</code>.</li>
+        <li>Without <code>If-Match</code>, the service still performs an optimistic concurrency check between read and write.</li>
+        <li><code>If-None-Match</code> on GET returns <code>304</code> with the current <code>ETag</code>.</li>
+      </ul>
+
+      <h2>Errors</h2>
+      <p>Errors use the RFC 7644 <code>Error</code> envelope with <code>schemas</code>, <code>scimType</code>, <code>detail</code> and <code>status</code>. Request values, tokens and internal exception details are never echoed. Common status mappings include:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Status</th><th>Typical <code>scimType</code></th><th>When</th></tr></thead>
+          <tbody>
+            <tr><td><code>400</code></td><td><code>invalidFilter</code>, <code>invalidPath</code>, <code>invalidValue</code>, <code>noTarget</code>, <code>mutability</code></td><td>Malformed filter/path, type mismatch, no target for replace, required/read-only attribute changes.</td></tr>
+            <tr><td><code>401</code></td><td>—</td><td>Missing or invalid bearer token; includes <code>WWW-Authenticate: Bearer</code>.</td></tr>
+            <tr><td><code>404</code></td><td>—</td><td>Resource missing or belongs to another tenant.</td></tr>
+            <tr><td><code>409</code></td><td><code>uniqueness</code></td><td>Duplicate <code>userName</code> or group <code>displayName</code> in the same tenant.</td></tr>
+            <tr><td><code>412</code></td><td><code>invalidVers</code></td><td>Stale or missing <code>If-Match</code> when required, or concurrent change detected.</td></tr>
+            <tr><td><code>501</code></td><td>—</td><td><code>/Bulk</code> is out of scope for v1.0.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Discovery</h2>
+      <p><code>/ServiceProviderConfig</code>, <code>/ResourceTypes</code>, <code>/ResourceTypes/{id}</code>, <code>/Schemas</code> and <code>/Schemas/{id}</code> are available with the same bearer authentication as resource endpoints. Google Workspace performs discovery through <code>GET /Schemas</code>, so authentication must be configured for discovery as well.</p>
+
+      <div class="callout">Need provider-specific setup? Continue to <a href="integrations.html">Provider integrations</a>.</div>
+    </article>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 ScimKit contributors. ScimKit is an independent project, not affiliated with Microsoft, Entra ID, Okta or Google.</p>
+    <div class="links">
+      <a href="https://github.com/ald3nte/ScimKit">GitHub</a>
+      <a href="https://github.com/ald3nte/ScimKit/blob/main/README.md">README</a>
+      <a href="https://github.com/ald3nte/ScimKit/blob/main/LICENSE">License</a>
+      <a href="https://github.com/ald3nte/ScimKit/issues">Issues</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

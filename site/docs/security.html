@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security &amp; operations — ScimKit</title>
+  <meta name="description" content="ScimKit security defaults: bearer token validation, tenant isolation, limits, privacy-safe telemetry, PII masking and production checklist.">
+  <link rel="canonical" href="https://scimkit.codeblinders.dev/docs/security.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Security &amp; operations — ScimKit">
+  <meta property="og:description" content="Authentication, isolation, telemetry and production guidance for ScimKit.">
+  <meta property="og:url" content="https://scimkit.codeblinders.dev/docs/security.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="32" height="32">ScimKit</a>
+    <nav aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="index.html" aria-current="page">Docs</a>
+      <a href="integrations.html">Integrations</a>
+      <a href="https://github.com/ald3nte/ScimKit">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap docs-layout">
+    <aside class="docs-sidebar" aria-label="Documentation">
+      <h2>Documentation</h2>
+      <a href="index.html">Overview</a>
+      <a href="quickstart.html">Quick start</a>
+      <a href="endpoints.html">Endpoints &amp; protocol</a>
+      <a href="security.html" aria-current="page">Security &amp; operations</a>
+      <a href="testing.html">Testing</a>
+      <a href="integrations.html">Provider integrations</a>
+    </aside>
+
+    <article class="docs-content">
+      <p class="eyebrow">Security &amp; operations</p>
+      <h1>Secure defaults and production checklist</h1>
+      <p class="lead">ScimKit is designed to sit inside your ASP.NET Core host, with privacy-safe defaults while your infrastructure owns TLS, WAF, rate limiting, backups and secret storage.</p>
+
+      <h2>Bearer authentication</h2>
+      <ul>
+        <li>Tokens are configured per tenant and may include multiple values for zero-downtime rotation.</li>
+        <li>Tokens are hashed with SHA-256 and compared using <code>CryptographicOperations.FixedTimeEquals</code> across every configured entry (no early exit, no length leak).</li>
+        <li>For dynamic secrets, implement <code>IScimTenantTokenValidator</code> and register it after <code>AddScimKit</code>.</li>
+        <li>The <code>ScimBearer</code> scheme is registered as an additional authentication scheme and does not replace your application's default schemes or policies.</li>
+        <li>Never log tokens, <code>Authorization</code> headers or query strings with filter values.</li>
+      </ul>
+
+      <h2>Tenant isolation</h2>
+      <ul>
+        <li>Tenant identity comes only from the authenticated principal; every store query includes the tenant.</li>
+        <li>Cross-tenant IDs and group members are rejected or invisible. A resource from another tenant returns <code>404</code>, indistinguishable from a missing resource.</li>
+        <li>The same <code>userName</code> or <code>displayName</code> may exist in different tenants; uniqueness is enforced per tenant.</li>
+        <li>Group membership is validated in the same tenant; nested groups are supported with direct self-membership rejected (deeper cycle detection is not implemented).</li>
+      </ul>
+
+      <h2>Request limits</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Limit</th><th>Default</th></tr></thead>
+          <tbody>
+            <tr><td>Request body</td><td>1 MiB (checked from <code>Content-Length</code> and while streaming, including chunked bodies)</td></tr>
+            <tr><td>JSON depth</td><td>64</td></tr>
+            <tr><td>Filter</td><td>4096 characters, depth 16, 128 AST nodes, 512 tokens</td></tr>
+            <tr><td>PATCH path / operations</td><td>512 characters / 100 operations</td></tr>
+            <tr><td>Page size</td><td>200</td></tr>
+            <tr><td>Indexed string attributes</td><td><code>userName</code>, <code>displayName</code>, <code>externalId</code>: 256 characters</td></tr>
+            <tr><td>Tenant ID</td><td>128 characters</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Telemetry and PII</h2>
+      <ul>
+        <li><code>ActivitySource</code> and <code>Meter</code> are named <code>ScimKit</code>.</li>
+        <li>Tags and metric tags contain only operation, resource type, HTTP status, <code>scim.tenant.hash</code> (12 hex chars of SHA-256 of the tenant ID) and optional filter/PATCH counts.</li>
+        <li>Never logged or tagged: tokens, <code>Authorization</code>, filter text, query strings, request bodies, IDs, user names, e-mails, display names or <code>If-Match</code> values.</li>
+        <li>ASP.NET Core's <code>Microsoft.AspNetCore.Hosting.Diagnostics</code> logs raw URLs (including SCIM filters) at Information level. By default <code>AddScimKit</code> adds a <code>Warning</code> filter for that category (<code>ScimKitOptions.ReduceHostingRequestLogging = true</code>). Set it to <code>false</code> only if you redact URLs yourself.</li>
+        <li><code>ScimPiiMasker.MaskEmail</code>, <code>MaskUserName</code>, <code>MaskName</code> and <code>MaskValue</code> are available for your own logs.</li>
+        <li><code>password</code> is accepted for compatibility, never stored, never returned and never logged.</li>
+      </ul>
+
+      <h2>EF Core and concurrency</h2>
+      <ul>
+        <li><code>meta.version</code> is a weak ETag; <code>If-Match</code> mismatches return <code>412 invalidVers</code>.</li>
+        <li>PUT/PATCH without <code>If-Match</code> still detect concurrent writes between read and write.</li>
+        <li>Deleting a user or group cleans up group memberships in the same transaction when using the built-in InMemory or EF stores (<code>IScimAtomicStore</code>). Custom stores fall back to a two-step cleanup unless they implement the interface.</li>
+        <li>EF Core transactional operations run inside <code>Database.CreateExecutionStrategy()</code>, so retry-on-failure strategies are supported.</li>
+      </ul>
+
+      <h2>Production checklist</h2>
+      <ul class="checks">
+        <li>Run behind HTTPS and a reverse proxy / WAF; forward <code>X-Forwarded-*</code> only from trusted proxies if <code>meta.location</code> and <code>$ref</code> need the public scheme/host.</li>
+        <li>Keep tenant bearer tokens in a secret store; use two tokens per tenant during rotation and remove old ones.</li>
+        <li>Add ASP.NET Core rate limiting on <code>/scim/v2/*</code>; ScimKit does not include a limiter.</li>
+        <li>Keep <code>ReduceHostingRequestLogging = true</code> or redact query strings in your own request logging.</li>
+        <li>Configure OpenTelemetry to consume <code>ActivitySource</code> and <code>Meter</code> named <code>ScimKit</code>; do not export raw request URLs or query strings.</li>
+        <li>Use EF Core migrations, a resilient connection and backups; consider compiled models for startup performance.</li>
+        <li>Document EF Core's limited filter/sort attribute set or provide a custom store implementing <code>IScimUserStore</code>/<code>IScimGroupStore</code>.</li>
+        <li>Report security issues privately through GitHub; do not open public issues for vulnerabilities.</li>
+      </ul>
+
+      <div class="callout warn"><strong>Host responsibilities:</strong> rate limiting, WAF, TLS termination, database encryption, backup/restore and retention are host responsibilities. ScimKit is a library, not a hosted SCIM service.</div>
+    </article>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 ScimKit contributors. ScimKit is an independent project, not affiliated with Microsoft, Entra ID, Okta or Google.</p>
+    <div class="links">
+      <a href="https://github.com/ald3nte/ScimKit">GitHub</a>
+      <a href="https://github.com/ald3nte/ScimKit/blob/main/README.md">README</a>
+      <a href="https://github.com/ald3nte/ScimKit/blob/main/LICENSE">License</a>
+      <a href="https://github.com/ald3nte/ScimKit/issues">Issues</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
