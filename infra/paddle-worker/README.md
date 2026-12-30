@@ -18,7 +18,7 @@ Cloudflare Worker that receives Paddle Billing webhooks and automatically issues
 
 - `src/index.js` — Worker code.
 - `migrations/0001_init.sql` — D1 schema (run once).
-- `wrangler.toml` - Worker config (D1 binding, custom domain `api.scimkit.codeblinders.dev`, vars). Before deploy, replace `database_id` and `STANDARD_PRICE_ID` with the ScimKit D1 database ID and ScimKit Commercial Standard Paddle price ID.
+- `wrangler.toml` - Worker config (D1 binding, custom domain `scimkit-api.codeblinders.dev`, vars). The custom domain sits under the existing `*.codeblinders.dev` Cloudflare certificate; nested `api.scimkit.codeblinders.dev` would require Total TLS/ACM.
 - `test/worker.test.mjs` — unit tests (`node --test`).
 
 ## Setup (Cloudflare + Resend + Paddle)
@@ -42,7 +42,7 @@ the cleanest way is a separate `[env.sandbox]` section in `wrangler.toml` (same 
 
 ## Paddle notification destination
 
-- URL: `https://api.scimkit.codeblinders.dev/paddle/webhook`
+- URL: `https://scimkit-api.codeblinders.dev/paddle/webhook`
 - Events: `transaction.completed`, `adjustment.created`, `adjustment.updated`
 - Copy the destination secret into `PADDLE_WEBHOOK_SECRET` (`wrangler secret put`).
 

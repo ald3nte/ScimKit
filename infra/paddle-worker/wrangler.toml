@@ -3,15 +3,16 @@ main = "src/index.js"
 compatibility_date = "2026-12-01"
 workers_dev = false
 
-# Custom domain: Wrangler creates the DNS record and certificate for api.scimkit.codeblinders.dev.
+# Custom domain covered by the existing *.codeblinders.dev Cloudflare certificate.
+# (A nested host like api.scimkit.codeblinders.dev would require Total TLS/ACM.)
 routes = [
-  { pattern = "api.scimkit.codeblinders.dev", custom_domain = true }
+  { pattern = "scimkit-api.codeblinders.dev", custom_domain = true }
 ]
 
 [[d1_databases]]
 binding = "DB"
 database_name = "scimkit-licenses"
-database_id = "REPLACE_WITH_SCIMKIT_D1_DATABASE_ID"
+database_id = "5e284000-6d5c-4f9f-9828-9b731f809017"
 migrations_dir = "migrations"
 
 [vars]
