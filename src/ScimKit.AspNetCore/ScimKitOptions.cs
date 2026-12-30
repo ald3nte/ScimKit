@@ -92,6 +92,12 @@ public sealed class ScimKitOptions
     /// </summary>
     public bool ReduceHostingRequestLogging { get; set; } = true;
 
+    /// <summary>
+    /// Optional Commercial License certificate ID (for example <c>SCK-2026-0001</c>).
+    /// Informational only in v1: the value is not validated or enforced at runtime.
+    /// </summary>
+    public string? LicenseId { get; set; }
+
     public IReadOnlyList<ScimTenant> Tenants => _tenants;
 
     /// <summary>

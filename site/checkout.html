@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — Commercial Standard — ScimKit</title>
+  <meta name="description" content="Review Commercial Standard ($199/year) and accept the Terms of Service and Commercial License before continuing to Paddle checkout.">
+  <link rel="canonical" href="https://scimkit.codeblinders.dev/checkout.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ScimKit">
+  <meta property="og:title" content="Checkout — Commercial Standard — ScimKit">
+  <meta property="og:description" content="Review your ScimKit Commercial Standard order and accept the Terms of Service and Commercial License before payment.">
+  <meta property="og:url" content="https://scimkit.codeblinders.dev/checkout.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Checkout — Commercial Standard — ScimKit">
+  <meta name="twitter:description" content="Review your ScimKit Commercial Standard order and accept the Terms of Service and Commercial License before payment.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/config.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="32" height="32">ScimKit</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a><a href="docs/">Docs</a><a href="pricing.html">Pricing</a><a href="enterprise.html">Enterprise</a><a href="https://github.com/ald3nte/ScimKit">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Checkout</p>
+      <h1>Commercial Standard — checkout</h1>
+      <p class="lead">Review your order and accept the Terms of Service and Commercial License before continuing to payment.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Order summary</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr><th>Product</th><td><strong>ScimKit Commercial Standard</strong> (digital license)</td></tr>
+            <tr><th>Price</th><td><strong>$199 / year</strong> (USD), per Licensed Entity, for the initial 12-month term. Applicable taxes and local currency are calculated by Paddle at checkout.</td></tr>
+            <tr><th>Licensed Entity</th><td>The person or legal entity identified in the checkout/certificate. Affiliates, subsidiaries and other group entities are not covered unless expressly listed in your Order Form or certificate.</td></tr>
+            <tr><th>Developers</th><td>Unlimited within the Licensed Entity; employees and contractors may use it solely for the benefit of that entity.</td></tr>
+            <tr><th>Term and automatic renewal</th><td>12 months initially. The subscription automatically renews for successive 12-month terms at our then-current list price at the time of renewal (as displayed by Paddle before renewal), unless cancelled before the renewal date; we will give advance notice of price changes where required by law.</td></tr>
+            <tr><th>How to cancel</th><td>Cancel future renewals at any time in Paddle through the link in your receipt or the Paddle customer portal. Cancellation takes effect at the end of the current paid term; the license remains active until then, and the perpetual fallback right applies to versions delivered during the paid term.</td></tr>
+            <tr><th>Updates and support</th><td>All releases during the paid 12-month term; commercial email support (initial response target 2 business days, 9:00–17:00 CET on business days; operational target, not a resolution guarantee).</td></tr>
+            <tr><th>Refunds and withdrawal</th><td>Voluntary 14-day refund on your first purchase; renewals follow Paddle's Refund Policy and applicable law. Statutory consumer rights are not limited. See the <a href="refunds.html">Refund Policy</a> and <a href="terms.html">Terms of Service</a>.</td></tr>
+            <tr><th>License certificate and delivery</th><td>After payment is confirmed, the license certificate is sent by email within 1 business day. Digital delivery; no license key is required in v1.</td></tr>
+            <tr><th>Payment and taxes</th><td>Payment is completed at Paddle's secure checkout. Paddle acts as merchant of record for purchases through Paddle checkout, calculates applicable taxes and issues the invoice/receipt.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>By clicking the payment button you are placing an order with an obligation to pay USD 199 for the initial 12-month term, plus applicable taxes calculated by Paddle. The subscription will renew automatically for successive 12-month terms unless cancelled before renewal in Paddle.</p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>Acceptance before payment</h2>
+      <p>ScimKit Commercial Standard is licensed under the Commercial License and offered under the Terms of Service. Both documents are versioned; the versions you accept are shown below. The exact SHA-256 hashes of the accepted Terms and Commercial License files are attached to the Paddle checkout as custom order data and recorded in our license register together with the acceptance timestamp, checkout reference and purchaser confirmation.</p>
+      <ul class="checks">
+        <li><a href="terms.html">Terms of Service</a> — version 2026-12-30</li>
+        <li><a href="commercial-license.html">Commercial License</a> — version 2026-12-30 (full text: <a href="https://github.com/ald3nte/ScimKit/blob/main/LICENSE-COMMERCIAL.md">LICENSE-COMMERCIAL.md</a>)</li>
+      </ul>
+
+      <label class="check" for="purchaser-confirm">
+        <input type="checkbox" id="purchaser-confirm" name="purchaser-confirm">
+        <span>I confirm that the details I provide are accurate and, where I am purchasing on behalf of a business or professional activity, that I am authorised to act for that entity. I understand that this confirmation does not remove any mandatory rights I may have under applicable law, including consumer rights.</span>
+      </label>
+
+      <label class="check" for="accept-terms">
+        <input type="checkbox" id="accept-terms" name="accept-terms">
+        <span>I have read and agree to the Terms of Service (version 2026-12-30) and the Commercial License (version 2026-12-30).</span>
+      </label>
+
+      <label class="check" for="consumer-consent">
+        <input type="checkbox" id="consumer-consent" name="consumer-consent">
+        <span>I request immediate access to the digital license and, if I am a consumer, I acknowledge that I lose the right of withdrawal once the digital service has been fully performed.</span>
+      </label>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="continue-to-checkout" type="button" disabled>Continue to payment — USD 199/year</button>
+        <a class="btn" href="pricing.html">Back to pricing</a>
+      </div>
+
+      <p id="checkout-message" class="notice" role="status" aria-live="polite">Sales are opening soon. Please contact sales@codeblinders.dev for a manual invoice or quote.</p>
+
+      <p class="small">After you tick the boxes and continue, Paddle's secure checkout will open to complete payment. Paddle is the merchant of record for purchases through Paddle checkout and issues the invoice/receipt. Your acceptance (document versions and SHA-256 hashes, timestamp, checkout reference, purchaser confirmation, immediate-performance consent and source) is attached to the checkout as custom order data and recorded in our license register. Your license certificate will be sent by email within 1 business day after payment is confirmed.</p>
+      <p class="small">The checkboxes are unchecked by default and all three are required before the payment button is enabled. Online sales are not open until the payment configuration and document hash values are set.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 CODE BLINDERS DAWID ALEJSKI, ul. Łódzka 103, 62-060 Witobel, Poland, NIP 7773396742. ScimKit is an independent project, not affiliated with Microsoft, Entra ID, Okta or Google.</p>
+    <div class="links">
+      <a href="https://github.com/ald3nte/ScimKit">GitHub</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="commercial-license.html">Commercial License</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="refunds.html">Refunds</a>
+      <a href="contact.html">Contact</a>    </div>
+  </div>
+</footer>
+</body>
+</html>

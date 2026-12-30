@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/ald3nte/ScimKit/security/advisories/new
+    about: Report security vulnerabilities privately. Do not open a public issue.
+  - name: Documentation and guides
+    url: https://scimkit.codeblinders.dev/docs/
+    about: Read the quick start, endpoint, security, testing and integration guides first.
+  - name: Commercial licensing and support
+    url: mailto:sales@codeblinders.dev
+    about: Questions about Commercial licenses, invoices or Enterprise support.

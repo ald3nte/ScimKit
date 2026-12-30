@@ -4,6 +4,8 @@
 
 ScimKit runs entirely in-process in your ASP.NET Core application. It ships a span-based SCIM filter parser (no regexes), an RFC 7644 PATCH engine with Entra ID / Okta compatibility, multi-tenant bearer authentication with token rotation, privacy-safe OpenTelemetry metrics/traces, EF Core stores with set-based group membership updates, and a testing harness with ready-made provisioner scenarios.
 
+> **License:** source-available dual license. **Free for individuals and non-commercial use** under the Community License; **commercial and company use requires a paid Commercial License**. See [License](#license) and [`LICENSE.md`](LICENSE.md).
+>
 > Status: **1.0.0-preview.1**. This is a pre-release; public APIs may still change before 1.0.0.
 
 ## Packages
@@ -136,6 +138,18 @@ Schema and behavior notes:
 - `password` is accepted for compatibility, never stored, never returned and never logged.
 - Rate limiting, WAF, TLS and database encryption are host responsibilities; ScimKit is designed to sit behind them.
 
+### Commercial License ID in code
+
+Commercial license holders can record their certificate number on `ScimKitOptions`. This is informational only in v1; it is not validated or enforced at runtime:
+
+```csharp
+builder.Services.AddScimKit(options =>
+{
+    options.LicenseId = "SCK-2026-0001"; // from your license certificate
+    options.AddTenant("acme", "current-bearer-token-0123456789");
+});
+```
+
 ## Testing your integration
 
 ```csharp
@@ -219,4 +233,17 @@ Local development uses the repository-local SDK pinned in `global.json` (`.NET S
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+ScimKit uses a **dual-license** model:
+
+- **Community License** — free for individuals for personal, educational, hobby and non-commercial open-source use, plus a 30-day evaluation period in any organization (including a production pilot). See [`LICENSE-COMMUNITY.md`](LICENSE-COMMUNITY.md).
+- **Commercial License** — required for any business or organizational use, including internal business tools, client work and hosted/SaaS offerings. Commercial Standard is **$199/year per legal entity**; Commercial Enterprise starts from **$899/year**. See [`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md) and the [pricing page](https://scimkit.codeblinders.dev/pricing.html).
+
+If you are unsure which license applies, business use requires the Commercial License. Individual developers and non-commercial open-source projects can use the Community License for free.
+
+| Plan | Price | Who / how it is used | Purchase / contact |
+|---|---|---|---|
+| **Community** | Free | Individuals: personal, educational, hobby and non-commercial open-source use; 30-day evaluation in any organization (including a production pilot) | Use under [`LICENSE-COMMUNITY.md`](LICENSE-COMMUNITY.md) |
+| **Commercial Standard** | **$199 / year** per legal entity | Production business use, unlimited developers, updates and email support (initial response target 2 business days) | [Buy Commercial Standard](https://scimkit.codeblinders.dev/pricing.html) or contact `sales@codeblinders.dev` |
+| **Commercial Enterprise** | **From $899 / year** | Priority support (1 business day), multi-entity coverage, integration support and custom terms | [Contact sales](mailto:sales@codeblinders.dev) |
+
+Commercial licenses are annual (12 months) with a perpetual fallback for versions delivered during the paid term; the first purchase can be refunded within 14 days. See the [pricing page](https://scimkit.codeblinders.dev/pricing.html) and [`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md) for details. Licensor: CODE BLINDERS DAWID ALEJSKI, ul. Łódzka 103, 62-060 Witobel, Poland, NIP 7773396742. Purchases through Paddle checkout are processed by Paddle as merchant of record.

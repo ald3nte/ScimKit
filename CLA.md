@@ -1,0 +1,25 @@
+# ScimKit Contributor License Agreement (Individual)
+
+By submitting a contribution (code, documentation or other material) to ScimKit, you ("Contributor") agree to the following terms:
+
+1. **Copyright ownership.** You retain copyright ownership of your contribution.
+
+2. **License grant.** You grant CODE BLINDERS DAWID ALEJSKI, ul. Łódzka 103, 62-060 Witobel, Poland, NIP 7773396742 (the "Project Owner"), and its successors and assigns a perpetual, worldwide, non-exclusive, royalty-free, irrevocable, transferable and sublicensable copyright license (with the right to sublicense through multiple tiers) to reproduce, modify, adapt, prepare derivative works of, combine with other works, publicly display, publicly communicate, distribute, make available, commercially exploit and otherwise use your contribution as part of ScimKit under the ScimKit Community License, the ScimKit Commercial License and any future versions of them.
+
+3. **Patent license.** To the extent your contribution includes patent rights that you own or control and that are necessarily infringed by your contribution alone or by its combination with ScimKit as submitted, you grant the Project Owner and its successors and assigns a perpetual, worldwide, non-exclusive, royalty-free, irrevocable patent license to make, have made, use, offer to sell, sell, import and otherwise transfer your contribution as part of ScimKit. This patent license terminates automatically as to any patent claim if the Contributor initiates a patent infringement claim alleging that ScimKit or a contribution incorporated into ScimKit infringes that patent claim.
+
+4. **Representations.** You represent that you are legally entitled to grant the licenses above; that the contribution is your original work or you have included proper attribution and licenses for all third-party material; that you have obtained any necessary employer or client permissions; and that the contribution does not knowingly violate any third-party rights or applicable law. You agree to notify the Project Owner if you become aware that any of these representations is inaccurate.
+
+5. **Moral rights.** The Contributor retains any moral rights that cannot be transferred or waived under applicable law. To the fullest extent permitted by law, the Contributor agrees not to exercise such rights in a manner that would prevent or unreasonably interfere with the Project Owner's permitted use, modification, distribution or commercialisation of the Contribution.
+
+6. **No warranty.** Contributions are provided "AS IS", without warranty of any kind, express or implied. The Contributor is not liable for any damages arising from the contribution, to the maximum extent permitted by applicable law.
+
+7. **Sign-off.** You will sign off commits using the Developer Certificate of Origin (`git commit -s`).
+
+8. **Corporate contributions.** Corporate contributions require a signed corporate CLA or written authorization from the employer. A corporate CLA template is available from the Project Owner and must be signed by an authorised representative of the corporation.
+
+9. **Governing law.** This CLA is governed by the laws of Poland, without regard to conflict-of-law rules. The courts competent for the Project Owner's registered seat in Poland (Witobel, Poland) shall have jurisdiction, subject to mandatory law. Nothing in this CLA limits mandatory rights of consumers.
+
+10. **Contact.** Questions about this CLA: sales@codeblinders.dev.
+
+> By submitting a contribution you agree to this CLA. If you do not agree, do not submit a contribution.

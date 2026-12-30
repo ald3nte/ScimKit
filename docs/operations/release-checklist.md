@@ -20,7 +20,7 @@
   .\.dotnet\dotnet.exe run --project benchmarks\ScimKit.Benchmarks -c Release -f net10.0 -- --filter "*FilterParserBenchmarks*" --job short
   ```
 
-- [ ] Inspect `.nupkg` contents: README, LICENSE, only intended assemblies, XML docs/symbols when enabled, and correct dependency versions (`EF Core 10.0.16` on `net10.0`, `11.0.1` on `net11.0`).
+- [ ] Inspect `.nupkg` contents: README, `LICENSE.md`, `licenses/LICENSE-COMMUNITY.md`, `licenses/LICENSE-COMMERCIAL.md`, third-party notices, only intended assemblies, XML docs/symbols when enabled, and correct dependency versions (`EF Core 10.0.16` on `net10.0`, `11.0.1` on `net11.0`).
 
 ## Release checklist
 

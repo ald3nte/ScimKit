@@ -1,0 +1,25 @@
+name = "scimkit-license-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+# Custom domain: Wrangler creates the DNS record and certificate for api.scimkit.codeblinders.dev.
+routes = [
+  { pattern = "api.scimkit.codeblinders.dev", custom_domain = true }
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "scimkit-licenses"
+database_id = "REPLACE_WITH_SCIMKIT_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[vars]
+PADDLE_API_BASE = "https://api.paddle.com"
+STANDARD_PRICE_ID = "REPLACE_WITH_SCIMKIT_STANDARD_PRICE_ID"
+MAIL_FROM = "ScimKit <sales@codeblinders.dev>"
+ADMIN_EMAIL = "sales@codeblinders.dev"
+SUPPORT_EMAIL = "support@codeblinders.dev"
+PUBLIC_SITE_URL = "https://scimkit.codeblinders.dev"
+LICENSE_VERSION = "2026-12-30"
+TERMS_VERSION = "2026-12-30"
