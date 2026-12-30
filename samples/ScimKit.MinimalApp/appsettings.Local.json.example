@@ -1,0 +1,25 @@
+{
+  "Urls": "http://127.0.0.1:5080",
+  "Scim": {
+    "BasePath": "/scim/v2",
+    "DatabasePath": "data/scimkit-minimal.db",
+    "TrustForwardedHeaders": true,
+    "Tenants": [
+      {
+        "Id": "entra-local",
+        "Provider": "EntraId",
+        "Tokens": [ "REPLACE-WITH-RANDOM-ENTRA-TOKEN-AT-LEAST-32-CHARS" ]
+      },
+      {
+        "Id": "okta-local",
+        "Provider": "Okta",
+        "Tokens": [ "REPLACE-WITH-RANDOM-OKTA-TOKEN-AT-LEAST-32-CHARS" ]
+      },
+      {
+        "Id": "google-local",
+        "Provider": "GoogleWorkspace",
+        "Tokens": [ "REPLACE-WITH-RANDOM-GOOGLE-TOKEN-AT-LEAST-32-CHARS" ]
+      }
+    ]
+  }
+}

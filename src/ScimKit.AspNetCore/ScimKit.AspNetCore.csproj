@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <AssemblyName>ScimKit.AspNetCore</AssemblyName>
+    <RootNamespace>ScimKit.AspNetCore</RootNamespace>
+    <PackageId>ScimKit.AspNetCore</PackageId>
+    <Description>ASP.NET Core SCIM 2.0 server endpoints: multi-tenant bearer authentication, request limits, RFC 7644 error handling, Users, Groups and discovery endpoints. AOT-compatible.</Description>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\ScimKit\ScimKit.csproj" />
+  </ItemGroup>
+</Project>

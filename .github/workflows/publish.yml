@@ -1,0 +1,73 @@
+name: Publish NuGet packages (Trusted Publishing)
+
+# Manual or tag-triggered only. This workflow has never been executed from this repository;
+# configure the trusted publishing policy on nuget.org for this exact repository + workflow file first.
+on:
+  workflow_dispatch:
+    inputs:
+      version_suffix:
+        description: Optional prerelease suffix (for example preview.2)
+        required: false
+        type: string
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: nuget-release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify tag matches package version
+        if: github.ref_type == 'tag'
+        shell: bash
+        run: |
+          PREFIX=$(grep -oP '(?<=<VersionPrefix>)[^<]+' Directory.Build.props)
+          SUFFIX=$(grep -oP '(?<=<VersionSuffix>)[^<]+' Directory.Build.props || true)
+          EXPECTED="$PREFIX${SUFFIX:+-$SUFFIX}"
+          if [ "${GITHUB_REF_NAME}" != "v$EXPECTED" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match package version v$EXPECTED"
+            exit 1
+          fi
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+
+      - name: Build and test
+        run: |
+          dotnet build ScimKit.sln -c Release
+          dotnet test tests/ScimKit.Tests/ScimKit.Tests.csproj -c Release -f net10.0 --no-build
+          dotnet test tests/ScimKit.Tests/ScimKit.Tests.csproj -c Release -f net11.0 --no-build
+
+      - name: Pack
+        run: |
+          SUFFIX="${{ inputs.version_suffix }}"
+          if [ -n "$SUFFIX" ]; then
+            dotnet pack ScimKit.sln -c Release -o artifacts/packages --include-symbols -p:SymbolPackageFormat=snupkg -p:ContinuousIntegrationBuild=true -p:VersionSuffix="$SUFFIX"
+          else
+            dotnet pack ScimKit.sln -c Release -o artifacts/packages --include-symbols -p:SymbolPackageFormat=snupkg -p:ContinuousIntegrationBuild=true
+          fi
+
+      - name: NuGet trusted publishing login
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      - name: Push packages
+        run: |
+          dotnet nuget push "artifacts/packages/*.nupkg" \
+            --source https://api.nuget.org/v3/index.json \
+            --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}" \
+            --skip-duplicate

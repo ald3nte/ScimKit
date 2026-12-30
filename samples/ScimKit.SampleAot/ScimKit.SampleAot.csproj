@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <RootNamespace>ScimKit.SampleAot</RootNamespace>
+    <AssemblyName>ScimKit.SampleAot</AssemblyName>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ScimKit.AspNetCore\ScimKit.AspNetCore.csproj" />
+    <ProjectReference Include="..\..\src\ScimKit.Testing\ScimKit.Testing.csproj" />
+  </ItemGroup>
+</Project>

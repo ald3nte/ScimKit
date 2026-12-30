@@ -1,0 +1,10 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <AssemblyName>ScimKit</AssemblyName>
+    <RootNamespace>ScimKit</RootNamespace>
+    <PackageId>ScimKit</PackageId>
+    <Description>SCIM 2.0 core library: resource models, span-based filter parser, SCIM PATCH engine, ETag helpers and telemetry primitives. Multi-tenant friendly, AOT-compatible.</Description>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+</Project>

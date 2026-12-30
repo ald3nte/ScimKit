@@ -1,0 +1,116 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "true"
+
+jobs:
+  build-test:
+    name: Build and test (${{ matrix.tfm }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        tfm: [net10.0, net11.0]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - name: Restore
+        run: dotnet restore ScimKit.sln
+      - name: Build
+        run: dotnet build ScimKit.sln -c Release --no-restore
+      - name: Test ${{ matrix.tfm }}
+        run: dotnet test tests/ScimKit.Tests/ScimKit.Tests.csproj -c Release -f ${{ matrix.tfm }} --no-build --logger "trx;LogFileName=test-${{ matrix.tfm }}.trx" --results-directory TestResults
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-${{ matrix.tfm }}
+          path: TestResults
+
+  pack:
+    name: Pack NuGet packages
+    runs-on: ubuntu-latest
+    needs: build-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - name: Pack
+        run: dotnet pack ScimKit.sln -c Release -o artifacts/packages --include-symbols -p:SymbolPackageFormat=snupkg -p:ContinuousIntegrationBuild=true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nuget-packages
+          path: artifacts/packages
+
+  aot-sample:
+    name: AOT publish sample (linux-x64)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - name: Install AOT prerequisites
+        run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev
+      - name: Publish native AOT
+        run: dotnet publish samples/ScimKit.SampleAot/ScimKit.SampleAot.csproj -c Release -f net11.0 -r linux-x64 --self-contained -o artifacts/aot
+      - name: Smoke test native binary
+        shell: bash
+        run: |
+          ./artifacts/aot/ScimKit.SampleAot --urls http://127.0.0.1:5199 &
+          PID=$!
+          trap "kill $PID 2>/dev/null || true" EXIT
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:5199/healthz >/dev/null; then break; fi
+            sleep 0.25
+          done
+          AUTH="Authorization: Bearer demo-token-0123456789"
+          curl -fsS -H "$AUTH" http://127.0.0.1:5199/scim/v2/ServiceProviderConfig | grep -q '"supported":true'
+          CREATE=$(curl -fsS -X POST -H "$AUTH" -H "Content-Type: application/scim+json" \
+            --data '{"schemas":["urn:ietf:params:scim:schemas:core:2.0:User"],"userName":"aot@example.com","displayName":"AOT User"}' \
+            http://127.0.0.1:5199/scim/v2/Users)
+          echo "$CREATE" | grep -q '"userName":"aot@example.com"'
+          ID=$(echo "$CREATE" | sed -n 's/.*"id":"\([^"]*\)".*/\1/p')
+          test -n "$ID"
+          curl -fsS -H "$AUTH" "http://127.0.0.1:5199/scim/v2/Users?filter=userName%20eq%20%22aot@example.com%22" | grep -q '"totalResults":1'
+          curl -fsS -X PATCH -H "$AUTH" -H "Content-Type: application/scim+json" \
+            --data '{"schemas":["urn:ietf:params:scim:api:messages:2.0:PatchOp"],"Operations":[{"op":"replace","path":"active","value":"False"}]}' \
+            "http://127.0.0.1:5199/scim/v2/Users/$ID" | grep -q '"active":false'
+          curl -fsS -X POST -H "$AUTH" -H "Content-Type: application/scim+json" \
+            --data '{"schemas":["urn:ietf:params:scim:schemas:core:2.0:Group"],"displayName":"AOT Group","members":[{"value":"'"$ID"'","type":"User"}]}' \
+            http://127.0.0.1:5199/scim/v2/Groups | grep -q '"displayName":"AOT Group"'
+
+  benchmark-smoke:
+    name: Benchmark smoke (net10.0 host)
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - name: Run short filter parser benchmarks
+        run: dotnet run --project benchmarks/ScimKit.Benchmarks/ScimKit.Benchmarks.csproj -c Release -f net10.0 -- --filter "*FilterParserBenchmarks*" --job short

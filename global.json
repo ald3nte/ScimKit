@@ -1,0 +1,9 @@
+{
+  "sdk": {
+    "version": "11.0.101",
+    "rollForward": "latestFeature",
+    "allowPrerelease": false,
+    "paths": [".dotnet", "$host$"],
+    "errorMessage": "Required .NET SDK 11.0.101 was not found. Run ./install-dotnet.ps1 (Windows) or install .NET 11 SDK system-wide."
+  }
+}

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>ScimKit.MinimalApp</RootNamespace>
+    <AssemblyName>ScimKit.MinimalApp</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ScimKit.AspNetCore\ScimKit.AspNetCore.csproj" />
+    <ProjectReference Include="..\..\src\ScimKit.EntityFrameworkCore\ScimKit.EntityFrameworkCore.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Local secrets are loaded from the project content root at startup, never copied to bin/obj or publish output. -->
+    <Content Update="appsettings.Local.json" CopyToOutputDirectory="Never" CopyToPublishDirectory="Never" />
+    <None Update="appsettings.Local.json.example" CopyToOutputDirectory="Never" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.1" />
+  </ItemGroup>
+</Project>
