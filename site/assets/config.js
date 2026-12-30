@@ -1,7 +1,6 @@
-// Site configuration. Fill these values before enabling online sales.
-// Leave priceId empty until a dedicated ScimKit Commercial Standard price
-// exists in Paddle; while it is empty the Buy buttons stay hidden and a
-// "sales are opening soon" message is shown instead.
+// Site configuration for the ScimKit Commercial Standard checkout.
+// Paddle priceId is the dedicated ScimKit Commercial Standard annual price
+// ($199/year). Keep it aligned with infra/paddle-worker/wrangler.toml.
 //
 // Paddle Billing (Paddle.js) is loaded only when the visitor clicks
 // "Continue to payment" and only after all confirmation checkboxes are ticked.
@@ -14,7 +13,7 @@ window.SCIMKIT_CONFIG = {
   paddle: {
     environment: "production", // "sandbox" or "production"
     clientToken: "live_7ff91de75deba7054ba3b8bed69", // Paddle client-side token (test_... or live_...)
-    priceId: "" // ScimKit Commercial Standard Paddle price ID (pri_...); set after creating the ScimKit product
+    priceId: "pri_01mb3kgs3wbn2q7b96nv6pxt6c" // ScimKit Commercial Standard $199/year (Paddle price ID)
   },
   termsVersion: "2026-12-30",
   licenseVersion: "2026-12-30",
