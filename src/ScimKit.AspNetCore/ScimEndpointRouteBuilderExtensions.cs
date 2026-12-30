@@ -59,17 +59,24 @@ public static class ScimEndpointRouteBuilderExtensions
     {
         ArgumentNullException.ThrowIfNull(endpoints);
         var options = endpoints.ServiceProvider.GetService<ScimKitOptions>() ?? new ScimKitOptions();
+        var basePath = options.BasePath;
         if (pattern is not null)
         {
-            options.BasePath = pattern;
+            basePath = "/" + pattern.Trim().Trim('/');
+            if (basePath == "/")
+            {
+                basePath = string.Empty;
+            }
         }
 
-        if (string.IsNullOrEmpty(options.BasePath))
+        if (string.IsNullOrEmpty(basePath))
         {
             throw new InvalidOperationException("ScimKit BasePath must not be empty when mapping endpoints.");
         }
 
-        var group = endpoints.MapGroup(options.BasePath).RequireAuthorization(ScimAuthenticationDefaults.PolicyName);
+        var group = endpoints.MapGroup(basePath);
+        group.WithMetadata(new ScimBasePathMetadata(basePath));
+        group.RequireAuthorization(ScimAuthenticationDefaults.PolicyName);
         ScimUserEndpoints.Map(group);
         ScimGroupEndpoints.Map(group);
         ScimDiscoveryEndpoints.Map(group);

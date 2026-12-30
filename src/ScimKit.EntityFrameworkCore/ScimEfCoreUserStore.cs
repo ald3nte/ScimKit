@@ -173,8 +173,9 @@ public sealed class ScimEfCoreUserStore<TContext> : IScimUserStore, IScimAtomicS
     public Task<bool> DeleteGroupWithMembershipsAsync(ScimTenantContext tenant, string groupId, ScimVersionPrecondition precondition, CancellationToken ct = default) =>
         ScimEfAtomicOperations.DeleteGroupAsync(_db, _timeProvider, tenant, groupId, precondition, ct);
 
-    private static IQueryable<ScimUserEntity> Sort(IQueryable<ScimUserEntity> query, ScimQuery sort)
+    private IQueryable<ScimUserEntity> Sort(IQueryable<ScimUserEntity> query, ScimQuery sort)
     {
+        var collation = ScimEfHelpers.BinaryCollation(_db);
         var sortBy = sort.SortBy?.Trim();
         var descending = sort.SortDescending;
         if (string.IsNullOrEmpty(sortBy))
@@ -188,14 +189,14 @@ public sealed class ScimEfCoreUserStore<TContext> : IScimUserStore, IScimAtomicS
         {
             "id" => descending ? query.OrderByDescending(user => user.Id) : query.OrderBy(user => user.Id),
             "username" => descending
-                ? query.OrderByDescending(user => user.UserNameNormalized).ThenBy(user => user.Id)
-                : query.OrderBy(user => user.UserNameNormalized).ThenBy(user => user.Id),
+                ? query.OrderByDescending(user => EF.Functions.Collate(user.UserNameNormalized, collation)).ThenBy(user => user.Id)
+                : query.OrderBy(user => EF.Functions.Collate(user.UserNameNormalized, collation)).ThenBy(user => user.Id),
             "displayname" => descending
-                ? query.OrderByDescending(user => user.DisplayNameNormalized).ThenBy(user => user.Id)
-                : query.OrderBy(user => user.DisplayNameNormalized).ThenBy(user => user.Id),
+                ? query.OrderBy(user => user.DisplayNameNormalized == null ? 1 : 0).ThenByDescending(user => EF.Functions.Collate(user.DisplayNameNormalized!, collation)).ThenBy(user => user.Id)
+                : query.OrderBy(user => user.DisplayNameNormalized == null ? 0 : 1).ThenBy(user => EF.Functions.Collate(user.DisplayNameNormalized!, collation)).ThenBy(user => user.Id),
             "externalid" => descending
-                ? query.OrderByDescending(user => user.ExternalIdNormalized).ThenBy(user => user.Id)
-                : query.OrderBy(user => user.ExternalIdNormalized).ThenBy(user => user.Id),
+                ? query.OrderBy(user => user.ExternalIdNormalized == null ? 1 : 0).ThenByDescending(user => EF.Functions.Collate(user.ExternalIdNormalized!, collation)).ThenBy(user => user.Id)
+                : query.OrderBy(user => user.ExternalIdNormalized == null ? 0 : 1).ThenBy(user => EF.Functions.Collate(user.ExternalIdNormalized!, collation)).ThenBy(user => user.Id),
             "meta.created" => descending
                 ? query.OrderByDescending(user => user.CreatedUtc).ThenBy(user => user.Id)
                 : query.OrderBy(user => user.CreatedUtc).ThenBy(user => user.Id),

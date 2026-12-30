@@ -1,0 +1,144 @@
+#nullable enable
+const ScimKit.AspNetCore.ScimAuthenticationDefaults.AuthenticationScheme = "ScimBearer" -> string!
+const ScimKit.AspNetCore.ScimAuthenticationDefaults.PolicyName = "ScimBearerPolicy" -> string!
+const ScimKit.AspNetCore.ScimAuthenticationDefaults.TenantIdClaimType = "scim:tenant_id" -> string!
+const ScimKit.AspNetCore.ScimAuthenticationDefaults.TenantItemKey = "ScimKit.Tenant" -> string!
+const ScimKit.AspNetCore.ScimHttpResults.ContentType = "application/scim+json; charset=utf-8" -> string!
+const ScimKit.AspNetCore.ScimTelemetry.SourceName = "ScimKit" -> string!
+override ScimKit.AspNetCore.ScimProjectionSelection.Equals(object? obj) -> bool
+override ScimKit.AspNetCore.ScimProjectionSelection.GetHashCode() -> int
+override ScimKit.AspNetCore.ScimProjectionSelection.ToString() -> string!
+ScimKit.AspNetCore.ConfiguredTenantTokenValidator
+ScimKit.AspNetCore.ConfiguredTenantTokenValidator.ConfiguredTenantTokenValidator(Microsoft.Extensions.Options.IOptions<ScimKit.AspNetCore.ScimKitOptions!>! options) -> void
+ScimKit.AspNetCore.ConfiguredTenantTokenValidator.ValidateAsync(string! token, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<ScimKit.AspNetCore.ScimTenant?>
+ScimKit.AspNetCore.IScimTenantTokenValidator
+ScimKit.AspNetCore.IScimTenantTokenValidator.ValidateAsync(string! token, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<ScimKit.AspNetCore.ScimTenant?>
+ScimKit.AspNetCore.ParsedScimQuery
+ScimKit.AspNetCore.ParsedScimQuery.Attributes.get -> System.Collections.Generic.IReadOnlyList<ScimKit.Filter.ScimAttributePath!>!
+ScimKit.AspNetCore.ParsedScimQuery.Attributes.init -> void
+ScimKit.AspNetCore.ParsedScimQuery.Count.get -> int
+ScimKit.AspNetCore.ParsedScimQuery.Count.init -> void
+ScimKit.AspNetCore.ParsedScimQuery.ExcludedAttributes.get -> System.Collections.Generic.IReadOnlyList<ScimKit.Filter.ScimAttributePath!>!
+ScimKit.AspNetCore.ParsedScimQuery.ExcludedAttributes.init -> void
+ScimKit.AspNetCore.ParsedScimQuery.Filter.get -> ScimKit.Filter.ScimFilterNode?
+ScimKit.AspNetCore.ParsedScimQuery.Filter.init -> void
+ScimKit.AspNetCore.ParsedScimQuery.ParsedScimQuery() -> void
+ScimKit.AspNetCore.ParsedScimQuery.SortBy.get -> string?
+ScimKit.AspNetCore.ParsedScimQuery.SortBy.init -> void
+ScimKit.AspNetCore.ParsedScimQuery.SortDescending.get -> bool
+ScimKit.AspNetCore.ParsedScimQuery.SortDescending.init -> void
+ScimKit.AspNetCore.ParsedScimQuery.StartIndex.get -> int
+ScimKit.AspNetCore.ParsedScimQuery.StartIndex.init -> void
+ScimKit.AspNetCore.ParsedScimQuery.ToStoreQuery() -> ScimKit.ScimQuery!
+ScimKit.AspNetCore.ScimAuthenticationDefaults
+ScimKit.AspNetCore.ScimAuthenticationOptions
+ScimKit.AspNetCore.ScimAuthenticationOptions.ScimAuthenticationOptions() -> void
+ScimKit.AspNetCore.ScimBearerAuthenticationHandler
+ScimKit.AspNetCore.ScimBearerAuthenticationHandler.ScimBearerAuthenticationHandler(Microsoft.Extensions.Options.IOptionsMonitor<ScimKit.AspNetCore.ScimAuthenticationOptions!>! options, Microsoft.Extensions.Logging.ILoggerFactory! logger, System.Text.Encodings.Web.UrlEncoder! encoder) -> void
+ScimKit.AspNetCore.ScimEndpointRouteBuilderExtensions
+ScimKit.AspNetCore.ScimGroupService
+ScimKit.AspNetCore.ScimGroupService.CreateAsync(ScimKit.ScimTenantContext! tenant, ScimKit.ScimGroup! input, string! baseUri, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimGroup!>!
+ScimKit.AspNetCore.ScimGroupService.DeleteAsync(ScimKit.ScimTenantContext! tenant, string! id, ScimKit.ScimVersionPrecondition! precondition, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+ScimKit.AspNetCore.ScimGroupService.GetAsync(ScimKit.ScimTenantContext! tenant, string! id, string! baseUri, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimGroup!>!
+ScimKit.AspNetCore.ScimGroupService.ListAsync(ScimKit.ScimTenantContext! tenant, ScimKit.AspNetCore.ParsedScimQuery! query, string! baseUri, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimListResponse<ScimKit.ScimGroup!>!>!
+ScimKit.AspNetCore.ScimGroupService.PatchAsync(ScimKit.ScimTenantContext! tenant, string! id, ScimKit.ScimPatchRequest! patch, ScimKit.ScimVersionPrecondition! precondition, string! baseUri, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimGroup!>!
+ScimKit.AspNetCore.ScimGroupService.ReplaceAsync(ScimKit.ScimTenantContext! tenant, string! id, ScimKit.ScimGroup! input, ScimKit.ScimVersionPrecondition! precondition, string! baseUri, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimGroup!>!
+ScimKit.AspNetCore.ScimGroupService.ScimGroupService(ScimKit.IScimUserStore! users, ScimKit.IScimGroupStore! groups, Microsoft.Extensions.Options.IOptions<ScimKit.AspNetCore.ScimKitOptions!>! options) -> void
+ScimKit.AspNetCore.ScimHttpResults
+ScimKit.AspNetCore.ScimKitOptions
+ScimKit.AspNetCore.ScimKitOptions.AddTenant(string! tenantId, params string![]! tokens) -> ScimKit.AspNetCore.ScimKitOptions!
+ScimKit.AspNetCore.ScimKitOptions.AddTenant(string! tenantId, ScimKit.AspNetCore.ScimPatchDialect patchDialect, params string![]! tokens) -> ScimKit.AspNetCore.ScimKitOptions!
+ScimKit.AspNetCore.ScimKitOptions.BasePath.get -> string!
+ScimKit.AspNetCore.ScimKitOptions.BasePath.set -> void
+ScimKit.AspNetCore.ScimKitOptions.DefaultPageSize.get -> int
+ScimKit.AspNetCore.ScimKitOptions.DefaultPageSize.set -> void
+ScimKit.AspNetCore.ScimKitOptions.FilterLimits.get -> ScimKit.Filter.ScimFilterLimits!
+ScimKit.AspNetCore.ScimKitOptions.FilterLimits.set -> void
+ScimKit.AspNetCore.ScimKitOptions.LicenseId.get -> string?
+ScimKit.AspNetCore.ScimKitOptions.LicenseId.set -> void
+ScimKit.AspNetCore.ScimKitOptions.MaxJsonDepth.get -> int
+ScimKit.AspNetCore.ScimKitOptions.MaxJsonDepth.set -> void
+ScimKit.AspNetCore.ScimKitOptions.MaxPageSize.get -> int
+ScimKit.AspNetCore.ScimKitOptions.MaxPageSize.set -> void
+ScimKit.AspNetCore.ScimKitOptions.MaxPatchOperations.get -> int
+ScimKit.AspNetCore.ScimKitOptions.MaxPatchOperations.set -> void
+ScimKit.AspNetCore.ScimKitOptions.MaxRequestBodyBytes.get -> int
+ScimKit.AspNetCore.ScimKitOptions.MaxRequestBodyBytes.set -> void
+ScimKit.AspNetCore.ScimKitOptions.ReduceHostingRequestLogging.get -> bool
+ScimKit.AspNetCore.ScimKitOptions.ReduceHostingRequestLogging.set -> void
+ScimKit.AspNetCore.ScimKitOptions.RequireIfMatch.get -> bool
+ScimKit.AspNetCore.ScimKitOptions.RequireIfMatch.set -> void
+ScimKit.AspNetCore.ScimKitOptions.ScimKitOptions() -> void
+ScimKit.AspNetCore.ScimKitOptions.TelemetryEnabled.get -> bool
+ScimKit.AspNetCore.ScimKitOptions.TelemetryEnabled.set -> void
+ScimKit.AspNetCore.ScimKitOptions.Tenants.get -> System.Collections.Generic.IReadOnlyList<ScimKit.AspNetCore.ScimTenant!>!
+ScimKit.AspNetCore.ScimPatchDialect
+ScimKit.AspNetCore.ScimPatchDialect.Auto = 0 -> ScimKit.AspNetCore.ScimPatchDialect
+ScimKit.AspNetCore.ScimPatchDialect.EntraId = 2 -> ScimKit.AspNetCore.ScimPatchDialect
+ScimKit.AspNetCore.ScimPatchDialect.Okta = 3 -> ScimKit.AspNetCore.ScimPatchDialect
+ScimKit.AspNetCore.ScimPatchDialect.Rfc7644 = 1 -> ScimKit.AspNetCore.ScimPatchDialect
+ScimKit.AspNetCore.ScimProjectionSelection
+ScimKit.AspNetCore.ScimProjectionSelection.<Clone>$() -> ScimKit.AspNetCore.ScimProjectionSelection!
+ScimKit.AspNetCore.ScimProjectionSelection.Attributes.get -> System.Collections.Generic.IReadOnlyList<ScimKit.Filter.ScimAttributePath!>!
+ScimKit.AspNetCore.ScimProjectionSelection.Attributes.init -> void
+ScimKit.AspNetCore.ScimProjectionSelection.Deconstruct(out System.Collections.Generic.IReadOnlyList<ScimKit.Filter.ScimAttributePath!>! Attributes, out System.Collections.Generic.IReadOnlyList<ScimKit.Filter.ScimAttributePath!>! ExcludedAttributes) -> void
+ScimKit.AspNetCore.ScimProjectionSelection.Equals(ScimKit.AspNetCore.ScimProjectionSelection? other) -> bool
+ScimKit.AspNetCore.ScimProjectionSelection.ExcludedAttributes.get -> System.Collections.Generic.IReadOnlyList<ScimKit.Filter.ScimAttributePath!>!
+ScimKit.AspNetCore.ScimProjectionSelection.ExcludedAttributes.init -> void
+ScimKit.AspNetCore.ScimProjectionSelection.ScimProjectionSelection(System.Collections.Generic.IReadOnlyList<ScimKit.Filter.ScimAttributePath!>! Attributes, System.Collections.Generic.IReadOnlyList<ScimKit.Filter.ScimAttributePath!>! ExcludedAttributes) -> void
+ScimKit.AspNetCore.ScimQueryParameters
+ScimKit.AspNetCore.ScimRequestReader
+ScimKit.AspNetCore.ScimRequestTenant
+ScimKit.AspNetCore.ScimResourceLocation
+ScimKit.AspNetCore.ScimResult
+ScimKit.AspNetCore.ScimResult.Body.get -> byte[]!
+ScimKit.AspNetCore.ScimResult.ETag.get -> string?
+ScimKit.AspNetCore.ScimResult.ExecuteAsync(Microsoft.AspNetCore.Http.HttpContext! httpContext) -> System.Threading.Tasks.Task!
+ScimKit.AspNetCore.ScimResult.HasBody.get -> bool
+ScimKit.AspNetCore.ScimResult.Location.get -> string?
+ScimKit.AspNetCore.ScimResult.ScimResult(byte[]! body, int statusCode, string? etag = null, string? location = null, bool hasBody = true) -> void
+ScimKit.AspNetCore.ScimResult.StatusCode.get -> int
+ScimKit.AspNetCore.ScimServiceCollectionExtensions
+ScimKit.AspNetCore.ScimTelemetry
+ScimKit.AspNetCore.ScimTelemetry.ScimTelemetry(Microsoft.Extensions.Options.IOptions<ScimKit.AspNetCore.ScimKitOptions!>? options = null) -> void
+ScimKit.AspNetCore.ScimTelemetry.StartRequest(string! method, string! resourceType, string? tenantId) -> ScimKit.AspNetCore.ScimTelemetryScope!
+ScimKit.AspNetCore.ScimTelemetryScope
+ScimKit.AspNetCore.ScimTelemetryScope.Dispose() -> void
+ScimKit.AspNetCore.ScimTelemetryScope.SetFilterComplexity(int nodes) -> void
+ScimKit.AspNetCore.ScimTelemetryScope.SetPatchOperationCount(int count) -> void
+ScimKit.AspNetCore.ScimTelemetryScope.SetStatusCode(int statusCode) -> void
+ScimKit.AspNetCore.ScimTenant
+ScimKit.AspNetCore.ScimTenant.Id.get -> string!
+ScimKit.AspNetCore.ScimTenant.PatchDialect.get -> ScimKit.AspNetCore.ScimPatchDialect
+ScimKit.AspNetCore.ScimTenant.ScimTenant(string! id, System.Collections.Generic.IReadOnlyList<string!>! tokens, ScimKit.AspNetCore.ScimPatchDialect patchDialect = ScimKit.AspNetCore.ScimPatchDialect.Auto) -> void
+ScimKit.AspNetCore.ScimUserService
+ScimKit.AspNetCore.ScimUserService.CreateAsync(ScimKit.ScimTenantContext! tenant, ScimKit.ScimUser! input, string! baseUri, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimUser!>!
+ScimKit.AspNetCore.ScimUserService.DeleteAsync(ScimKit.ScimTenantContext! tenant, string! id, ScimKit.ScimVersionPrecondition! precondition, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+ScimKit.AspNetCore.ScimUserService.GetAsync(ScimKit.ScimTenantContext! tenant, string! id, string! baseUri, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimUser!>!
+ScimKit.AspNetCore.ScimUserService.ListAsync(ScimKit.ScimTenantContext! tenant, ScimKit.AspNetCore.ParsedScimQuery! query, string! baseUri, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimListResponse<ScimKit.ScimUser!>!>!
+ScimKit.AspNetCore.ScimUserService.PatchAsync(ScimKit.ScimTenantContext! tenant, string! id, ScimKit.ScimPatchRequest! patch, ScimKit.ScimVersionPrecondition! precondition, string! baseUri, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimUser!>!
+ScimKit.AspNetCore.ScimUserService.ReplaceAsync(ScimKit.ScimTenantContext! tenant, string! id, ScimKit.ScimUser! input, ScimKit.ScimVersionPrecondition! precondition, string! baseUri, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimUser!>!
+ScimKit.AspNetCore.ScimUserService.ScimUserService(ScimKit.IScimUserStore! users, ScimKit.IScimGroupStore! groups, Microsoft.Extensions.Options.IOptions<ScimKit.AspNetCore.ScimKitOptions!>! options) -> void
+static ScimKit.AspNetCore.ScimEndpointRouteBuilderExtensions.MapScimKit(this Microsoft.AspNetCore.Routing.IEndpointRouteBuilder! endpoints, string? pattern = null) -> Microsoft.AspNetCore.Routing.IEndpointRouteBuilder!
+static ScimKit.AspNetCore.ScimHttpResults.Error(ScimKit.ScimError! error) -> ScimKit.AspNetCore.ScimResult!
+static ScimKit.AspNetCore.ScimHttpResults.Error(ScimKit.ScimException! exception) -> ScimKit.AspNetCore.ScimResult!
+static ScimKit.AspNetCore.ScimHttpResults.Group(ScimKit.ScimGroup! group, int statusCode = 200, string? etag = null, string? location = null) -> ScimKit.AspNetCore.ScimResult!
+static ScimKit.AspNetCore.ScimHttpResults.GroupList(ScimKit.ScimListResponse<ScimKit.ScimGroup!>! list, int statusCode = 200) -> ScimKit.AspNetCore.ScimResult!
+static ScimKit.AspNetCore.ScimHttpResults.NoContent() -> ScimKit.AspNetCore.ScimResult!
+static ScimKit.AspNetCore.ScimHttpResults.NotModified(string! etag) -> ScimKit.AspNetCore.ScimResult!
+static ScimKit.AspNetCore.ScimHttpResults.Raw(byte[]! body, int statusCode = 200, string? etag = null, string? location = null) -> ScimKit.AspNetCore.ScimResult!
+static ScimKit.AspNetCore.ScimHttpResults.User(ScimKit.ScimUser! user, int statusCode = 200, string? etag = null, string? location = null) -> ScimKit.AspNetCore.ScimResult!
+static ScimKit.AspNetCore.ScimHttpResults.UserList(ScimKit.ScimListResponse<ScimKit.ScimUser!>! list, int statusCode = 200) -> ScimKit.AspNetCore.ScimResult!
+static ScimKit.AspNetCore.ScimProjectionSelection.operator !=(ScimKit.AspNetCore.ScimProjectionSelection? left, ScimKit.AspNetCore.ScimProjectionSelection? right) -> bool
+static ScimKit.AspNetCore.ScimProjectionSelection.operator ==(ScimKit.AspNetCore.ScimProjectionSelection? left, ScimKit.AspNetCore.ScimProjectionSelection? right) -> bool
+static ScimKit.AspNetCore.ScimQueryParameters.Parse(Microsoft.AspNetCore.Http.IQueryCollection! query, ScimKit.AspNetCore.ScimKitOptions! options) -> ScimKit.AspNetCore.ParsedScimQuery!
+static ScimKit.AspNetCore.ScimQueryParameters.ParseProjection(Microsoft.AspNetCore.Http.IQueryCollection! query) -> ScimKit.AspNetCore.ScimProjectionSelection!
+static ScimKit.AspNetCore.ScimRequestReader.IsSupportedContentType(string? contentType) -> bool
+static ScimKit.AspNetCore.ScimRequestReader.ReadBytesAsync(Microsoft.AspNetCore.Http.HttpContext! context, ScimKit.AspNetCore.ScimKitOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<byte[]!>
+static ScimKit.AspNetCore.ScimRequestTenant.GetTenant(this Microsoft.AspNetCore.Http.HttpContext! context) -> ScimKit.AspNetCore.ScimTenant!
+static ScimKit.AspNetCore.ScimRequestTenant.GetTenantContext(this Microsoft.AspNetCore.Http.HttpContext! context) -> ScimKit.ScimTenantContext!
+static ScimKit.AspNetCore.ScimRequestTenant.TryGetTenant(this Microsoft.AspNetCore.Http.HttpContext! context) -> ScimKit.AspNetCore.ScimTenant?
+static ScimKit.AspNetCore.ScimResourceLocation.GetBaseUri(Microsoft.AspNetCore.Http.HttpContext! context, ScimKit.AspNetCore.ScimKitOptions! options) -> string!
+static ScimKit.AspNetCore.ScimResourceLocation.ResourceUri(Microsoft.AspNetCore.Http.HttpContext! context, ScimKit.AspNetCore.ScimKitOptions! options, string! resourceType, string! id) -> string!
+static ScimKit.AspNetCore.ScimServiceCollectionExtensions.AddScimKit(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<ScimKit.AspNetCore.ScimKitOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static ScimKit.AspNetCore.ScimTelemetry.HashTenant(string? tenantId) -> string!

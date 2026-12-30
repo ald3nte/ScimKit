@@ -42,17 +42,23 @@ public sealed class ScimTestServer : IAsyncDisposable
             options.AddTenant(DefaultTenantId, DefaultToken);
             options.AddTenant(OtherTenantId, OtherToken);
             configureOptions?.Invoke(options);
+            if (basePath is not null)
+            {
+                options.BasePath = basePath;
+            }
         });
         builder.Services.AddScimKitInMemoryStores();
         configureServices?.Invoke(builder.Services);
 
         var app = builder.Build();
-        app.MapScimKit(basePath);
+        app.MapScimKit();
         await app.StartAsync(cancellationToken);
         return new ScimTestServer(app);
     }
 
-    public ScimTestClient CreateClient(string tenantId = DefaultTenantId)
+    public ScimTestClient CreateClient() => CreateClient(DefaultTenantId);
+
+    public ScimTestClient CreateClient(string tenantId)
     {
         var tenant = Options.Tenants.FirstOrDefault(item => string.Equals(item.Id, tenantId, StringComparison.Ordinal))
             ?? throw new InvalidOperationException($"Tenant '{tenantId}' is not configured.");

@@ -1,0 +1,479 @@
+#nullable enable
+const ScimKit.Patch.ScimPatchPathParser.MaxPathLength = 512 -> int
+const ScimKit.ScimDate.Format = "yyyy-MM-dd'T'HH:mm:ss.fffffff'Z'" -> string!
+const ScimKit.ScimErrorTypes.InvalidFilter = "invalidFilter" -> string!
+const ScimKit.ScimErrorTypes.InvalidPath = "invalidPath" -> string!
+const ScimKit.ScimErrorTypes.InvalidSyntax = "invalidSyntax" -> string!
+const ScimKit.ScimErrorTypes.InvalidValue = "invalidValue" -> string!
+const ScimKit.ScimErrorTypes.InvalidVers = "invalidVers" -> string!
+const ScimKit.ScimErrorTypes.Mutability = "mutability" -> string!
+const ScimKit.ScimErrorTypes.NoTarget = "noTarget" -> string!
+const ScimKit.ScimErrorTypes.Sensitive = "sensitive" -> string!
+const ScimKit.ScimErrorTypes.TooMany = "tooMany" -> string!
+const ScimKit.ScimErrorTypes.Uniqueness = "uniqueness" -> string!
+const ScimKit.ScimSchemas.EnterpriseUser = "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User" -> string!
+const ScimKit.ScimSchemas.Error = "urn:ietf:params:scim:api:messages:2.0:Error" -> string!
+const ScimKit.ScimSchemas.Group = "urn:ietf:params:scim:schemas:core:2.0:Group" -> string!
+const ScimKit.ScimSchemas.ListResponse = "urn:ietf:params:scim:api:messages:2.0:ListResponse" -> string!
+const ScimKit.ScimSchemas.PatchOp = "urn:ietf:params:scim:api:messages:2.0:PatchOp" -> string!
+const ScimKit.ScimSchemas.ResourceType = "urn:ietf:params:scim:schemas:core:2.0:ResourceType" -> string!
+const ScimKit.ScimSchemas.Schema = "urn:ietf:params:scim:schemas:core:2.0:Schema" -> string!
+const ScimKit.ScimSchemas.ServiceProviderConfig = "urn:ietf:params:scim:schemas:core:2.0:ServiceProviderConfig" -> string!
+const ScimKit.ScimSchemas.User = "urn:ietf:params:scim:schemas:core:2.0:User" -> string!
+const ScimKit.ScimVersionMismatchException.DefaultDetail = "Resource version does not match the supplied ETag." -> string!
+override ScimKit.Filter.ScimAttributePath.ToString() -> string!
+override ScimKit.Json.ScimGroupJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> ScimKit.ScimGroup!
+override ScimKit.Json.ScimGroupJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, ScimKit.ScimGroup! value, System.Text.Json.JsonSerializerOptions! options) -> void
+override ScimKit.Json.ScimUserJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> ScimKit.ScimUser!
+override ScimKit.Json.ScimUserJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, ScimKit.ScimUser! value, System.Text.Json.JsonSerializerOptions! options) -> void
+override ScimKit.ScimPage<T>.Equals(object? obj) -> bool
+override ScimKit.ScimPage<T>.GetHashCode() -> int
+override ScimKit.ScimPage<T>.ToString() -> string!
+override ScimKit.ScimQuery.Equals(object? obj) -> bool
+override ScimKit.ScimQuery.GetHashCode() -> int
+override ScimKit.ScimQuery.ToString() -> string!
+override ScimKit.ScimTenantContext.Equals(object? obj) -> bool
+override ScimKit.ScimTenantContext.GetHashCode() -> int
+override ScimKit.ScimTenantContext.ToString() -> string!
+override ScimKit.ScimVersionPrecondition.Equals(object? obj) -> bool
+override ScimKit.ScimVersionPrecondition.GetHashCode() -> int
+override ScimKit.ScimVersionPrecondition.ToString() -> string!
+ScimKit.Filter.ScimAttributeBag
+ScimKit.Filter.ScimAttributeBag.ScimAttributeBag() -> void
+ScimKit.Filter.ScimAttributeBag.Set(string! name, object? value) -> ScimKit.Filter.ScimAttributeBag!
+ScimKit.Filter.ScimAttributeBag.SetExtension(string! schemaUri, ScimKit.Filter.ScimAttributeBag! extension) -> ScimKit.Filter.ScimAttributeBag!
+ScimKit.Filter.ScimAttributeExpression
+ScimKit.Filter.ScimAttributeExpression.Literal.get -> ScimKit.Filter.ScimLiteral?
+ScimKit.Filter.ScimAttributeExpression.Operator.get -> ScimKit.Filter.ScimFilterOperator
+ScimKit.Filter.ScimAttributeExpression.Path.get -> ScimKit.Filter.ScimAttributePath!
+ScimKit.Filter.ScimAttributeExpression.ScimAttributeExpression(ScimKit.Filter.ScimAttributePath! path, ScimKit.Filter.ScimFilterOperator operator, ScimKit.Filter.ScimLiteral? literal) -> void
+ScimKit.Filter.ScimAttributePath
+ScimKit.Filter.ScimAttributePath.Attribute.get -> string!
+ScimKit.Filter.ScimAttributePath.IsSchemaOnly.get -> bool
+ScimKit.Filter.ScimAttributePath.SchemaUri.get -> string?
+ScimKit.Filter.ScimAttributePath.ScimAttributePath(string? schemaUri, string! attribute, string? subAttribute = null) -> void
+ScimKit.Filter.ScimAttributePath.SubAttribute.get -> string?
+ScimKit.Filter.ScimFilterEvaluator
+ScimKit.Filter.ScimFilterLimits
+ScimKit.Filter.ScimFilterLimits.MaxDepth.get -> int
+ScimKit.Filter.ScimFilterLimits.MaxDepth.init -> void
+ScimKit.Filter.ScimFilterLimits.MaxLength.get -> int
+ScimKit.Filter.ScimFilterLimits.MaxLength.init -> void
+ScimKit.Filter.ScimFilterLimits.MaxNodes.get -> int
+ScimKit.Filter.ScimFilterLimits.MaxNodes.init -> void
+ScimKit.Filter.ScimFilterLimits.MaxTokens.get -> int
+ScimKit.Filter.ScimFilterLimits.MaxTokens.init -> void
+ScimKit.Filter.ScimFilterLimits.ScimFilterLimits() -> void
+ScimKit.Filter.ScimFilterMetrics
+ScimKit.Filter.ScimFilterNode
+ScimKit.Filter.ScimFilterNode.ScimFilterNode() -> void
+ScimKit.Filter.ScimFilterOperator
+ScimKit.Filter.ScimFilterOperator.Co = 2 -> ScimKit.Filter.ScimFilterOperator
+ScimKit.Filter.ScimFilterOperator.Eq = 0 -> ScimKit.Filter.ScimFilterOperator
+ScimKit.Filter.ScimFilterOperator.Ew = 4 -> ScimKit.Filter.ScimFilterOperator
+ScimKit.Filter.ScimFilterOperator.Ge = 6 -> ScimKit.Filter.ScimFilterOperator
+ScimKit.Filter.ScimFilterOperator.Gt = 5 -> ScimKit.Filter.ScimFilterOperator
+ScimKit.Filter.ScimFilterOperator.Le = 8 -> ScimKit.Filter.ScimFilterOperator
+ScimKit.Filter.ScimFilterOperator.Lt = 7 -> ScimKit.Filter.ScimFilterOperator
+ScimKit.Filter.ScimFilterOperator.Ne = 1 -> ScimKit.Filter.ScimFilterOperator
+ScimKit.Filter.ScimFilterOperator.Pr = 9 -> ScimKit.Filter.ScimFilterOperator
+ScimKit.Filter.ScimFilterOperator.Sw = 3 -> ScimKit.Filter.ScimFilterOperator
+ScimKit.Filter.ScimFilterParser
+ScimKit.Filter.ScimLiteral
+ScimKit.Filter.ScimLiteral.BooleanValue.get -> bool
+ScimKit.Filter.ScimLiteral.Kind.get -> ScimKit.Filter.ScimLiteralKind
+ScimKit.Filter.ScimLiteral.NumberValue.get -> double
+ScimKit.Filter.ScimLiteral.StringValue.get -> string?
+ScimKit.Filter.ScimLiteralKind
+ScimKit.Filter.ScimLiteralKind.Boolean = 2 -> ScimKit.Filter.ScimLiteralKind
+ScimKit.Filter.ScimLiteralKind.Null = 3 -> ScimKit.Filter.ScimLiteralKind
+ScimKit.Filter.ScimLiteralKind.Number = 1 -> ScimKit.Filter.ScimLiteralKind
+ScimKit.Filter.ScimLiteralKind.String = 0 -> ScimKit.Filter.ScimLiteralKind
+ScimKit.Filter.ScimLogicalExpression
+ScimKit.Filter.ScimLogicalExpression.IsAnd.get -> bool
+ScimKit.Filter.ScimLogicalExpression.Left.get -> ScimKit.Filter.ScimFilterNode!
+ScimKit.Filter.ScimLogicalExpression.Right.get -> ScimKit.Filter.ScimFilterNode!
+ScimKit.Filter.ScimLogicalExpression.ScimLogicalExpression(bool isAnd, ScimKit.Filter.ScimFilterNode! left, ScimKit.Filter.ScimFilterNode! right) -> void
+ScimKit.Filter.ScimNotExpression
+ScimKit.Filter.ScimNotExpression.Operand.get -> ScimKit.Filter.ScimFilterNode!
+ScimKit.Filter.ScimNotExpression.ScimNotExpression(ScimKit.Filter.ScimFilterNode! operand) -> void
+ScimKit.Filter.ScimValuePathExpression
+ScimKit.Filter.ScimValuePathExpression.Filter.get -> ScimKit.Filter.ScimFilterNode!
+ScimKit.Filter.ScimValuePathExpression.Path.get -> ScimKit.Filter.ScimAttributePath!
+ScimKit.Filter.ScimValuePathExpression.ScimValuePathExpression(ScimKit.Filter.ScimAttributePath! path, ScimKit.Filter.ScimFilterNode! filter) -> void
+ScimKit.IScimAtomicStore
+ScimKit.IScimAtomicStore.DeleteGroupWithMembershipsAsync(ScimKit.ScimTenantContext! tenant, string! groupId, ScimKit.ScimVersionPrecondition! precondition, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+ScimKit.IScimAtomicStore.DeleteUserWithMembershipsAsync(ScimKit.ScimTenantContext! tenant, string! userId, ScimKit.ScimVersionPrecondition! precondition, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+ScimKit.IScimGroupStore
+ScimKit.IScimGroupStore.CreateAsync(ScimKit.ScimTenantContext! tenant, ScimKit.ScimGroup! group, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimGroup!>!
+ScimKit.IScimGroupStore.DeleteAsync(ScimKit.ScimTenantContext! tenant, string! id, ScimKit.ScimVersionPrecondition! precondition, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+ScimKit.IScimGroupStore.FindByDisplayNameAsync(ScimKit.ScimTenantContext! tenant, string! displayName, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimGroup?>!
+ScimKit.IScimGroupStore.GetAsync(ScimKit.ScimTenantContext! tenant, string! id, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimGroup?>!
+ScimKit.IScimGroupStore.GetGroupsForMemberAsync(ScimKit.ScimTenantContext! tenant, string! memberId, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<ScimKit.ScimMemberReference!>!>!
+ScimKit.IScimGroupStore.QueryAsync(ScimKit.ScimTenantContext! tenant, ScimKit.ScimQuery! query, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimPage<ScimKit.ScimGroup!>!>!
+ScimKit.IScimGroupStore.RemoveMemberFromAllGroupsAsync(ScimKit.ScimTenantContext! tenant, string! memberId, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+ScimKit.IScimGroupStore.ReplaceAsync(ScimKit.ScimTenantContext! tenant, string! id, ScimKit.ScimGroup! replacement, ScimKit.ScimVersionPrecondition! precondition, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimGroup!>!
+ScimKit.IScimUserStore
+ScimKit.IScimUserStore.CreateAsync(ScimKit.ScimTenantContext! tenant, ScimKit.ScimUser! user, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimUser!>!
+ScimKit.IScimUserStore.DeleteAsync(ScimKit.ScimTenantContext! tenant, string! id, ScimKit.ScimVersionPrecondition! precondition, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+ScimKit.IScimUserStore.FindByUserNameAsync(ScimKit.ScimTenantContext! tenant, string! userName, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimUser?>!
+ScimKit.IScimUserStore.GetAsync(ScimKit.ScimTenantContext! tenant, string! id, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimUser?>!
+ScimKit.IScimUserStore.QueryAsync(ScimKit.ScimTenantContext! tenant, ScimKit.ScimQuery! query, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimPage<ScimKit.ScimUser!>!>!
+ScimKit.IScimUserStore.ReplaceAsync(ScimKit.ScimTenantContext! tenant, string! id, ScimKit.ScimUser! replacement, ScimKit.ScimVersionPrecondition! precondition, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimUser!>!
+ScimKit.Json.ScimGroupJsonConverter
+ScimKit.Json.ScimGroupJsonConverter.ScimGroupJsonConverter() -> void
+ScimKit.Json.ScimUserJsonConverter
+ScimKit.Json.ScimUserJsonConverter.ScimUserJsonConverter() -> void
+ScimKit.Patch.ScimPatchEngine
+ScimKit.Patch.ScimPatchPath
+ScimKit.Patch.ScimPatchPath.Attribute.get -> string?
+ScimKit.Patch.ScimPatchPath.IsSchemaOnly.get -> bool
+ScimKit.Patch.ScimPatchPath.SchemaUri.get -> string?
+ScimKit.Patch.ScimPatchPath.ScimPatchPath(string? schemaUri, string? attribute, string? subAttribute, ScimKit.Filter.ScimFilterNode? valueFilter) -> void
+ScimKit.Patch.ScimPatchPath.SubAttribute.get -> string?
+ScimKit.Patch.ScimPatchPath.ValueFilter.get -> ScimKit.Filter.ScimFilterNode?
+ScimKit.Patch.ScimPatchPathParser
+ScimKit.Projection.ScimAttributeProjection
+ScimKit.Projection.ScimAttributeProjectionPathParser
+ScimKit.ScimAddress
+ScimKit.ScimAddress.Country.get -> string?
+ScimKit.ScimAddress.Country.set -> void
+ScimKit.ScimAddress.Formatted.get -> string?
+ScimKit.ScimAddress.Formatted.set -> void
+ScimKit.ScimAddress.Locality.get -> string?
+ScimKit.ScimAddress.Locality.set -> void
+ScimKit.ScimAddress.PostalCode.get -> string?
+ScimKit.ScimAddress.PostalCode.set -> void
+ScimKit.ScimAddress.Primary.get -> bool?
+ScimKit.ScimAddress.Primary.set -> void
+ScimKit.ScimAddress.Region.get -> string?
+ScimKit.ScimAddress.Region.set -> void
+ScimKit.ScimAddress.ScimAddress() -> void
+ScimKit.ScimAddress.StreetAddress.get -> string?
+ScimKit.ScimAddress.StreetAddress.set -> void
+ScimKit.ScimAddress.Type.get -> string?
+ScimKit.ScimAddress.Type.set -> void
+ScimKit.ScimDate
+ScimKit.ScimEnterpriseUser
+ScimKit.ScimEnterpriseUser.CostCenter.get -> string?
+ScimKit.ScimEnterpriseUser.CostCenter.set -> void
+ScimKit.ScimEnterpriseUser.Department.get -> string?
+ScimKit.ScimEnterpriseUser.Department.set -> void
+ScimKit.ScimEnterpriseUser.Division.get -> string?
+ScimKit.ScimEnterpriseUser.Division.set -> void
+ScimKit.ScimEnterpriseUser.EmployeeNumber.get -> string?
+ScimKit.ScimEnterpriseUser.EmployeeNumber.set -> void
+ScimKit.ScimEnterpriseUser.IsEmpty.get -> bool
+ScimKit.ScimEnterpriseUser.Manager.get -> ScimKit.ScimManager?
+ScimKit.ScimEnterpriseUser.Manager.set -> void
+ScimKit.ScimEnterpriseUser.Organization.get -> string?
+ScimKit.ScimEnterpriseUser.Organization.set -> void
+ScimKit.ScimEnterpriseUser.ScimEnterpriseUser() -> void
+ScimKit.ScimError
+ScimKit.ScimError.Detail.get -> string?
+ScimKit.ScimError.Detail.set -> void
+ScimKit.ScimError.Schemas.get -> System.Collections.Generic.List<string!>!
+ScimKit.ScimError.Schemas.set -> void
+ScimKit.ScimError.ScimError() -> void
+ScimKit.ScimError.ScimType.get -> string?
+ScimKit.ScimError.ScimType.set -> void
+ScimKit.ScimError.Status.get -> string!
+ScimKit.ScimError.Status.set -> void
+ScimKit.ScimErrorTypes
+ScimKit.ScimETag
+ScimKit.ScimException
+ScimKit.ScimException.Detail.get -> string!
+ScimKit.ScimException.ScimException(int status, string? scimType, string! detail, System.Exception? innerException = null) -> void
+ScimKit.ScimException.ScimType.get -> string?
+ScimKit.ScimException.Status.get -> int
+ScimKit.ScimGroup
+ScimKit.ScimGroup.DisplayName.get -> string!
+ScimKit.ScimGroup.DisplayName.set -> void
+ScimKit.ScimGroup.ExternalId.get -> string?
+ScimKit.ScimGroup.ExternalId.set -> void
+ScimKit.ScimGroup.Id.get -> string?
+ScimKit.ScimGroup.Id.set -> void
+ScimKit.ScimGroup.Members.get -> System.Collections.Generic.List<ScimKit.ScimMemberReference!>?
+ScimKit.ScimGroup.Members.set -> void
+ScimKit.ScimGroup.Meta.get -> ScimKit.ScimMeta?
+ScimKit.ScimGroup.Meta.set -> void
+ScimKit.ScimGroup.Schemas.get -> System.Collections.Generic.List<string!>!
+ScimKit.ScimGroup.Schemas.set -> void
+ScimKit.ScimGroup.ScimGroup() -> void
+ScimKit.ScimId
+ScimKit.ScimInvalidFilterException
+ScimKit.ScimInvalidFilterException.ScimInvalidFilterException(string! detail) -> void
+ScimKit.ScimInvalidPathException
+ScimKit.ScimInvalidPathException.ScimInvalidPathException(string! detail) -> void
+ScimKit.ScimInvalidSyntaxException
+ScimKit.ScimInvalidSyntaxException.ScimInvalidSyntaxException(string! detail) -> void
+ScimKit.ScimInvalidValueException
+ScimKit.ScimInvalidValueException.ScimInvalidValueException(string! detail) -> void
+ScimKit.ScimJson
+ScimKit.ScimListResponse<T>
+ScimKit.ScimListResponse<T>.ItemsPerPage.get -> int
+ScimKit.ScimListResponse<T>.ItemsPerPage.set -> void
+ScimKit.ScimListResponse<T>.Resources.get -> System.Collections.Generic.List<T>?
+ScimKit.ScimListResponse<T>.Resources.set -> void
+ScimKit.ScimListResponse<T>.Schemas.get -> System.Collections.Generic.List<string!>!
+ScimKit.ScimListResponse<T>.Schemas.set -> void
+ScimKit.ScimListResponse<T>.ScimListResponse() -> void
+ScimKit.ScimListResponse<T>.StartIndex.get -> int
+ScimKit.ScimListResponse<T>.StartIndex.set -> void
+ScimKit.ScimListResponse<T>.TotalResults.get -> int
+ScimKit.ScimListResponse<T>.TotalResults.set -> void
+ScimKit.ScimManager
+ScimKit.ScimManager.DisplayName.get -> string?
+ScimKit.ScimManager.DisplayName.set -> void
+ScimKit.ScimManager.Ref.get -> string?
+ScimKit.ScimManager.Ref.set -> void
+ScimKit.ScimManager.ScimManager() -> void
+ScimKit.ScimManager.Value.get -> string?
+ScimKit.ScimManager.Value.set -> void
+ScimKit.ScimMemberReference
+ScimKit.ScimMemberReference.Display.get -> string?
+ScimKit.ScimMemberReference.Display.set -> void
+ScimKit.ScimMemberReference.Ref.get -> string?
+ScimKit.ScimMemberReference.Ref.set -> void
+ScimKit.ScimMemberReference.ScimMemberReference() -> void
+ScimKit.ScimMemberReference.Type.get -> string?
+ScimKit.ScimMemberReference.Type.set -> void
+ScimKit.ScimMemberReference.Value.get -> string?
+ScimKit.ScimMemberReference.Value.set -> void
+ScimKit.ScimMeta
+ScimKit.ScimMeta.Created.get -> System.DateTimeOffset?
+ScimKit.ScimMeta.Created.set -> void
+ScimKit.ScimMeta.LastModified.get -> System.DateTimeOffset?
+ScimKit.ScimMeta.LastModified.set -> void
+ScimKit.ScimMeta.Location.get -> string?
+ScimKit.ScimMeta.Location.set -> void
+ScimKit.ScimMeta.ResourceType.get -> string?
+ScimKit.ScimMeta.ResourceType.set -> void
+ScimKit.ScimMeta.ScimMeta() -> void
+ScimKit.ScimMeta.Version.get -> string?
+ScimKit.ScimMeta.Version.set -> void
+ScimKit.ScimMultiValue
+ScimKit.ScimMultiValue.Display.get -> string?
+ScimKit.ScimMultiValue.Display.set -> void
+ScimKit.ScimMultiValue.Primary.get -> bool?
+ScimKit.ScimMultiValue.Primary.set -> void
+ScimKit.ScimMultiValue.Ref.get -> string?
+ScimKit.ScimMultiValue.Ref.set -> void
+ScimKit.ScimMultiValue.ScimMultiValue() -> void
+ScimKit.ScimMultiValue.Type.get -> string?
+ScimKit.ScimMultiValue.Type.set -> void
+ScimKit.ScimMultiValue.Value.get -> string?
+ScimKit.ScimMultiValue.Value.set -> void
+ScimKit.ScimMutabilityException
+ScimKit.ScimMutabilityException.ScimMutabilityException(string! detail) -> void
+ScimKit.ScimName
+ScimKit.ScimName.FamilyName.get -> string?
+ScimKit.ScimName.FamilyName.set -> void
+ScimKit.ScimName.Formatted.get -> string?
+ScimKit.ScimName.Formatted.set -> void
+ScimKit.ScimName.GivenName.get -> string?
+ScimKit.ScimName.GivenName.set -> void
+ScimKit.ScimName.HonorificPrefix.get -> string?
+ScimKit.ScimName.HonorificPrefix.set -> void
+ScimKit.ScimName.HonorificSuffix.get -> string?
+ScimKit.ScimName.HonorificSuffix.set -> void
+ScimKit.ScimName.MiddleName.get -> string?
+ScimKit.ScimName.MiddleName.set -> void
+ScimKit.ScimName.ScimName() -> void
+ScimKit.ScimNoTargetException
+ScimKit.ScimNoTargetException.ScimNoTargetException(string! detail) -> void
+ScimKit.ScimNotFoundException
+ScimKit.ScimNotFoundException.ScimNotFoundException(string! detail = "Resource not found.") -> void
+ScimKit.ScimNotImplementedException
+ScimKit.ScimNotImplementedException.ScimNotImplementedException(string! detail) -> void
+ScimKit.ScimPage<T>
+ScimKit.ScimPage<T>.<Clone>$() -> ScimKit.ScimPage<T>!
+ScimKit.ScimPage<T>.Deconstruct(out System.Collections.Generic.IReadOnlyList<T>! Items, out int TotalResults, out int StartIndex) -> void
+ScimKit.ScimPage<T>.Equals(ScimKit.ScimPage<T>? other) -> bool
+ScimKit.ScimPage<T>.Items.get -> System.Collections.Generic.IReadOnlyList<T>!
+ScimKit.ScimPage<T>.Items.init -> void
+ScimKit.ScimPage<T>.ScimPage(System.Collections.Generic.IReadOnlyList<T>! Items, int TotalResults, int StartIndex) -> void
+ScimKit.ScimPage<T>.StartIndex.get -> int
+ScimKit.ScimPage<T>.StartIndex.init -> void
+ScimKit.ScimPage<T>.TotalResults.get -> int
+ScimKit.ScimPage<T>.TotalResults.init -> void
+ScimKit.ScimPatchOperation
+ScimKit.ScimPatchOperation.Op.get -> string!
+ScimKit.ScimPatchOperation.Op.set -> void
+ScimKit.ScimPatchOperation.Path.get -> string?
+ScimKit.ScimPatchOperation.Path.set -> void
+ScimKit.ScimPatchOperation.ScimPatchOperation() -> void
+ScimKit.ScimPatchOperation.Value.get -> System.Text.Json.JsonElement?
+ScimKit.ScimPatchOperation.Value.set -> void
+ScimKit.ScimPatchRequest
+ScimKit.ScimPatchRequest.Operations.get -> System.Collections.Generic.List<ScimKit.ScimPatchOperation!>!
+ScimKit.ScimPatchRequest.Operations.set -> void
+ScimKit.ScimPatchRequest.Schemas.get -> System.Collections.Generic.List<string!>!
+ScimKit.ScimPatchRequest.Schemas.set -> void
+ScimKit.ScimPatchRequest.ScimPatchRequest() -> void
+ScimKit.ScimPayloadTooLargeException
+ScimKit.ScimPayloadTooLargeException.ScimPayloadTooLargeException(string! detail = "Request body is too large.") -> void
+ScimKit.ScimPiiMasker
+ScimKit.ScimQuery
+ScimKit.ScimQuery.<Clone>$() -> ScimKit.ScimQuery!
+ScimKit.ScimQuery.Attributes.get -> System.Collections.Generic.IReadOnlyList<ScimKit.Filter.ScimAttributePath!>?
+ScimKit.ScimQuery.Attributes.init -> void
+ScimKit.ScimQuery.Count.get -> int
+ScimKit.ScimQuery.Count.init -> void
+ScimKit.ScimQuery.Equals(ScimKit.ScimQuery? other) -> bool
+ScimKit.ScimQuery.ExcludedAttributes.get -> System.Collections.Generic.IReadOnlyList<ScimKit.Filter.ScimAttributePath!>?
+ScimKit.ScimQuery.ExcludedAttributes.init -> void
+ScimKit.ScimQuery.Filter.get -> ScimKit.Filter.ScimFilterNode?
+ScimKit.ScimQuery.Filter.init -> void
+ScimKit.ScimQuery.ScimQuery() -> void
+ScimKit.ScimQuery.SortBy.get -> string?
+ScimKit.ScimQuery.SortBy.init -> void
+ScimKit.ScimQuery.SortDescending.get -> bool
+ScimKit.ScimQuery.SortDescending.init -> void
+ScimKit.ScimQuery.StartIndex.get -> int
+ScimKit.ScimQuery.StartIndex.init -> void
+ScimKit.ScimResourceComparer
+ScimKit.ScimSchemas
+ScimKit.ScimTenantContext
+ScimKit.ScimTenantContext.<Clone>$() -> ScimKit.ScimTenantContext!
+ScimKit.ScimTenantContext.Equals(ScimKit.ScimTenantContext? other) -> bool
+ScimKit.ScimTenantContext.ScimTenantContext(string! tenantId) -> void
+ScimKit.ScimTenantContext.TenantId.get -> string!
+ScimKit.ScimUniquenessException
+ScimKit.ScimUniquenessException.ScimUniquenessException(string! detail, System.Exception? innerException = null) -> void
+ScimKit.ScimUnsupportedMediaTypeException
+ScimKit.ScimUnsupportedMediaTypeException.ScimUnsupportedMediaTypeException(string! detail = "Unsupported media type. Use application/scim+json or application/json.") -> void
+ScimKit.ScimUser
+ScimKit.ScimUser.Active.get -> bool
+ScimKit.ScimUser.Active.set -> void
+ScimKit.ScimUser.Addresses.get -> System.Collections.Generic.List<ScimKit.ScimAddress!>?
+ScimKit.ScimUser.Addresses.set -> void
+ScimKit.ScimUser.DisplayName.get -> string?
+ScimKit.ScimUser.DisplayName.set -> void
+ScimKit.ScimUser.Emails.get -> System.Collections.Generic.List<ScimKit.ScimMultiValue!>?
+ScimKit.ScimUser.Emails.set -> void
+ScimKit.ScimUser.EnterpriseUser.get -> ScimKit.ScimEnterpriseUser?
+ScimKit.ScimUser.EnterpriseUser.set -> void
+ScimKit.ScimUser.Entitlements.get -> System.Collections.Generic.List<ScimKit.ScimMultiValue!>?
+ScimKit.ScimUser.Entitlements.set -> void
+ScimKit.ScimUser.ExternalId.get -> string?
+ScimKit.ScimUser.ExternalId.set -> void
+ScimKit.ScimUser.Groups.get -> System.Collections.Generic.List<ScimKit.ScimMemberReference!>?
+ScimKit.ScimUser.Groups.set -> void
+ScimKit.ScimUser.Id.get -> string?
+ScimKit.ScimUser.Id.set -> void
+ScimKit.ScimUser.Ims.get -> System.Collections.Generic.List<ScimKit.ScimMultiValue!>?
+ScimKit.ScimUser.Ims.set -> void
+ScimKit.ScimUser.Locale.get -> string?
+ScimKit.ScimUser.Locale.set -> void
+ScimKit.ScimUser.Meta.get -> ScimKit.ScimMeta?
+ScimKit.ScimUser.Meta.set -> void
+ScimKit.ScimUser.Name.get -> ScimKit.ScimName?
+ScimKit.ScimUser.Name.set -> void
+ScimKit.ScimUser.NickName.get -> string?
+ScimKit.ScimUser.NickName.set -> void
+ScimKit.ScimUser.Password.get -> string?
+ScimKit.ScimUser.Password.set -> void
+ScimKit.ScimUser.PhoneNumbers.get -> System.Collections.Generic.List<ScimKit.ScimMultiValue!>?
+ScimKit.ScimUser.PhoneNumbers.set -> void
+ScimKit.ScimUser.Photos.get -> System.Collections.Generic.List<ScimKit.ScimMultiValue!>?
+ScimKit.ScimUser.Photos.set -> void
+ScimKit.ScimUser.PreferredLanguage.get -> string?
+ScimKit.ScimUser.PreferredLanguage.set -> void
+ScimKit.ScimUser.ProfileUrl.get -> string?
+ScimKit.ScimUser.ProfileUrl.set -> void
+ScimKit.ScimUser.Roles.get -> System.Collections.Generic.List<ScimKit.ScimMultiValue!>?
+ScimKit.ScimUser.Roles.set -> void
+ScimKit.ScimUser.Schemas.get -> System.Collections.Generic.List<string!>!
+ScimKit.ScimUser.Schemas.set -> void
+ScimKit.ScimUser.ScimUser() -> void
+ScimKit.ScimUser.TimeZone.get -> string?
+ScimKit.ScimUser.TimeZone.set -> void
+ScimKit.ScimUser.Title.get -> string?
+ScimKit.ScimUser.Title.set -> void
+ScimKit.ScimUser.UserName.get -> string!
+ScimKit.ScimUser.UserName.set -> void
+ScimKit.ScimUser.UserType.get -> string?
+ScimKit.ScimUser.UserType.set -> void
+ScimKit.ScimUser.X509Certificates.get -> System.Collections.Generic.List<ScimKit.ScimMultiValue!>?
+ScimKit.ScimUser.X509Certificates.set -> void
+ScimKit.ScimVersion
+ScimKit.ScimVersionMismatchException
+ScimKit.ScimVersionMismatchException.ScimVersionMismatchException() -> void
+ScimKit.ScimVersionMismatchException.ScimVersionMismatchException(string! detail) -> void
+ScimKit.ScimVersionMismatchException.ScimVersionMismatchException(System.Exception! innerException) -> void
+ScimKit.ScimVersionPrecondition
+ScimKit.ScimVersionPrecondition.<Clone>$() -> ScimKit.ScimVersionPrecondition!
+ScimKit.ScimVersionPrecondition.Equals(ScimKit.ScimVersionPrecondition? other) -> bool
+ScimKit.ScimVersionPrecondition.ExpectedVersion.get -> string?
+ScimKit.ScimVersionPrecondition.ExpectedVersion.init -> void
+ScimKit.ScimVersionPrecondition.IsSatisfiedBy(string? currentVersion) -> bool
+ScimKit.ScimVersionPrecondition.IsSpecified.get -> bool
+ScimKit.ScimVersionPrecondition.IsSpecified.init -> void
+ScimKit.ScimVersionPrecondition.ScimVersionPrecondition() -> void
+ScimKit.ScimVersionPrecondition.Wildcard.get -> bool
+ScimKit.ScimVersionPrecondition.Wildcard.init -> void
+static ScimKit.Filter.ScimAttributeBag.FromAddress(ScimKit.ScimAddress! address) -> ScimKit.Filter.ScimAttributeBag!
+static ScimKit.Filter.ScimAttributeBag.FromGroup(ScimKit.ScimGroup! group) -> ScimKit.Filter.ScimAttributeBag!
+static ScimKit.Filter.ScimAttributeBag.FromMemberReference(ScimKit.ScimMemberReference! member) -> ScimKit.Filter.ScimAttributeBag!
+static ScimKit.Filter.ScimAttributeBag.FromMultiValue(ScimKit.ScimMultiValue! value) -> ScimKit.Filter.ScimAttributeBag!
+static ScimKit.Filter.ScimAttributeBag.FromUser(ScimKit.ScimUser! user) -> ScimKit.Filter.ScimAttributeBag!
+static ScimKit.Filter.ScimAttributePath.ForSchema(string! schemaUri) -> ScimKit.Filter.ScimAttributePath!
+static ScimKit.Filter.ScimFilterEvaluator.Matches(ScimKit.Filter.ScimFilterNode! filter, ScimKit.Filter.ScimAttributeBag! resource) -> bool
+static ScimKit.Filter.ScimFilterEvaluator.MatchesValueFilter(ScimKit.Filter.ScimFilterNode! filter, ScimKit.Filter.ScimAttributeBag! item) -> bool
+static ScimKit.Filter.ScimFilterLimits.Default.get -> ScimKit.Filter.ScimFilterLimits!
+static ScimKit.Filter.ScimFilterMetrics.CountNodes(ScimKit.Filter.ScimFilterNode? filter) -> int
+static ScimKit.Filter.ScimFilterParser.Parse(System.ReadOnlySpan<char> input, ScimKit.Filter.ScimFilterLimits? limits = null) -> ScimKit.Filter.ScimFilterNode!
+static ScimKit.Filter.ScimLiteral.FromBoolean(bool value) -> ScimKit.Filter.ScimLiteral!
+static ScimKit.Filter.ScimLiteral.FromNumber(double value) -> ScimKit.Filter.ScimLiteral!
+static ScimKit.Filter.ScimLiteral.FromString(string! value) -> ScimKit.Filter.ScimLiteral!
+static ScimKit.Filter.ScimLiteral.Null.get -> ScimKit.Filter.ScimLiteral!
+static ScimKit.Patch.ScimPatchEngine.Apply(ScimKit.ScimGroup! group, System.Collections.Generic.IReadOnlyList<ScimKit.ScimPatchOperation!>! operations) -> ScimKit.ScimGroup!
+static ScimKit.Patch.ScimPatchEngine.Apply(ScimKit.ScimGroup! group, System.Collections.Generic.IReadOnlyList<ScimKit.ScimPatchOperation!>! operations, ScimKit.Filter.ScimFilterLimits? limits) -> ScimKit.ScimGroup!
+static ScimKit.Patch.ScimPatchEngine.Apply(ScimKit.ScimUser! user, System.Collections.Generic.IReadOnlyList<ScimKit.ScimPatchOperation!>! operations) -> ScimKit.ScimUser!
+static ScimKit.Patch.ScimPatchEngine.Apply(ScimKit.ScimUser! user, System.Collections.Generic.IReadOnlyList<ScimKit.ScimPatchOperation!>! operations, ScimKit.Filter.ScimFilterLimits? limits) -> ScimKit.ScimUser!
+static ScimKit.Patch.ScimPatchPathParser.Parse(string? path, ScimKit.Filter.ScimFilterLimits? limits = null) -> ScimKit.Patch.ScimPatchPath!
+static ScimKit.Projection.ScimAttributeProjection.Apply(ScimKit.ScimGroup! group, System.Collections.Generic.IReadOnlyList<ScimKit.Filter.ScimAttributePath!>? attributes, System.Collections.Generic.IReadOnlyList<ScimKit.Filter.ScimAttributePath!>? excludedAttributes) -> ScimKit.ScimGroup!
+static ScimKit.Projection.ScimAttributeProjection.Apply(ScimKit.ScimUser! user, System.Collections.Generic.IReadOnlyList<ScimKit.Filter.ScimAttributePath!>? attributes, System.Collections.Generic.IReadOnlyList<ScimKit.Filter.ScimAttributePath!>? excludedAttributes) -> ScimKit.ScimUser!
+static ScimKit.Projection.ScimAttributeProjectionPathParser.ParseList(System.Collections.Generic.IEnumerable<string!>? values) -> System.Collections.Generic.IReadOnlyList<ScimKit.Filter.ScimAttributePath!>!
+static ScimKit.Projection.ScimAttributeProjectionPathParser.ParseOne(string! token) -> ScimKit.Filter.ScimAttributePath?
+static ScimKit.ScimDate.ToJson(System.DateTimeOffset value) -> string!
+static ScimKit.ScimDate.TryParse(string? value, out System.DateTimeOffset result) -> bool
+static ScimKit.ScimError.Create(int status, string? scimType, string? detail) -> ScimKit.ScimError!
+static ScimKit.ScimError.FromException(ScimKit.ScimException! exception) -> ScimKit.ScimError!
+static ScimKit.ScimETag.Matches(string? header, string? currentVersion) -> bool
+static ScimKit.ScimETag.Normalize(string? tag) -> string!
+static ScimKit.ScimId.New() -> string!
+static ScimKit.ScimJson.DeserializeError(System.ReadOnlySpan<byte> utf8Json) -> ScimKit.ScimError!
+static ScimKit.ScimJson.DeserializeGroup(System.ReadOnlySpan<byte> utf8Json) -> ScimKit.ScimGroup!
+static ScimKit.ScimJson.DeserializeGroup(System.ReadOnlySpan<char> json) -> ScimKit.ScimGroup!
+static ScimKit.ScimJson.DeserializeGroupList(System.ReadOnlySpan<byte> utf8Json) -> ScimKit.ScimListResponse<ScimKit.ScimGroup!>!
+static ScimKit.ScimJson.DeserializePatchRequest(System.ReadOnlySpan<byte> utf8Json) -> ScimKit.ScimPatchRequest!
+static ScimKit.ScimJson.DeserializeUser(System.ReadOnlySpan<byte> utf8Json) -> ScimKit.ScimUser!
+static ScimKit.ScimJson.DeserializeUser(System.ReadOnlySpan<char> json) -> ScimKit.ScimUser!
+static ScimKit.ScimJson.DeserializeUserList(System.ReadOnlySpan<byte> utf8Json) -> ScimKit.ScimListResponse<ScimKit.ScimUser!>!
+static ScimKit.ScimJson.SerializeError(ScimKit.ScimError! error) -> byte[]!
+static ScimKit.ScimJson.SerializeGroup(ScimKit.ScimGroup! group) -> byte[]!
+static ScimKit.ScimJson.SerializeGroupList(ScimKit.ScimListResponse<ScimKit.ScimGroup!>! list) -> byte[]!
+static ScimKit.ScimJson.SerializePatchRequest(ScimKit.ScimPatchRequest! request) -> byte[]!
+static ScimKit.ScimJson.SerializeUser(ScimKit.ScimUser! user) -> byte[]!
+static ScimKit.ScimJson.SerializeUserList(ScimKit.ScimListResponse<ScimKit.ScimUser!>! list) -> byte[]!
+static ScimKit.ScimJson.SerializeWithTypeInfo<T>(T value, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T>! typeInfo) -> byte[]!
+static ScimKit.ScimPage<T>.operator !=(ScimKit.ScimPage<T>? left, ScimKit.ScimPage<T>? right) -> bool
+static ScimKit.ScimPage<T>.operator ==(ScimKit.ScimPage<T>? left, ScimKit.ScimPage<T>? right) -> bool
+static ScimKit.ScimPiiMasker.MaskEmail(string? email) -> string!
+static ScimKit.ScimPiiMasker.MaskName(string? name) -> string!
+static ScimKit.ScimPiiMasker.MaskUserName(string? userName) -> string!
+static ScimKit.ScimPiiMasker.MaskValue(string? value) -> string!
+static ScimKit.ScimQuery.operator !=(ScimKit.ScimQuery? left, ScimKit.ScimQuery? right) -> bool
+static ScimKit.ScimQuery.operator ==(ScimKit.ScimQuery? left, ScimKit.ScimQuery? right) -> bool
+static ScimKit.ScimResourceComparer.ContentEquals(ScimKit.ScimGroup? left, ScimKit.ScimGroup? right) -> bool
+static ScimKit.ScimResourceComparer.ContentEquals(ScimKit.ScimUser? left, ScimKit.ScimUser? right) -> bool
+static ScimKit.ScimTenantContext.operator !=(ScimKit.ScimTenantContext? left, ScimKit.ScimTenantContext? right) -> bool
+static ScimKit.ScimTenantContext.operator ==(ScimKit.ScimTenantContext? left, ScimKit.ScimTenantContext? right) -> bool
+static ScimKit.ScimVersion.New() -> string!
+static ScimKit.ScimVersionPrecondition.Any.get -> ScimKit.ScimVersionPrecondition!
+static ScimKit.ScimVersionPrecondition.ForVersion(string! version) -> ScimKit.ScimVersionPrecondition!
+static ScimKit.ScimVersionPrecondition.None.get -> ScimKit.ScimVersionPrecondition!
+static ScimKit.ScimVersionPrecondition.operator !=(ScimKit.ScimVersionPrecondition? left, ScimKit.ScimVersionPrecondition? right) -> bool
+static ScimKit.ScimVersionPrecondition.operator ==(ScimKit.ScimVersionPrecondition? left, ScimKit.ScimVersionPrecondition? right) -> bool

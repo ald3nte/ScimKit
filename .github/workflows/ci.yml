@@ -10,6 +10,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   DOTNET_NOLOGO: "true"
   DOTNET_CLI_TELEMETRY_OPTOUT: "true"
@@ -17,15 +21,19 @@ env:
 
 jobs:
   build-test:
-    name: Build and test (${{ matrix.tfm }})
-    runs-on: ubuntu-latest
+    name: build-test (${{ matrix.os }}, ${{ matrix.tfm }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-latest, windows-latest]
         tfm: [net10.0, net11.0]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: |
             10.0.x
@@ -38,35 +46,77 @@ jobs:
         run: dotnet test tests/ScimKit.Tests/ScimKit.Tests.csproj -c Release -f ${{ matrix.tfm }} --no-build --logger "trx;LogFileName=test-${{ matrix.tfm }}.trx" --results-directory TestResults
       - name: Upload test results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: test-results-${{ matrix.tfm }}
+          name: test-results-${{ matrix.os }}-${{ matrix.tfm }}
           path: TestResults
+          retention-days: 7
 
-  pack:
-    name: Pack NuGet packages
-    runs-on: ubuntu-latest
-    needs: build-test
+  smoke-minimal-app:
+    name: smoke-minimal-app (windows-latest)
+    runs-on: windows-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: |
             10.0.x
             11.0.x
-      - name: Pack
-        run: dotnet pack ScimKit.sln -c Release -o artifacts/packages --include-symbols -p:SymbolPackageFormat=snupkg -p:ContinuousIntegrationBuild=true
-      - uses: actions/upload-artifact@v4
+      - name: Run minimal app smoke test
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/smoke-minimal-app.ps1 -Dotnet dotnet -Framework net11.0
+
+  pack-verify:
+    name: pack-verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - name: Restore and build
+        run: |
+          dotnet restore ScimKit.sln
+          dotnet build ScimKit.sln -c Release --no-restore
+      - name: Pack the four library projects
+        run: |
+          mkdir -p artifacts/packages
+          dotnet pack src/ScimKit/ScimKit.csproj -c Release --no-build -o artifacts/packages
+          dotnet pack src/ScimKit.AspNetCore/ScimKit.AspNetCore.csproj -c Release --no-build -o artifacts/packages
+          dotnet pack src/ScimKit.EntityFrameworkCore/ScimKit.EntityFrameworkCore.csproj -c Release --no-build -o artifacts/packages
+          dotnet pack src/ScimKit.Testing/ScimKit.Testing.csproj -c Release --no-build -o artifacts/packages
+      - name: Verify package contents and metadata
+        shell: pwsh
+        run: pwsh -NoProfile -File scripts/verify-packages.ps1 -PackageDirectory artifacts/packages
+      - name: Verify fresh consumer projects from local feed
+        shell: pwsh
+        run: pwsh -NoProfile -File scripts/verify-consumer.ps1 -Dotnet dotnet -PackageDirectory artifacts/packages
+      - name: Compute checksums
+        run: sha256sum artifacts/packages/* > artifacts/packages/SHA256SUMS.txt
+      - name: Upload NuGet packages
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: nuget-packages
           path: artifacts/packages
+          retention-days: 7
 
   aot-sample:
-    name: AOT publish sample (linux-x64)
+    name: aot-sample (linux-x64)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: |
             10.0.x
@@ -101,13 +151,85 @@ jobs:
             --data '{"schemas":["urn:ietf:params:scim:schemas:core:2.0:Group"],"displayName":"AOT Group","members":[{"value":"'"$ID"'","type":"User"}]}' \
             http://127.0.0.1:5199/scim/v2/Groups | grep -q '"displayName":"AOT Group"'
 
-  benchmark-smoke:
-    name: Benchmark smoke (net10.0 host)
+  sql-providers:
+    name: sql-providers
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: "ScimKit_Test_Passw0rd!"
+        ports:
+          - 1433:1433
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'ScimKit_Test_Passw0rd!' -C -Q 'SELECT 1'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 12
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: scimkit
+          POSTGRES_PASSWORD: scimkit
+          POSTGRES_DB: scimkit_tests
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U scimkit -d scimkit_tests"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      SCIMKIT_TEST_SQLSERVER: "Server=localhost,1433;Database=ScimKitTests;User Id=sa;Password=ScimKit_Test_Passw0rd!;TrustServerCertificate=True;Encrypt=False;"
+      SCIMKIT_TEST_POSTGRES: "Host=localhost;Port=5432;Database=scimkit_tests;Username=scimkit;Password=scimkit"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - name: Restore and build
+        run: |
+          dotnet restore ScimKit.sln
+          dotnet build ScimKit.sln -c Release --no-restore
+      - name: Test net10.0 against SQL Server and PostgreSQL
+        run: dotnet test tests/ScimKit.Tests/ScimKit.Tests.csproj -c Release -f net10.0 --no-build
+      - name: Test net11.0 against SQL Server and PostgreSQL
+        run: dotnet test tests/ScimKit.Tests/ScimKit.Tests.csproj -c Release -f net11.0 --no-build
+
+  dependency-audit:
+    name: dependency-audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - name: Restore with NuGet audit policy
+        run: dotnet restore ScimKit.sln
+      - name: Report vulnerable dependencies
+        run: dotnet list ScimKit.sln package --vulnerable --include-transitive
+
+  benchmark-smoke:
+    name: benchmark-smoke (net10.0)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     if: github.event_name == 'workflow_dispatch'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: |
             10.0.x

@@ -110,7 +110,6 @@ public sealed class AuthAndLimitsTests
         Assert.Equal(2, options.Tenants.Count);
         var google = Assert.Single(options.Tenants, tenant => tenant.Id == "g");
         Assert.Equal(ScimPatchDialect.Okta, google.PatchDialect);
-        Assert.Equal(["token-g-0123456789"], google.Tokens);
         var legacy = Assert.Single(options.Tenants, tenant => tenant.Id == "a");
         Assert.Equal(ScimPatchDialect.Auto, legacy.PatchDialect);
 

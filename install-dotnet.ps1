@@ -13,8 +13,17 @@ $ErrorActionPreference = 'Stop'
 $installDir = Join-Path $PSScriptRoot '.dotnet'
 $script = Join-Path $env:TEMP "dotnet-install-$([guid]::NewGuid()).ps1"
 
+# Dev-only installer helper. Pin the official dotnet-install.ps1 to a commit and verify its SHA-256.
+# This script is for local development; release CI uses actions/setup-dotnet with pinned action SHA.
+$installerUrl = 'https://raw.githubusercontent.com/dotnet/install-scripts/ee83f9c42135205be4e0503bd472b6f99c9b7d51/src/dotnet-install.ps1'
+$installerSha256 = '3bb07bc8025211836c1e4f9d3f6a044e55b1fb6eec518a6c78851d04e210442b'
+
 try {
-    Invoke-WebRequest -Uri 'https://dot.net/v1/dotnet-install.ps1' -OutFile $script -UseBasicParsing
+    Invoke-WebRequest -Uri $installerUrl -OutFile $script -UseBasicParsing
+    $actualHash = (Get-FileHash -LiteralPath $script -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($actualHash -ne $installerSha256) {
+        throw "Pinned dotnet-install.ps1 checksum mismatch: expected $installerSha256, got $actualHash."
+    }
     & $script -Version '11.0.101' -InstallDir $installDir -NoPath
     if ($LASTEXITCODE -ne 0) { throw "Failed to install .NET SDK 11.0.101 (exit $LASTEXITCODE)." }
     & $script -Version '10.0.405' -InstallDir $installDir -NoPath

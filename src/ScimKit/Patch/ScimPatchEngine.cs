@@ -9,7 +9,10 @@ namespace ScimKit.Patch;
 /// </summary>
 public static class ScimPatchEngine
 {
-    public static ScimUser Apply(ScimUser user, IReadOnlyList<ScimPatchOperation> operations, ScimFilterLimits? limits = null)
+    public static ScimUser Apply(ScimUser user, IReadOnlyList<ScimPatchOperation> operations) =>
+        Apply(user, operations, limits: null);
+
+    public static ScimUser Apply(ScimUser user, IReadOnlyList<ScimPatchOperation> operations, ScimFilterLimits? limits)
     {
         ArgumentNullException.ThrowIfNull(user);
         ArgumentNullException.ThrowIfNull(operations);
@@ -24,7 +27,10 @@ public static class ScimPatchEngine
         return result;
     }
 
-    public static ScimGroup Apply(ScimGroup group, IReadOnlyList<ScimPatchOperation> operations, ScimFilterLimits? limits = null)
+    public static ScimGroup Apply(ScimGroup group, IReadOnlyList<ScimPatchOperation> operations) =>
+        Apply(group, operations, limits: null);
+
+    public static ScimGroup Apply(ScimGroup group, IReadOnlyList<ScimPatchOperation> operations, ScimFilterLimits? limits)
     {
         ArgumentNullException.ThrowIfNull(group);
         ArgumentNullException.ThrowIfNull(operations);

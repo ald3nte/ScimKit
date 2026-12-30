@@ -1,0 +1,116 @@
+#nullable enable
+const ScimKit.Testing.ScimTestServer.DefaultTenantId = "test-tenant" -> string!
+const ScimKit.Testing.ScimTestServer.DefaultToken = "test-token-0123456789" -> string!
+const ScimKit.Testing.ScimTestServer.OtherTenantId = "other-tenant" -> string!
+const ScimKit.Testing.ScimTestServer.OtherToken = "other-token-0123456789" -> string!
+override ScimKit.Testing.ScenarioResult.ToString() -> string!
+override ScimKit.Testing.ScenarioStepResult.Equals(object? obj) -> bool
+override ScimKit.Testing.ScenarioStepResult.GetHashCode() -> int
+override ScimKit.Testing.ScenarioStepResult.ToString() -> string!
+ScimKit.Testing.InMemoryScimStore
+ScimKit.Testing.InMemoryScimStore.CreateAsync(ScimKit.ScimTenantContext! tenant, ScimKit.ScimGroup! group) -> System.Threading.Tasks.Task<ScimKit.ScimGroup!>!
+ScimKit.Testing.InMemoryScimStore.CreateAsync(ScimKit.ScimTenantContext! tenant, ScimKit.ScimGroup! group, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task<ScimKit.ScimGroup!>!
+ScimKit.Testing.InMemoryScimStore.CreateAsync(ScimKit.ScimTenantContext! tenant, ScimKit.ScimUser! user) -> System.Threading.Tasks.Task<ScimKit.ScimUser!>!
+ScimKit.Testing.InMemoryScimStore.CreateAsync(ScimKit.ScimTenantContext! tenant, ScimKit.ScimUser! user, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task<ScimKit.ScimUser!>!
+ScimKit.Testing.InMemoryScimStore.DeleteAsync(ScimKit.ScimTenantContext! tenant, string! id, ScimKit.ScimVersionPrecondition! precondition, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+ScimKit.Testing.InMemoryScimStore.DeleteGroupWithMembershipsAsync(ScimKit.ScimTenantContext! tenant, string! groupId, ScimKit.ScimVersionPrecondition! precondition, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+ScimKit.Testing.InMemoryScimStore.DeleteUserWithMembershipsAsync(ScimKit.ScimTenantContext! tenant, string! userId, ScimKit.ScimVersionPrecondition! precondition, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+ScimKit.Testing.InMemoryScimStore.FindByDisplayNameAsync(ScimKit.ScimTenantContext! tenant, string! displayName, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimGroup?>!
+ScimKit.Testing.InMemoryScimStore.FindByUserNameAsync(ScimKit.ScimTenantContext! tenant, string! userName, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimUser?>!
+ScimKit.Testing.InMemoryScimStore.GetAsync(ScimKit.ScimTenantContext! tenant, string! id, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimUser?>!
+ScimKit.Testing.InMemoryScimStore.GetGroupsForMemberAsync(ScimKit.ScimTenantContext! tenant, string! memberId, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<ScimKit.ScimMemberReference!>!>!
+ScimKit.Testing.InMemoryScimStore.InMemoryScimStore(System.TimeProvider? timeProvider = null) -> void
+ScimKit.Testing.InMemoryScimStore.QueryAsync(ScimKit.ScimTenantContext! tenant, ScimKit.ScimQuery! query, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimPage<ScimKit.ScimUser!>!>!
+ScimKit.Testing.InMemoryScimStore.RemoveMemberFromAllGroupsAsync(ScimKit.ScimTenantContext! tenant, string! memberId, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+ScimKit.Testing.InMemoryScimStore.ReplaceAsync(ScimKit.ScimTenantContext! tenant, string! id, ScimKit.ScimGroup! replacement, ScimKit.ScimVersionPrecondition! precondition) -> System.Threading.Tasks.Task<ScimKit.ScimGroup!>!
+ScimKit.Testing.InMemoryScimStore.ReplaceAsync(ScimKit.ScimTenantContext! tenant, string! id, ScimKit.ScimGroup! replacement, ScimKit.ScimVersionPrecondition! precondition, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task<ScimKit.ScimGroup!>!
+ScimKit.Testing.InMemoryScimStore.ReplaceAsync(ScimKit.ScimTenantContext! tenant, string! id, ScimKit.ScimUser! replacement, ScimKit.ScimVersionPrecondition! precondition) -> System.Threading.Tasks.Task<ScimKit.ScimUser!>!
+ScimKit.Testing.InMemoryScimStore.ReplaceAsync(ScimKit.ScimTenantContext! tenant, string! id, ScimKit.ScimUser! replacement, ScimKit.ScimVersionPrecondition! precondition, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task<ScimKit.ScimUser!>!
+ScimKit.Testing.ScenarioResult
+ScimKit.Testing.ScenarioResult.Name.get -> string!
+ScimKit.Testing.ScenarioResult.Passed.get -> bool
+ScimKit.Testing.ScenarioResult.ScenarioResult(string! name, System.Collections.Generic.IReadOnlyList<ScimKit.Testing.ScenarioStepResult!>! steps) -> void
+ScimKit.Testing.ScenarioResult.Steps.get -> System.Collections.Generic.IReadOnlyList<ScimKit.Testing.ScenarioStepResult!>!
+ScimKit.Testing.ScenarioStepResult
+ScimKit.Testing.ScenarioStepResult.<Clone>$() -> ScimKit.Testing.ScenarioStepResult!
+ScimKit.Testing.ScenarioStepResult.Deconstruct(out string! Name, out bool Passed, out int? StatusCode, out string? Message) -> void
+ScimKit.Testing.ScenarioStepResult.Equals(ScimKit.Testing.ScenarioStepResult? other) -> bool
+ScimKit.Testing.ScenarioStepResult.Message.get -> string?
+ScimKit.Testing.ScenarioStepResult.Message.init -> void
+ScimKit.Testing.ScenarioStepResult.Name.get -> string!
+ScimKit.Testing.ScenarioStepResult.Name.init -> void
+ScimKit.Testing.ScenarioStepResult.Passed.get -> bool
+ScimKit.Testing.ScenarioStepResult.Passed.init -> void
+ScimKit.Testing.ScenarioStepResult.ScenarioStepResult(string! Name, bool Passed, int? StatusCode, string? Message) -> void
+ScimKit.Testing.ScenarioStepResult.StatusCode.get -> int?
+ScimKit.Testing.ScenarioStepResult.StatusCode.init -> void
+ScimKit.Testing.ScimResponse<T>
+ScimKit.Testing.ScimResponse<T>.ContentType.get -> string?
+ScimKit.Testing.ScimResponse<T>.ContentType.init -> void
+ScimKit.Testing.ScimResponse<T>.Error.get -> ScimKit.ScimError?
+ScimKit.Testing.ScimResponse<T>.Error.init -> void
+ScimKit.Testing.ScimResponse<T>.ETag.get -> string?
+ScimKit.Testing.ScimResponse<T>.ETag.init -> void
+ScimKit.Testing.ScimResponse<T>.IsSuccessStatusCode.get -> bool
+ScimKit.Testing.ScimResponse<T>.Location.get -> string?
+ScimKit.Testing.ScimResponse<T>.Location.init -> void
+ScimKit.Testing.ScimResponse<T>.RawBody.get -> string?
+ScimKit.Testing.ScimResponse<T>.RawBody.init -> void
+ScimKit.Testing.ScimResponse<T>.Resource.get -> T?
+ScimKit.Testing.ScimResponse<T>.Resource.init -> void
+ScimKit.Testing.ScimResponse<T>.ScimResponse() -> void
+ScimKit.Testing.ScimResponse<T>.StatusCode.get -> int
+ScimKit.Testing.ScimResponse<T>.StatusCode.init -> void
+ScimKit.Testing.ScimScenarioRunner
+ScimKit.Testing.ScimTestClient
+ScimKit.Testing.ScimTestClient.BasePath.get -> string!
+ScimKit.Testing.ScimTestClient.CreateGroupAsync(ScimKit.ScimGroup! group, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.Testing.ScimResponse<ScimKit.ScimGroup!>!>!
+ScimKit.Testing.ScimTestClient.CreateGroupRawAsync(string! json, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.Testing.ScimResponse<ScimKit.ScimGroup!>!>!
+ScimKit.Testing.ScimTestClient.CreateUserAsync(ScimKit.ScimUser! user, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.Testing.ScimResponse<ScimKit.ScimUser!>!>!
+ScimKit.Testing.ScimTestClient.CreateUserRawAsync(string! json, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.Testing.ScimResponse<ScimKit.ScimUser!>!>!
+ScimKit.Testing.ScimTestClient.DeleteGroupAsync(string! id, string? ifMatch = null, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.Testing.ScimResponse<object!>!>!
+ScimKit.Testing.ScimTestClient.DeleteUserAsync(string! id, string? ifMatch = null, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.Testing.ScimResponse<object!>!>!
+ScimKit.Testing.ScimTestClient.GetGroupAsync(string! id, string? query = null, string? ifNoneMatch = null, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.Testing.ScimResponse<ScimKit.ScimGroup!>!>!
+ScimKit.Testing.ScimTestClient.GetUserAsync(string! id, string? query = null, string? ifNoneMatch = null, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.Testing.ScimResponse<ScimKit.ScimUser!>!>!
+ScimKit.Testing.ScimTestClient.ListGroupsAsync(string? query = null, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.Testing.ScimResponse<ScimKit.ScimListResponse<ScimKit.ScimGroup!>!>!>!
+ScimKit.Testing.ScimTestClient.ListUsersAsync(string? query = null, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.Testing.ScimResponse<ScimKit.ScimListResponse<ScimKit.ScimUser!>!>!>!
+ScimKit.Testing.ScimTestClient.PatchGroupAsync(string! id, System.Collections.Generic.IEnumerable<ScimKit.ScimPatchOperation!>! operations, string? ifMatch = null, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.Testing.ScimResponse<ScimKit.ScimGroup!>!>!
+ScimKit.Testing.ScimTestClient.PatchGroupRawAsync(string! id, string! json, string? ifMatch = null, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.Testing.ScimResponse<ScimKit.ScimGroup!>!>!
+ScimKit.Testing.ScimTestClient.PatchUserAsync(string! id, System.Collections.Generic.IEnumerable<ScimKit.ScimPatchOperation!>! operations, string? ifMatch = null, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.Testing.ScimResponse<ScimKit.ScimUser!>!>!
+ScimKit.Testing.ScimTestClient.PatchUserRawAsync(string! id, string! json, string? ifMatch = null, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.Testing.ScimResponse<ScimKit.ScimUser!>!>!
+ScimKit.Testing.ScimTestClient.ReplaceGroupAsync(string! id, ScimKit.ScimGroup! group, string? ifMatch = null, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.Testing.ScimResponse<ScimKit.ScimGroup!>!>!
+ScimKit.Testing.ScimTestClient.ReplaceUserAsync(string! id, ScimKit.ScimUser! user, string? ifMatch = null, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.Testing.ScimResponse<ScimKit.ScimUser!>!>!
+ScimKit.Testing.ScimTestClient.ScimTestClient(System.Net.Http.HttpClient! httpClient, string! tenantId, string! token, string! basePath = "/scim/v2") -> void
+ScimKit.Testing.ScimTestClient.SendRawAsync(System.Net.Http.HttpMethod! method, string! relativePath, string? jsonBody = null, string? contentType = "application/scim+json", string? ifMatch = null, string? ifNoneMatch = null, string? bearerToken = null, string? accept = null, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage!>!
+ScimKit.Testing.ScimTestClient.TenantId.get -> string!
+ScimKit.Testing.ScimTestClient.Token.get -> string!
+ScimKit.Testing.ScimTestingServiceCollectionExtensions
+ScimKit.Testing.ScimTestServer
+ScimKit.Testing.ScimTestServer.CreateAnonymousClient() -> System.Net.Http.HttpClient!
+ScimKit.Testing.ScimTestServer.CreateClient() -> ScimKit.Testing.ScimTestClient!
+ScimKit.Testing.ScimTestServer.CreateClient(string! tenantId) -> ScimKit.Testing.ScimTestClient!
+ScimKit.Testing.ScimTestServer.CreateClient(string! tenantId, string! token) -> ScimKit.Testing.ScimTestClient!
+ScimKit.Testing.ScimTestServer.DisposeAsync() -> System.Threading.Tasks.ValueTask
+ScimKit.Testing.ScimTestServer.Options.get -> ScimKit.AspNetCore.ScimKitOptions!
+ScimKit.Testing.ScimTestServer.Services.get -> System.IServiceProvider!
+ScimKit.Testing.ScimTestServer.Store.get -> ScimKit.Testing.InMemoryScimStore!
+ScimKit.Testing.ScimWebApplicationFactory<TEntryPoint>
+ScimKit.Testing.ScimWebApplicationFactory<TEntryPoint>.CreateScimClient() -> ScimKit.Testing.ScimTestClient!
+ScimKit.Testing.ScimWebApplicationFactory<TEntryPoint>.CreateScimClient(string! tenantId, string! token) -> ScimKit.Testing.ScimTestClient!
+ScimKit.Testing.ScimWebApplicationFactory<TEntryPoint>.OtherTenantId.get -> string!
+ScimKit.Testing.ScimWebApplicationFactory<TEntryPoint>.OtherToken.get -> string!
+ScimKit.Testing.ScimWebApplicationFactory<TEntryPoint>.ScimWebApplicationFactory(System.Action<ScimKit.AspNetCore.ScimKitOptions!>? configureOptions = null, string! tenantId = "test-tenant", string! token = "test-token-0123456789", string! otherTenantId = "other-tenant", string! otherToken = "other-token-0123456789") -> void
+ScimKit.Testing.ScimWebApplicationFactory<TEntryPoint>.Store.get -> ScimKit.Testing.InMemoryScimStore!
+ScimKit.Testing.ScimWebApplicationFactory<TEntryPoint>.TenantId.get -> string!
+ScimKit.Testing.ScimWebApplicationFactory<TEntryPoint>.Token.get -> string!
+static ScimKit.Testing.ScenarioStepResult.operator !=(ScimKit.Testing.ScenarioStepResult? left, ScimKit.Testing.ScenarioStepResult? right) -> bool
+static ScimKit.Testing.ScenarioStepResult.operator ==(ScimKit.Testing.ScenarioStepResult? left, ScimKit.Testing.ScenarioStepResult? right) -> bool
+static ScimKit.Testing.ScimScenarioRunner.RunEntraIdGroupMembershipAsync(ScimKit.Testing.ScimTestClient! client, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.Testing.ScenarioResult!>!
+static ScimKit.Testing.ScimScenarioRunner.RunEntraIdUserLifecycleAsync(ScimKit.Testing.ScimTestClient! client, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.Testing.ScenarioResult!>!
+static ScimKit.Testing.ScimScenarioRunner.RunGoogleWorkspaceUserLifecycleAsync(ScimKit.Testing.ScimTestClient! client, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.Testing.ScenarioResult!>!
+static ScimKit.Testing.ScimScenarioRunner.RunOktaGroupLifecycleAsync(ScimKit.Testing.ScimTestClient! client, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.Testing.ScenarioResult!>!
+static ScimKit.Testing.ScimScenarioRunner.RunOktaUserLifecycleAsync(ScimKit.Testing.ScimTestClient! client, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.Testing.ScenarioResult!>!
+static ScimKit.Testing.ScimScenarioRunner.RunTenantIsolationAsync(ScimKit.Testing.ScimTestClient! tenantA, ScimKit.Testing.ScimTestClient! tenantB, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.Testing.ScenarioResult!>!
+static ScimKit.Testing.ScimTestClient.BuildQuery(string? filter = null, int? startIndex = null, int? count = null, string? sortBy = null, string? sortOrder = null, string? attributes = null, string? excludedAttributes = null) -> string!
+static ScimKit.Testing.ScimTestingServiceCollectionExtensions.AddScimKitInMemoryStores(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static ScimKit.Testing.ScimTestServer.CreateAsync(System.Action<ScimKit.AspNetCore.ScimKitOptions!>? configureOptions = null, System.Action<Microsoft.Extensions.DependencyInjection.IServiceCollection!>? configureServices = null, string? basePath = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.Testing.ScimTestServer!>!

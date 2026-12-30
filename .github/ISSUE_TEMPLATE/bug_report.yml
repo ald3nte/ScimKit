@@ -1,0 +1,56 @@
+name: Bug report
+description: Report a reproducible defect in ScimKit (not a security vulnerability).
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not report security vulnerabilities here. Use GitHub private vulnerability reporting or see [SECURITY.md](https://github.com/ald3nte/ScimKit/blob/main/SECURITY.md).
+  - type: input
+    id: package
+    attributes:
+      label: Package and version
+      placeholder: "ScimKit.AspNetCore 1.0.0-preview.2"
+    validations:
+      required: true
+  - type: input
+    id: tfm
+    attributes:
+      label: Target framework and OS
+      placeholder: "net11.0 on Windows 11 / Ubuntu 24.04"
+    validations:
+      required: true
+  - type: dropdown
+    id: store
+    attributes:
+      label: Store
+      options:
+        - InMemory (ScimKit.Testing)
+        - EF Core / SQLite
+        - EF Core / SQL Server or PostgreSQL
+        - Custom store
+        - Not applicable
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal reproduction and actual vs expected behavior. Redact bearer tokens, tenant data and personal information.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or error response
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and tried the latest supported version.
+          required: true
+        - label: I removed all secrets, tenant data and PII from this report.
+          required: true

@@ -1,4 +1,8 @@
+using Microsoft.AspNetCore.Http;
+
 namespace ScimKit.AspNetCore;
+
+internal sealed record ScimBasePathMetadata(string BasePath);
 
 public static class ScimRequestTenant
 {
@@ -27,7 +31,8 @@ public static class ScimResourceLocation
         var scheme = string.IsNullOrEmpty(request.Scheme) ? "http" : request.Scheme;
         var host = request.Host.HasValue ? request.Host.Value : "localhost";
         var pathBase = request.PathBase.HasValue ? request.PathBase.Value!.TrimEnd('/') : string.Empty;
-        var basePath = string.IsNullOrEmpty(options.BasePath) ? string.Empty : options.BasePath;
+        var basePath = context.GetEndpoint()?.Metadata.GetMetadata<ScimBasePathMetadata>()?.BasePath ?? options.BasePath;
+        basePath = string.IsNullOrEmpty(basePath) ? string.Empty : basePath;
         return $"{scheme}://{host}{pathBase}{basePath}";
     }
 

@@ -58,7 +58,10 @@ public sealed class ScimVersionMismatchException : ScimException
 {
     public const string DefaultDetail = "Resource version does not match the supplied ETag.";
 
-    public ScimVersionMismatchException(string detail = DefaultDetail)
+    public ScimVersionMismatchException()
+        : this(DefaultDetail) { }
+
+    public ScimVersionMismatchException(string detail)
         : base(412, ScimErrorTypes.InvalidVers, detail) { }
 
     public ScimVersionMismatchException(Exception innerException)

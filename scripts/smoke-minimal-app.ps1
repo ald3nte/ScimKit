@@ -1,5 +1,9 @@
 #requires -Version 5.1
 # Smoke test for samples/ScimKit.MinimalApp. Windows PowerShell 5.1 compatible.
+param(
+    [string]$Dotnet = '',
+    [string]$Framework = 'net11.0'
+)
 $ErrorActionPreference = 'Stop'
 
 $script:passCount = 0
@@ -338,10 +342,20 @@ function Read-SharedText {
 }
 
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$dotnet = Join-Path $repoRoot '.dotnet\dotnet.exe'
+if ([string]::IsNullOrWhiteSpace($Dotnet)) {
+    $dotnet = Join-Path $repoRoot '.dotnet\dotnet.exe'
+}
+else {
+    $dotnetCommand = Get-Command $Dotnet -ErrorAction SilentlyContinue
+    $dotnet = if ($null -ne $dotnetCommand) { $dotnetCommand.Source } else { $Dotnet }
+}
+if ([string]::IsNullOrWhiteSpace($Framework)) {
+    Write-Host 'FAIL Framework must not be empty.'
+    exit 1
+}
 $projectDir = Join-Path $repoRoot 'samples\ScimKit.MinimalApp'
 $projectFile = Join-Path $projectDir 'ScimKit.MinimalApp.csproj'
-$dllPath = Join-Path $projectDir 'bin\Release\net11.0\ScimKit.MinimalApp.dll'
+$dllPath = Join-Path $projectDir ("bin\Release\" + $Framework + "\ScimKit.MinimalApp.dll")
 $curlCommand = Get-Command curl.exe -ErrorAction SilentlyContinue
 
 if (-not (Test-Path -LiteralPath $dotnet)) {
@@ -390,8 +404,8 @@ $rejectProc = $null
 $fatalError = $false
 
 try {
-    Write-Host 'Building ScimKit.MinimalApp (Release, net11.0)...'
-    & $dotnet build $projectFile -c Release -f net11.0 --nologo *> $buildLog
+    Write-Host ("Building ScimKit.MinimalApp (Release, " + $Framework + ")...")
+    & $dotnet build $projectFile -c Release -f $Framework --nologo *> $buildLog
     if ($LASTEXITCODE -ne 0) {
         if (Test-Path -LiteralPath $buildLog) {
             Get-Content -LiteralPath $buildLog

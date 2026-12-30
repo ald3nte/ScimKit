@@ -72,7 +72,10 @@ public sealed class InMemoryScimStore : IScimUserStore, IScimGroupStore, IScimAt
         }
     }
 
-    public Task<ScimUser> CreateAsync(ScimTenantContext tenant, ScimUser user, CancellationToken ct = default)
+    public Task<ScimUser> CreateAsync(ScimTenantContext tenant, ScimUser user) =>
+        CreateAsync(tenant, user, CancellationToken.None);
+
+    public Task<ScimUser> CreateAsync(ScimTenantContext tenant, ScimUser user, CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested();
         ArgumentNullException.ThrowIfNull(user);
@@ -99,7 +102,10 @@ public sealed class InMemoryScimStore : IScimUserStore, IScimGroupStore, IScimAt
         }
     }
 
-    public Task<ScimUser> ReplaceAsync(ScimTenantContext tenant, string id, ScimUser replacement, ScimVersionPrecondition precondition, CancellationToken ct = default)
+    public Task<ScimUser> ReplaceAsync(ScimTenantContext tenant, string id, ScimUser replacement, ScimVersionPrecondition precondition) =>
+        ReplaceAsync(tenant, id, replacement, precondition, CancellationToken.None);
+
+    public Task<ScimUser> ReplaceAsync(ScimTenantContext tenant, string id, ScimUser replacement, ScimVersionPrecondition precondition, CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested();
         ArgumentNullException.ThrowIfNull(replacement);
@@ -203,7 +209,10 @@ public sealed class InMemoryScimStore : IScimUserStore, IScimGroupStore, IScimAt
         }
     }
 
-    public Task<ScimGroup> CreateAsync(ScimTenantContext tenant, ScimGroup group, CancellationToken ct = default)
+    public Task<ScimGroup> CreateAsync(ScimTenantContext tenant, ScimGroup group) =>
+        CreateAsync(tenant, group, CancellationToken.None);
+
+    public Task<ScimGroup> CreateAsync(ScimTenantContext tenant, ScimGroup group, CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested();
         ArgumentNullException.ThrowIfNull(group);
@@ -233,7 +242,10 @@ public sealed class InMemoryScimStore : IScimUserStore, IScimGroupStore, IScimAt
         }
     }
 
-    public Task<ScimGroup> ReplaceAsync(ScimTenantContext tenant, string id, ScimGroup replacement, ScimVersionPrecondition precondition, CancellationToken ct = default)
+    public Task<ScimGroup> ReplaceAsync(ScimTenantContext tenant, string id, ScimGroup replacement, ScimVersionPrecondition precondition) =>
+        ReplaceAsync(tenant, id, replacement, precondition, CancellationToken.None);
+
+    public Task<ScimGroup> ReplaceAsync(ScimTenantContext tenant, string id, ScimGroup replacement, ScimVersionPrecondition precondition, CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested();
         ArgumentNullException.ThrowIfNull(replacement);

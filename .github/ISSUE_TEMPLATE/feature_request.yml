@@ -1,0 +1,42 @@
+name: Feature request
+description: Suggest an improvement or new capability for ScimKit.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do, and what blocks you today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the API or behavior you would like to see.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Core / models / filters / PATCH
+        - ASP.NET Core endpoints / auth
+        - EF Core stores
+        - Testing harness
+        - Provider compatibility (Entra ID / Okta / Google)
+        - Documentation / tooling
+        - Licensing / packaging
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and the documentation first.
+          required: true
+        - label: I understand this is a best-effort community request with no SLA.
+          required: true

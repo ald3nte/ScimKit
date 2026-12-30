@@ -5,6 +5,13 @@ namespace ScimKit.EntityFrameworkCore;
 
 internal static class ScimEfHelpers
 {
+    internal static string BinaryCollation(DbContext context) => context.Database.ProviderName switch
+    {
+        "Microsoft.EntityFrameworkCore.SqlServer" => "Latin1_General_100_BIN2",
+        "Npgsql.EntityFrameworkCore.PostgreSQL" => "C",
+        _ => "BINARY",
+    };
+
     public static DateTime ToUtc(DateTimeOffset value) => value.UtcDateTime;
 
     public static DateTimeOffset ToOffset(DateTime value) => new(DateTime.SpecifyKind(value, DateTimeKind.Utc));

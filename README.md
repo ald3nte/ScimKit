@@ -4,9 +4,21 @@
 
 ScimKit runs entirely in-process in your ASP.NET Core application. It ships a span-based SCIM filter parser (no regexes), an RFC 7644 PATCH engine with Entra ID / Okta compatibility, multi-tenant bearer authentication with token rotation, privacy-safe OpenTelemetry metrics/traces, EF Core stores with set-based group membership updates, and a testing harness with ready-made provisioner scenarios.
 
-> **License:** source-available dual license. **Free for individuals and non-commercial use** under the Community License; **commercial and company use requires a paid Commercial License**. See [License](#license) and [`LICENSE.md`](LICENSE.md).
+> **License:** source-available dual license. **Free for individuals and non-commercial use** under the Community License; **commercial and company use requires a paid Commercial License**. See [License](#license) and [`LICENSE.md`](https://github.com/ald3nte/ScimKit/blob/main/LICENSE.md).
 >
 > Status: **1.0.0-preview.2**. This is a pre-release; public APIs may still change before 1.0.0.
+
+## Project links
+
+- **Documentation:** https://scimkit.codeblinders.dev/
+- **NuGet packages:** [`ScimKit`](https://www.nuget.org/packages/ScimKit), [`ScimKit.AspNetCore`](https://www.nuget.org/packages/ScimKit.AspNetCore), [`ScimKit.EntityFrameworkCore`](https://www.nuget.org/packages/ScimKit.EntityFrameworkCore), [`ScimKit.Testing`](https://www.nuget.org/packages/ScimKit.Testing)
+- **Repository / issues:** [GitHub](https://github.com/ald3nte/ScimKit) · [Issues](https://github.com/ald3nte/ScimKit/issues)
+- **Security:** [SECURITY.md](https://github.com/ald3nte/ScimKit/blob/main/SECURITY.md) (report vulnerabilities privately)
+- **Support:** [SUPPORT.md](https://github.com/ald3nte/ScimKit/blob/main/SUPPORT.md)
+- **Contributing / CLA:** [CONTRIBUTING.md](https://github.com/ald3nte/ScimKit/blob/main/CONTRIBUTING.md) · [CLA.md](https://github.com/ald3nte/ScimKit/blob/main/CLA.md)
+- **Versioning and support policy:** [versioning-and-support.md](https://github.com/ald3nte/ScimKit/blob/main/docs/operations/versioning-and-support.md)
+- **Changelog:** [CHANGELOG.md](https://github.com/ald3nte/ScimKit/blob/main/CHANGELOG.md)
+- **License and pricing:** [License](https://github.com/ald3nte/ScimKit/blob/main/LICENSE.md) · [Pricing](https://scimkit.codeblinders.dev/pricing.html)
 
 ## Packages
 
@@ -170,14 +182,14 @@ For applications that already call `AddScimKit` and `MapScimKit`, `ScimWebApplic
 
 ## Minimal app sample
 
-`samples/ScimKit.MinimalApp` is a minimal SQLite-backed multi-provider host (`net10.0`/`net11.0`) with Entra ID, Okta and Google Workspace tenants side by side. `scripts/smoke-minimal-app.ps1` exercises all three tenants end to end without external accounts. Step-by-step integration runbooks live in `docs/integrations/`: [Entra ID](docs/integrations/entra-id.md), [Okta](docs/integrations/okta.md), and [Google Workspace](docs/integrations/google-workspace.md).
+`samples/ScimKit.MinimalApp` is a minimal SQLite-backed multi-provider host (`net10.0`/`net11.0`) with Entra ID, Okta and Google Workspace tenants side by side. `scripts/smoke-minimal-app.ps1` exercises all three tenants end to end without external accounts. Step-by-step integration runbooks live in `docs/integrations/`: [Entra ID](https://github.com/ald3nte/ScimKit/blob/main/docs/integrations/entra-id.md), [Okta](https://github.com/ald3nte/ScimKit/blob/main/docs/integrations/okta.md), and [Google Workspace](https://github.com/ald3nte/ScimKit/blob/main/docs/integrations/google-workspace.md).
 
 ## AOT and trimming
 
 - `ScimKit` and `ScimKit.AspNetCore` declare `IsAotCompatible=true`; build treats IL2xxx/IL3xxx warnings as errors.
 - Resource JSON uses reflection-free converters plus a `JsonSerializerContext`; discovery documents are built with `Utf8JsonWriter`/source-safe helpers.
 - HTTP endpoints are mapped with `RequestDelegate` overloads (no runtime delegate reflection).
-- `samples/ScimKit.SampleAot` is published with trimming/AOT in the verification pipeline (see [the build and operations checklist](docs/operations/release-checklist.md)).
+- `samples/ScimKit.SampleAot` is published with trimming/AOT in the verification pipeline (see [the build and operations checklist](https://github.com/ald3nte/ScimKit/blob/main/docs/operations/release-checklist.md)).
 - EF Core is not AOT-compatible.
 
 ## Benchmarks (indicative)
@@ -199,10 +211,11 @@ For applications that already call `AddScimKit` and `MapScimKit`, `ScimWebApplic
 ## Documentation
 
 - [Documentation website](https://scimkit.codeblinders.dev/) — landing page, quick start and protocol guides (GitHub Pages).
-- [Integration runbooks](docs/integrations/) — Entra ID, Okta and Google Workspace step-by-step setup.
-- [Architecture Decision Records](docs/architecture/adr/) — package layout, EF Core store model, filter engine, security, PATCH/ETag, AOT and testing.
-- [Build and operations checklist](docs/operations/release-checklist.md) — local verification, packaging and production operation notes.
-- [Benchmark snapshot](docs/operations/benchmark-snapshot.md) — indicative filter parser/evaluator measurements.
+- [Integration runbooks](https://github.com/ald3nte/ScimKit/tree/main/docs/integrations) — Entra ID, Okta and Google Workspace step-by-step setup.
+- [Architecture Decision Records](https://github.com/ald3nte/ScimKit/tree/main/docs/architecture/adr) — package layout, EF Core store model, filter engine, security, PATCH/ETag, AOT and testing.
+- [Build and operations checklist](https://github.com/ald3nte/ScimKit/blob/main/docs/operations/release-checklist.md) - local verification, packaging and production operation notes.
+- [Live provider compatibility evidence](https://github.com/ald3nte/ScimKit/blob/main/docs/operations/live-provider-evidence.md) - verified Entra ID, Okta and Google Workspace flows and explicitly unverified items.
+- [Benchmark snapshot](https://github.com/ald3nte/ScimKit/blob/main/docs/operations/benchmark-snapshot.md) — indicative filter parser/evaluator measurements.
 
 ## Repository layout
 
@@ -235,15 +248,15 @@ Local development uses the repository-local SDK pinned in `global.json` (`.NET S
 
 ScimKit uses a **dual-license** model:
 
-- **Community License** — free for individuals for personal, educational, hobby and non-commercial open-source use, plus a 30-day evaluation period in any organization (including a production pilot). See [`LICENSE-COMMUNITY.md`](LICENSE-COMMUNITY.md).
-- **Commercial License** — required for any business or organizational use, including internal business tools, client work and hosted/SaaS offerings. Commercial Standard is **$199/year per legal entity**; Commercial Enterprise starts from **$899/year**. See [`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md) and the [pricing page](https://scimkit.codeblinders.dev/pricing.html).
+- **Community License** — free for individuals for personal, educational, hobby and non-commercial open-source use, plus a 30-day evaluation period in any organization (including a production pilot). See [`LICENSE-COMMUNITY.md`](https://github.com/ald3nte/ScimKit/blob/main/LICENSE-COMMUNITY.md).
+- **Commercial License** — required for any business or organizational use, including internal business tools, client work and hosted/SaaS offerings. Commercial Standard is **$199/year per legal entity**; Commercial Enterprise starts from **$899/year**. See [`LICENSE-COMMERCIAL.md`](https://github.com/ald3nte/ScimKit/blob/main/LICENSE-COMMERCIAL.md) and the [pricing page](https://scimkit.codeblinders.dev/pricing.html).
 
 If you are unsure which license applies, business use requires the Commercial License. Individual developers and non-commercial open-source projects can use the Community License for free.
 
 | Plan | Price | Who / how it is used | Purchase / contact |
 |---|---|---|---|
-| **Community** | Free | Individuals: personal, educational, hobby and non-commercial open-source use; 30-day evaluation in any organization (including a production pilot) | Use under [`LICENSE-COMMUNITY.md`](LICENSE-COMMUNITY.md) |
+| **Community** | Free | Individuals: personal, educational, hobby and non-commercial open-source use; 30-day evaluation in any organization (including a production pilot) | Use under [`LICENSE-COMMUNITY.md`](https://github.com/ald3nte/ScimKit/blob/main/LICENSE-COMMUNITY.md) |
 | **Commercial Standard** | **$199 / year** per legal entity | Production business use, unlimited developers, updates and email support (initial response target 2 business days) | [Buy Commercial Standard](https://scimkit.codeblinders.dev/pricing.html) or contact `sales@codeblinders.dev` |
 | **Commercial Enterprise** | **From $899 / year** | Priority support (1 business day), multi-entity coverage, integration support and custom terms | [Contact sales](mailto:sales@codeblinders.dev) |
 
-Commercial licenses are annual (12 months) with a perpetual fallback for versions delivered during the paid term; the first purchase can be refunded within 14 days. See the [pricing page](https://scimkit.codeblinders.dev/pricing.html) and [`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md) for details. Licensor: CODE BLINDERS DAWID ALEJSKI, ul. Łódzka 103, 62-060 Witobel, Poland, NIP 7773396742. Purchases through Paddle checkout are processed by Paddle as merchant of record.
+Commercial licenses are annual (12 months) with a perpetual fallback for versions delivered during the paid term; the first purchase can be refunded within 14 days. See the [pricing page](https://scimkit.codeblinders.dev/pricing.html) and [`LICENSE-COMMERCIAL.md`](https://github.com/ald3nte/ScimKit/blob/main/LICENSE-COMMERCIAL.md) for details. Licensor: CODE BLINDERS DAWID ALEJSKI, ul. Łódzka 103, 62-060 Witobel, Poland, NIP 7773396742. Purchases through Paddle checkout are processed by Paddle as merchant of record.

@@ -388,8 +388,9 @@ public sealed class ScimEfCoreGroupStore<TContext> : IScimGroupStore, IScimAtomi
     private static string NormalizeMemberType(string? type) =>
         string.Equals(type, "Group", StringComparison.OrdinalIgnoreCase) ? "Group" : "User";
 
-    private static IQueryable<ScimGroupEntity> Sort(IQueryable<ScimGroupEntity> query, ScimQuery sort)
+    private IQueryable<ScimGroupEntity> Sort(IQueryable<ScimGroupEntity> query, ScimQuery sort)
     {
+        var collation = ScimEfHelpers.BinaryCollation(_db);
         var sortBy = sort.SortBy?.Trim();
         var descending = sort.SortDescending;
         if (string.IsNullOrEmpty(sortBy))
@@ -403,11 +404,11 @@ public sealed class ScimEfCoreGroupStore<TContext> : IScimGroupStore, IScimAtomi
         {
             "id" => descending ? query.OrderByDescending(group => group.Id) : query.OrderBy(group => group.Id),
             "displayname" => descending
-                ? query.OrderByDescending(group => group.DisplayNameNormalized).ThenBy(group => group.Id)
-                : query.OrderBy(group => group.DisplayNameNormalized).ThenBy(group => group.Id),
+                ? query.OrderByDescending(group => EF.Functions.Collate(group.DisplayNameNormalized, collation)).ThenBy(group => group.Id)
+                : query.OrderBy(group => EF.Functions.Collate(group.DisplayNameNormalized, collation)).ThenBy(group => group.Id),
             "externalid" => descending
-                ? query.OrderByDescending(group => group.ExternalIdNormalized).ThenBy(group => group.Id)
-                : query.OrderBy(group => group.ExternalIdNormalized).ThenBy(group => group.Id),
+                ? query.OrderBy(group => group.ExternalIdNormalized == null ? 1 : 0).ThenByDescending(group => EF.Functions.Collate(group.ExternalIdNormalized!, collation)).ThenBy(group => group.Id)
+                : query.OrderBy(group => group.ExternalIdNormalized == null ? 0 : 1).ThenBy(group => EF.Functions.Collate(group.ExternalIdNormalized!, collation)).ThenBy(group => group.Id),
             "meta.created" => descending
                 ? query.OrderByDescending(group => group.CreatedUtc).ThenBy(group => group.Id)
                 : query.OrderBy(group => group.CreatedUtc).ThenBy(group => group.Id),

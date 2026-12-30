@@ -1,0 +1,99 @@
+#nullable enable
+override ScimKit.EntityFrameworkCore.ScimDbContext.OnModelCreating(Microsoft.EntityFrameworkCore.ModelBuilder! modelBuilder) -> void
+ScimKit.EntityFrameworkCore.ScimDbContext
+ScimKit.EntityFrameworkCore.ScimDbContext.ScimDbContext(Microsoft.EntityFrameworkCore.DbContextOptions! options) -> void
+ScimKit.EntityFrameworkCore.ScimDbContext.ScimDbContext(Microsoft.EntityFrameworkCore.DbContextOptions<ScimKit.EntityFrameworkCore.ScimDbContext!>! options) -> void
+ScimKit.EntityFrameworkCore.ScimDbContext.ScimGroupMembers.get -> Microsoft.EntityFrameworkCore.DbSet<ScimKit.EntityFrameworkCore.ScimGroupMemberEntity!>!
+ScimKit.EntityFrameworkCore.ScimDbContext.ScimGroups.get -> Microsoft.EntityFrameworkCore.DbSet<ScimKit.EntityFrameworkCore.ScimGroupEntity!>!
+ScimKit.EntityFrameworkCore.ScimDbContext.ScimUsers.get -> Microsoft.EntityFrameworkCore.DbSet<ScimKit.EntityFrameworkCore.ScimUserEntity!>!
+ScimKit.EntityFrameworkCore.ScimEfCoreGroupStore<TContext>
+ScimKit.EntityFrameworkCore.ScimEfCoreGroupStore<TContext>.CreateAsync(ScimKit.ScimTenantContext! tenant, ScimKit.ScimGroup! group, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimGroup!>!
+ScimKit.EntityFrameworkCore.ScimEfCoreGroupStore<TContext>.DeleteAsync(ScimKit.ScimTenantContext! tenant, string! id, ScimKit.ScimVersionPrecondition! precondition, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+ScimKit.EntityFrameworkCore.ScimEfCoreGroupStore<TContext>.DeleteGroupWithMembershipsAsync(ScimKit.ScimTenantContext! tenant, string! groupId, ScimKit.ScimVersionPrecondition! precondition, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+ScimKit.EntityFrameworkCore.ScimEfCoreGroupStore<TContext>.DeleteUserWithMembershipsAsync(ScimKit.ScimTenantContext! tenant, string! userId, ScimKit.ScimVersionPrecondition! precondition, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+ScimKit.EntityFrameworkCore.ScimEfCoreGroupStore<TContext>.FindByDisplayNameAsync(ScimKit.ScimTenantContext! tenant, string! displayName, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimGroup?>!
+ScimKit.EntityFrameworkCore.ScimEfCoreGroupStore<TContext>.GetAsync(ScimKit.ScimTenantContext! tenant, string! id, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimGroup?>!
+ScimKit.EntityFrameworkCore.ScimEfCoreGroupStore<TContext>.GetGroupsForMemberAsync(ScimKit.ScimTenantContext! tenant, string! memberId, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<ScimKit.ScimMemberReference!>!>!
+ScimKit.EntityFrameworkCore.ScimEfCoreGroupStore<TContext>.QueryAsync(ScimKit.ScimTenantContext! tenant, ScimKit.ScimQuery! query, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimPage<ScimKit.ScimGroup!>!>!
+ScimKit.EntityFrameworkCore.ScimEfCoreGroupStore<TContext>.RemoveMemberFromAllGroupsAsync(ScimKit.ScimTenantContext! tenant, string! memberId, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+ScimKit.EntityFrameworkCore.ScimEfCoreGroupStore<TContext>.ReplaceAsync(ScimKit.ScimTenantContext! tenant, string! id, ScimKit.ScimGroup! replacement, ScimKit.ScimVersionPrecondition! precondition, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimGroup!>!
+ScimKit.EntityFrameworkCore.ScimEfCoreGroupStore<TContext>.ScimEfCoreGroupStore(TContext! db, System.TimeProvider? timeProvider = null) -> void
+ScimKit.EntityFrameworkCore.ScimEfCoreServiceCollectionExtensions
+ScimKit.EntityFrameworkCore.ScimEfCoreUserStore<TContext>
+ScimKit.EntityFrameworkCore.ScimEfCoreUserStore<TContext>.CreateAsync(ScimKit.ScimTenantContext! tenant, ScimKit.ScimUser! user, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimUser!>!
+ScimKit.EntityFrameworkCore.ScimEfCoreUserStore<TContext>.DeleteAsync(ScimKit.ScimTenantContext! tenant, string! id, ScimKit.ScimVersionPrecondition! precondition, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+ScimKit.EntityFrameworkCore.ScimEfCoreUserStore<TContext>.DeleteGroupWithMembershipsAsync(ScimKit.ScimTenantContext! tenant, string! groupId, ScimKit.ScimVersionPrecondition! precondition, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+ScimKit.EntityFrameworkCore.ScimEfCoreUserStore<TContext>.DeleteUserWithMembershipsAsync(ScimKit.ScimTenantContext! tenant, string! userId, ScimKit.ScimVersionPrecondition! precondition, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+ScimKit.EntityFrameworkCore.ScimEfCoreUserStore<TContext>.FindByUserNameAsync(ScimKit.ScimTenantContext! tenant, string! userName, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimUser?>!
+ScimKit.EntityFrameworkCore.ScimEfCoreUserStore<TContext>.GetAsync(ScimKit.ScimTenantContext! tenant, string! id, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimUser?>!
+ScimKit.EntityFrameworkCore.ScimEfCoreUserStore<TContext>.QueryAsync(ScimKit.ScimTenantContext! tenant, ScimKit.ScimQuery! query, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimPage<ScimKit.ScimUser!>!>!
+ScimKit.EntityFrameworkCore.ScimEfCoreUserStore<TContext>.ReplaceAsync(ScimKit.ScimTenantContext! tenant, string! id, ScimKit.ScimUser! replacement, ScimKit.ScimVersionPrecondition! precondition, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ScimKit.ScimUser!>!
+ScimKit.EntityFrameworkCore.ScimEfCoreUserStore<TContext>.ScimEfCoreUserStore(TContext! db, System.TimeProvider? timeProvider = null) -> void
+ScimKit.EntityFrameworkCore.ScimEfFilterTranslator
+ScimKit.EntityFrameworkCore.ScimGroupEntity
+ScimKit.EntityFrameworkCore.ScimGroupEntity.CreatedUtc.get -> System.DateTime
+ScimKit.EntityFrameworkCore.ScimGroupEntity.CreatedUtc.set -> void
+ScimKit.EntityFrameworkCore.ScimGroupEntity.DataJson.get -> string!
+ScimKit.EntityFrameworkCore.ScimGroupEntity.DataJson.set -> void
+ScimKit.EntityFrameworkCore.ScimGroupEntity.DisplayName.get -> string!
+ScimKit.EntityFrameworkCore.ScimGroupEntity.DisplayName.set -> void
+ScimKit.EntityFrameworkCore.ScimGroupEntity.DisplayNameNormalized.get -> string!
+ScimKit.EntityFrameworkCore.ScimGroupEntity.DisplayNameNormalized.set -> void
+ScimKit.EntityFrameworkCore.ScimGroupEntity.ExternalId.get -> string?
+ScimKit.EntityFrameworkCore.ScimGroupEntity.ExternalId.set -> void
+ScimKit.EntityFrameworkCore.ScimGroupEntity.ExternalIdNormalized.get -> string?
+ScimKit.EntityFrameworkCore.ScimGroupEntity.ExternalIdNormalized.set -> void
+ScimKit.EntityFrameworkCore.ScimGroupEntity.Id.get -> string!
+ScimKit.EntityFrameworkCore.ScimGroupEntity.Id.set -> void
+ScimKit.EntityFrameworkCore.ScimGroupEntity.LastModifiedUtc.get -> System.DateTime
+ScimKit.EntityFrameworkCore.ScimGroupEntity.LastModifiedUtc.set -> void
+ScimKit.EntityFrameworkCore.ScimGroupEntity.ScimGroupEntity() -> void
+ScimKit.EntityFrameworkCore.ScimGroupEntity.TenantId.get -> string!
+ScimKit.EntityFrameworkCore.ScimGroupEntity.TenantId.set -> void
+ScimKit.EntityFrameworkCore.ScimGroupEntity.Version.get -> string!
+ScimKit.EntityFrameworkCore.ScimGroupEntity.Version.set -> void
+ScimKit.EntityFrameworkCore.ScimGroupMemberEntity
+ScimKit.EntityFrameworkCore.ScimGroupMemberEntity.Display.get -> string?
+ScimKit.EntityFrameworkCore.ScimGroupMemberEntity.Display.set -> void
+ScimKit.EntityFrameworkCore.ScimGroupMemberEntity.GroupId.get -> string!
+ScimKit.EntityFrameworkCore.ScimGroupMemberEntity.GroupId.set -> void
+ScimKit.EntityFrameworkCore.ScimGroupMemberEntity.MemberId.get -> string!
+ScimKit.EntityFrameworkCore.ScimGroupMemberEntity.MemberId.set -> void
+ScimKit.EntityFrameworkCore.ScimGroupMemberEntity.MemberType.get -> string!
+ScimKit.EntityFrameworkCore.ScimGroupMemberEntity.MemberType.set -> void
+ScimKit.EntityFrameworkCore.ScimGroupMemberEntity.ScimGroupMemberEntity() -> void
+ScimKit.EntityFrameworkCore.ScimGroupMemberEntity.TenantId.get -> string!
+ScimKit.EntityFrameworkCore.ScimGroupMemberEntity.TenantId.set -> void
+ScimKit.EntityFrameworkCore.ScimModelBuilderExtensions
+ScimKit.EntityFrameworkCore.ScimUserEntity
+ScimKit.EntityFrameworkCore.ScimUserEntity.Active.get -> bool
+ScimKit.EntityFrameworkCore.ScimUserEntity.Active.set -> void
+ScimKit.EntityFrameworkCore.ScimUserEntity.CreatedUtc.get -> System.DateTime
+ScimKit.EntityFrameworkCore.ScimUserEntity.CreatedUtc.set -> void
+ScimKit.EntityFrameworkCore.ScimUserEntity.DataJson.get -> string!
+ScimKit.EntityFrameworkCore.ScimUserEntity.DataJson.set -> void
+ScimKit.EntityFrameworkCore.ScimUserEntity.DisplayName.get -> string?
+ScimKit.EntityFrameworkCore.ScimUserEntity.DisplayName.set -> void
+ScimKit.EntityFrameworkCore.ScimUserEntity.DisplayNameNormalized.get -> string?
+ScimKit.EntityFrameworkCore.ScimUserEntity.DisplayNameNormalized.set -> void
+ScimKit.EntityFrameworkCore.ScimUserEntity.ExternalId.get -> string?
+ScimKit.EntityFrameworkCore.ScimUserEntity.ExternalId.set -> void
+ScimKit.EntityFrameworkCore.ScimUserEntity.ExternalIdNormalized.get -> string?
+ScimKit.EntityFrameworkCore.ScimUserEntity.ExternalIdNormalized.set -> void
+ScimKit.EntityFrameworkCore.ScimUserEntity.Id.get -> string!
+ScimKit.EntityFrameworkCore.ScimUserEntity.Id.set -> void
+ScimKit.EntityFrameworkCore.ScimUserEntity.LastModifiedUtc.get -> System.DateTime
+ScimKit.EntityFrameworkCore.ScimUserEntity.LastModifiedUtc.set -> void
+ScimKit.EntityFrameworkCore.ScimUserEntity.ScimUserEntity() -> void
+ScimKit.EntityFrameworkCore.ScimUserEntity.TenantId.get -> string!
+ScimKit.EntityFrameworkCore.ScimUserEntity.TenantId.set -> void
+ScimKit.EntityFrameworkCore.ScimUserEntity.UserName.get -> string!
+ScimKit.EntityFrameworkCore.ScimUserEntity.UserName.set -> void
+ScimKit.EntityFrameworkCore.ScimUserEntity.UserNameNormalized.get -> string!
+ScimKit.EntityFrameworkCore.ScimUserEntity.UserNameNormalized.set -> void
+ScimKit.EntityFrameworkCore.ScimUserEntity.Version.get -> string!
+ScimKit.EntityFrameworkCore.ScimUserEntity.Version.set -> void
+static ScimKit.EntityFrameworkCore.ScimEfCoreServiceCollectionExtensions.AddScimKitEntityFrameworkCore<TContext>(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static ScimKit.EntityFrameworkCore.ScimEfFilterTranslator.TranslateGroup(ScimKit.Filter.ScimFilterNode! filter) -> System.Linq.Expressions.Expression<System.Func<ScimKit.EntityFrameworkCore.ScimGroupEntity!, bool>!>!
+static ScimKit.EntityFrameworkCore.ScimEfFilterTranslator.TranslateUser(ScimKit.Filter.ScimFilterNode! filter) -> System.Linq.Expressions.Expression<System.Func<ScimKit.EntityFrameworkCore.ScimUserEntity!, bool>!>!
+static ScimKit.EntityFrameworkCore.ScimModelBuilderExtensions.ApplyScimKitModel(this Microsoft.EntityFrameworkCore.ModelBuilder! modelBuilder) -> Microsoft.EntityFrameworkCore.ModelBuilder!

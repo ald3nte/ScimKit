@@ -8,8 +8,15 @@
   .\.dotnet\dotnet.exe build ScimKit.sln -c Release
   .\.dotnet\dotnet.exe test tests\ScimKit.Tests\ScimKit.Tests.csproj -c Release -f net10.0
   .\.dotnet\dotnet.exe test tests\ScimKit.Tests\ScimKit.Tests.csproj -c Release -f net11.0
-  .\.dotnet\dotnet.exe pack ScimKit.sln -c Release -o artifacts\packages --include-symbols -p:SymbolPackageFormat=snupkg
+  # Pack only the four library projects:
+  dotnet pack src\ScimKit\ScimKit.csproj -c Release --no-build -o artifacts\packages
+  dotnet pack src\ScimKit.AspNetCore\ScimKit.AspNetCore.csproj -c Release --no-build -o artifacts\packages
+  dotnet pack src\ScimKit.EntityFrameworkCore\ScimKit.EntityFrameworkCore.csproj -c Release --no-build -o artifacts\packages
+  dotnet pack src\ScimKit.Testing\ScimKit.Testing.csproj -c Release --no-build -o artifacts\packages
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify-packages.ps1 -PackageDirectory artifacts\packages
   ```
+
+- [ ] Run SQL provider tests in CI (`sql-providers` job) or locally with `SCIMKIT_TEST_SQLSERVER` and `SCIMKIT_TEST_POSTGRES` pointing to SQL Server 2022 and PostgreSQL 17 test databases.
 
 - [ ] AOT/trim publish sample: `dotnet publish samples\ScimKit.SampleAot -c Release -f net11.0 -r win-x64 --self-contained -o artifacts\aot` and smoke `/healthz`, `/scim/v2/ServiceProviderConfig`, `POST /Users`, filtered list, PATCH.
 - [ ] Run the minimal-app smoke test (all three tenant profiles): `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\smoke-minimal-app.ps1`.
@@ -20,7 +27,11 @@
   .\.dotnet\dotnet.exe run --project benchmarks\ScimKit.Benchmarks -c Release -f net10.0 -- --filter "*FilterParserBenchmarks*" --job short
   ```
 
-- [ ] Inspect `.nupkg` contents: README, `LICENSE.md`, `licenses/LICENSE-COMMUNITY.md`, `licenses/LICENSE-COMMERCIAL.md`, third-party notices, only intended assemblies, XML docs/symbols when enabled, and correct dependency versions (`EF Core 10.0.16` on `net10.0`, `11.0.1` on `net11.0`).
+- [ ] Inspect `.nupkg` contents: README, `LICENSE.md`, `licenses/LICENSE-COMMUNITY.md`, `licenses/LICENSE-COMMERCIAL.md`, third-party notices, `icon.png`, XML docs, only intended assemblies, symbols in `.snupkg`, and correct dependency versions (`EF Core 10.0.16` on `net10.0`, `11.0.1` on `net11.0`).
+
+### Package signing decision
+
+Packages published to nuget.org are repository-signed automatically by nuget.org. Author signing with a certificate is optional and is not required for the 1.0 release; no signing keys are stored in the repository or CI. If author signing is added later, it will use a separately managed certificate outside this repository.
 
 ## Release checklist
 

@@ -44,7 +44,7 @@ public abstract class StoreContractTests : IAsyncLifetime
         Meta = new ScimMeta { ResourceType = "hacked", Version = "W/\"client\"" },
     };
 
-    [Fact]
+    [SkippableFact]
     public async Task Crud_AssignsServerFields_AndIsolatesTenants()
     {
         var createdA = await Users.CreateAsync(TenantA, NewUser("shared@example.com", displayName: "Tenant A"));
@@ -80,7 +80,7 @@ public abstract class StoreContractTests : IAsyncLifetime
         Assert.NotNull(await Users.GetAsync(TenantA, createdA.Id!));
     }
 
-    [Fact]
+    [SkippableFact]
     public async Task Uniqueness_IsCaseInsensitivePerTenant()
     {
         var user = await Users.CreateAsync(TenantA, NewUser("alice@example.com"));
@@ -104,7 +104,7 @@ public abstract class StoreContractTests : IAsyncLifetime
         Assert.NotNull(await Groups.CreateAsync(TenantB, NewGroup("Admins")));
     }
 
-    [Fact]
+    [SkippableFact]
     public async Task Replace_AndDelete_EnforceVersions_PreserveCreated_AndPersistData()
     {
         var created = await Users.CreateAsync(TenantA, NewUser("version@example.com"));
@@ -144,7 +144,7 @@ public abstract class StoreContractTests : IAsyncLifetime
         Assert.Null(await Users.GetAsync(TenantA, created.Id!));
     }
 
-    [Fact]
+    [SkippableFact]
     public async Task GroupMemberships_AreDifferentiallyUpdated_AndTrackedPerTenant()
     {
         var u1 = await Users.CreateAsync(TenantA, NewUser("m1@example.com"));
@@ -180,7 +180,7 @@ public abstract class StoreContractTests : IAsyncLifetime
         Assert.Equal(u1.Id, Assert.Single(restored.Members!).Value);
     }
 
-    [Fact]
+    [SkippableFact]
     public async Task RemoveMemberFromAllGroups_RemovesMembershipsAndBumpsGroupVersions()
     {
         var u1 = await Users.CreateAsync(TenantA, NewUser("remove1@example.com"));
@@ -213,7 +213,7 @@ public abstract class StoreContractTests : IAsyncLifetime
         Assert.False(await Groups.DeleteAsync(TenantA, g1.Id!, ScimVersionPrecondition.None));
     }
 
-    [Fact]
+    [SkippableFact]
     public async Task Query_SupportsSupportedFiltersSortingAndPaging()
     {
         var first = await Users.CreateAsync(TenantA, NewUser("alice@example.com", active: true, displayName: "Alice Smith", externalId: "ext-1"));
@@ -296,7 +296,7 @@ public abstract class StoreContractTests : IAsyncLifetime
         _ = gc;
     }
 
-    [Fact]
+    [SkippableFact]
     public async Task Query_NonAsciiCaseInsensitive_ForDisplayNameAndExternalId()
     {
         var unicode = await Users.CreateAsync(TenantA, NewUser("unicode1@example.com", displayName: "Ünal Öztürk", externalId: "EXT-Ä"));
@@ -322,7 +322,7 @@ public abstract class StoreContractTests : IAsyncLifetime
         Assert.Equal([unicode.Id, plain.Id], sortedExternal.Items.Select(user => user.Id));
     }
 
-    [Fact]
+    [SkippableFact]
     public async Task Query_EmptyStringExternalId_BehavesAsAbsent()
     {
         var empty = await Users.CreateAsync(TenantA, NewUser("empty-ext@example.com", externalId: ""));
@@ -343,7 +343,7 @@ public abstract class StoreContractTests : IAsyncLifetime
         Assert.NotNull(present.Id);
     }
 
-    [Fact]
+    [SkippableFact]
     public async Task GroupReplace_PersistsDisplayAndTypeChangesForRetainedMembers()
     {
         var user = await Users.CreateAsync(TenantA, NewUser("retained@example.com"));
@@ -361,7 +361,7 @@ public abstract class StoreContractTests : IAsyncLifetime
         Assert.Equal("User", loadedMember.Type);
     }
 
-    [Fact]
+    [SkippableFact]
     public async Task AtomicDelete_RemovesMembershipsAndParentReferences_WithPrecondition()
     {
         var users = Assert.IsAssignableFrom<IScimAtomicStore>(Users);
@@ -392,7 +392,7 @@ public abstract class StoreContractTests : IAsyncLifetime
         Assert.False(await groups.DeleteGroupWithMembershipsAsync(TenantA, "missing", ScimVersionPrecondition.None));
     }
 
-    [Fact]
+    [SkippableFact]
     public async Task ReturnedAndInputObjects_AreIsolatedFromStoredState()
     {
         var input = NewUser("clone@example.com");

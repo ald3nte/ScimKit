@@ -130,9 +130,11 @@ public sealed class ScimKitOptions
             throw new ArgumentException($"Tenant '{tenantId}' is already configured.", nameof(tenantId));
         }
 
-        foreach (var token in tokens)
+        var normalizedTokens = new string[tokens.Length];
+        for (var index = 0; index < tokens.Length; index++)
         {
-            if (string.IsNullOrWhiteSpace(token))
+            var token = tokens[index]?.Trim();
+            if (string.IsNullOrEmpty(token))
             {
                 throw new ArgumentException("Tenant bearer tokens must not be empty.", nameof(tokens));
             }
@@ -141,9 +143,11 @@ public sealed class ScimKitOptions
             {
                 throw new ArgumentException("A bearer token cannot be assigned to more than one tenant.", nameof(tokens));
             }
+
+            normalizedTokens[index] = token;
         }
 
-        _tenants.Add(new ScimTenant(tenantId, tokens.ToArray(), patchDialect));
+        _tenants.Add(new ScimTenant(tenantId, normalizedTokens, patchDialect));
         return this;
     }
 }
@@ -174,7 +178,7 @@ public sealed class ScimTenant
 
     public string Id { get; }
 
-    public IReadOnlyList<string> Tokens { get; }
+    internal IReadOnlyList<string> Tokens { get; }
 
     public ScimPatchDialect PatchDialect { get; }
 }
