@@ -6,7 +6,7 @@ ScimKit runs entirely in-process in your ASP.NET Core application. It ships a sp
 
 > **License:** source-available dual license. **Free for individuals and non-commercial use** under the Community License; **commercial and company use requires a paid Commercial License**. See [License](#license) and [`LICENSE.md`](LICENSE.md).
 >
-> Status: **1.0.0-preview.1**. This is a pre-release; public APIs may still change before 1.0.0.
+> Status: **1.0.0-preview.2**. This is a pre-release; public APIs may still change before 1.0.0.
 
 ## Packages
 
