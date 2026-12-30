@@ -7,7 +7,6 @@
     <Deterministic>true</Deterministic>
     <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
     <VersionPrefix>1.0.0</VersionPrefix>
-    <VersionSuffix>preview.2</VersionSuffix>
     <Authors>ScimKit Contributors</Authors>
     <Company>CODE BLINDERS DAWID ALEJSKI</Company>
     <Product>ScimKit</Product>

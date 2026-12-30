@@ -6,7 +6,7 @@ ScimKit runs entirely in-process in your ASP.NET Core application. It ships a sp
 
 > **License:** source-available dual license. **Free for individuals and non-commercial use** under the Community License; **commercial and company use requires a paid Commercial License**. See [License](#license) and [`LICENSE.md`](https://github.com/ald3nte/ScimKit/blob/main/LICENSE.md).
 >
-> Status: **1.0.0-preview.2**. This is a pre-release; public APIs may still change before 1.0.0.
+> Status: **1.0.0** (stable). Targets `net10.0` and `net11.0`; see [Versioning and support policy](https://github.com/ald3nte/ScimKit/blob/main/docs/operations/versioning-and-support.md).
 
 ## Project links
 
@@ -134,7 +134,7 @@ Schema and behavior notes:
 - Case-insensitive string filters/sorts use pre-normalized columns computed in .NET with `ToLowerInvariant()` (`UserNameNormalized`, `DisplayNameNormalized`, `ExternalIdNormalized`). This keeps Unicode (non-ASCII) filtering correct on SQLite, SQL Server and PostgreSQL instead of relying on SQL `LOWER()`/`LIKE` ASCII semantics. Ordinal `sortBy` ordering uses provider binary collations (`BINARY` on SQLite, `Latin1_General_100_BIN2` on SQL Server, `C` on PostgreSQL).
 - Group membership replacement loads only lightweight member projections (`MemberId`, `MemberType`, `Display`) with `AsNoTracking()` and never attaches the collection to the change tracker. Removals use `ExecuteDeleteAsync`; retained members whose `display`/`type` changed (e.g. after a user rename) are persisted with `ExecuteUpdateAsync`; new members are inserted. Replacing members with an empty list issues one set-based delete without loading IDs.
 - Membership changes and transactional resource deletes run inside `Database.CreateExecutionStrategy()`, so consumers using retry-on-failure execution strategies (for example SQL Server `EnableRetryOnFailure()`) are supported. Each retry starts with `ChangeTracker.Clear()` so entities are reloaded and post-save state is not reused. ScimKit stores expect a scoped per-request `DbContext`; if you reuse one context for unrelated tracked writes around a store call, those tracked entities will be detached by the clear.
-- Preview schema note: if you created a database from an earlier ScimKit preview build, add a migration for the normalized columns (`DisplayNameNormalized`, `ExternalIdNormalized` on `ScimUsers`; `ExternalIdNormalized` on `ScimGroups`) and backfill them with `ToLowerInvariant()` values before relying on case-insensitive filters/sorts.
+- Schema note: if you created a database from an earlier pre-1.0 ScimKit preview build, add a migration for the normalized columns (`DisplayNameNormalized`, `ExternalIdNormalized` on `ScimUsers`; `ExternalIdNormalized` on `ScimGroups`) and backfill them with `ToLowerInvariant()` values before relying on case-insensitive filters/sorts.
 - Deleting a user or group also cleans up group memberships/parent references in the **same transaction** through `IScimAtomicStore` (implemented by the EF Core and in-memory stores). A failed cleanup rolls the delete back.
 - `DataJson` stores the canonical SCIM resource (excluding members, `meta` and `password`); indexed columns are authoritative and overlaid on reads.
 - EF Core does not claim Native AOT compatibility.
@@ -217,6 +217,7 @@ For applications that already call `AddScimKit` and `MapScimKit`, `ScimWebApplic
 - [Build and operations checklist](https://github.com/ald3nte/ScimKit/blob/main/docs/operations/release-checklist.md) - local verification, packaging and production operation notes.
 - [Live provider compatibility evidence](https://github.com/ald3nte/ScimKit/blob/main/docs/operations/live-provider-evidence.md) - verified Entra ID, Okta and Google Workspace flows and explicitly unverified items.
 - [Benchmark snapshot](https://github.com/ald3nte/ScimKit/blob/main/docs/operations/benchmark-snapshot.md) — indicative filter parser/evaluator measurements.
+- [1.0.0 release evidence](https://github.com/ald3nte/ScimKit/blob/main/docs/operations/release-evidence-1.0.0.md) — verification results, SQL provider matrix, live Paddle E2E test and release checks.
 
 ## Repository layout
 

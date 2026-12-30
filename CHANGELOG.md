@@ -2,7 +2,7 @@
 
 All notable changes to ScimKit are documented here. The format follows Keep a Changelog and the project uses Semantic Versioning.
 
-## [1.0.0-preview.2] - 2026-12-30
+## [1.0.0] - 2026-12-30
 
 ### Added
 - Dual-license model: Community License for individuals and non-commercial use, Commercial License for business and production use. Added `LICENSE.md`, `LICENSE-COMMUNITY.md`, `LICENSE-COMMERCIAL.md`, `CLA.md`, `CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md`, `CODE_OF_CONDUCT.md` and `THIRD-PARTY-NOTICES.md`.
@@ -29,11 +29,14 @@ All notable changes to ScimKit are documented here. The format follows Keep a Ch
 - Added PublicApiAnalyzers with shipped/unshipped API baselines, SourceLink, deterministic symbol packages (`.snupkg`), package validation and NuGet audit policy.
 - CI matrix expanded to Windows/Linux, `net10.0`/`net11.0`, SQL Server 2022 and PostgreSQL 17 provider tests, package content/consumer verification, dependency review, CodeQL and Dependabot.
 - Added `scripts/verify-packages.ps1` and `scripts/verify-consumer.ps1`; verification builds a fresh consumer host against the local package feed on both target frameworks.
+- Added DocFX API reference generation (`docs/docfx.json`) published at `https://scimkit.codeblinders.dev/docs/api/` and validated in CI.
+- Verified Paddle Live checkout, webhook handling, license issuance, Resend email delivery and D1 registration end to end with a zero-value live test transaction; the temporary test price and discount were archived and the worker restored to the standard annual price.
 
 ### Known limitations
 - No `/Bulk`, no custom schema persistence, EF Core supports only documented indexed filter/sort attributes, no bundled migrations, no rate limiting.
 - EF Core is tested against SQLite, SQL Server 2022 and PostgreSQL 17 on `net10.0` and `net11.0` (schema and operations; ScimKit does not ship provider migrations). Other relational providers are not covered by the CI matrix.
 - Entra ID group provisioning (requires Entra ID P1 or higher) and Okta Push Groups were not exercised live; see `docs/operations/live-provider-evidence.md`.
+- XML documentation is generated for all packages and the API reference is published, but some advanced public members do not yet have individual XML doc comments; `CS1591` remains suppressed and documentation coverage will improve in 1.x updates.
 
 ## [1.0.0-preview.1] - 2026-12-28
 
