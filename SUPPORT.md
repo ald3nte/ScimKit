@@ -1,6 +1,6 @@
 # Support
 
-## Community support (free)
+## Free support (Small Business License)
 
 - GitHub Issues: bug reports and feature requests (see templates).
 - Best effort, no response-time guarantee.

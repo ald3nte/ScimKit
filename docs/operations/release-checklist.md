@@ -14,6 +14,7 @@
   dotnet pack src\ScimKit.EntityFrameworkCore\ScimKit.EntityFrameworkCore.csproj -c Release --no-build -o artifacts\packages
   dotnet pack src\ScimKit.Testing\ScimKit.Testing.csproj -c Release --no-build -o artifacts\packages
   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify-packages.ps1 -PackageDirectory artifacts\packages
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify-legal-metadata.ps1
   ```
 
 - [ ] Run SQL provider tests in CI (`sql-providers` job) or locally with `SCIMKIT_TEST_SQLSERVER` and `SCIMKIT_TEST_POSTGRES` pointing to SQL Server 2022 and PostgreSQL 17 test databases.
@@ -27,7 +28,7 @@
   .\.dotnet\dotnet.exe run --project benchmarks\ScimKit.Benchmarks -c Release -f net10.0 -- --filter "*FilterParserBenchmarks*" --job short
   ```
 
-- [ ] Inspect `.nupkg` contents: README, `LICENSE.md`, `licenses/LICENSE-COMMUNITY.md`, `licenses/LICENSE-COMMERCIAL.md`, third-party notices, `icon.png`, XML docs, only intended assemblies, symbols in `.snupkg`, and correct dependency versions (`EF Core 10.0.16` on `net10.0`, `11.0.1` on `net11.0`).
+- [ ] Inspect `.nupkg` contents: README, `LICENSE.md`, `licenses/LICENSE-SMALL-BUSINESS.md`, `licenses/LICENSE-COMMERCIAL.md`, third-party notices, `icon.png`, XML docs, only intended assemblies, symbols in `.snupkg`, and correct dependency versions (`EF Core 10.0.16` on `net10.0`, `11.0.1` on `net11.0`).
 
 ### Package signing decision
 

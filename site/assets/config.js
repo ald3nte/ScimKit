@@ -15,10 +15,10 @@ window.SCIMKIT_CONFIG = {
     clientToken: "live_7ff91de75deba7054ba3b8bed69", // Paddle client-side token (test_... or live_...)
     priceId: "pri_01mb3kgs3wbn2q7b96nv6pxt6c" // ScimKit Commercial Standard $199/year (Paddle price ID)
   },
-  termsVersion: "2026-12-30",
-  licenseVersion: "2026-12-30",
-  termsHash: "d331b529788a35e61f82a3feea39a5def716515f640a9c76d5ec668341edc25e",
-  licenseHash: "d0bd558d03158c57ecbc857744088c0b15e4c305e42d99cc013a5c3e7a8ea077",
+  termsVersion: "2027-01-01",
+  licenseVersion: "2027-01-01",
+  termsHash: "5fc8ee3cacf8b1c421cd98f532353f8202ddb7b98c24853c932a2ca323fef334",
+  licenseHash: "5760b25f566a1e4de41d5319442f385d03862c8458e7776d36566a265e2bdacf",
   salesEmail: "sales@codeblinders.dev",
   supportEmail: "support@codeblinders.dev"
 };

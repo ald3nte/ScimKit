@@ -20,6 +20,10 @@ During the `1.0.x` line, releases contain only fixes, security updates, dependen
 
 Behavior changes that could surprise existing consumers are opt-in where practical, using a new option or mode with the previous behavior preserved until the next major release.
 
+## Licensing and versions
+
+License terms are attached to each published version. Version 1.0.0 remains under its original license terms; version 1.1.0 uses the Small Business License (free below USD 1,000,000 Annual Gross Revenue) and the Commercial License. See [LICENSE.md](../../LICENSE.md) for the current overview.
+
 ## Target frameworks
 
 ScimKit targets:
@@ -33,7 +37,7 @@ ScimKit targets:
 
 - Security fixes are provided for the latest stable minor line and for recently published prior minor lines on a best-effort basis.
 - Pre-release versions receive fixes only through a newer pre-release or the next stable release.
-- Community support is provided through GitHub Issues and is best effort, with no response-time guarantee.
+- Free/Small Business support is provided through GitHub Issues and is best effort, with no response-time guarantee.
 - Commercial license holders receive email support according to their license tier; see [`SUPPORT.md`](../../SUPPORT.md).
 
 ## Deprecation policy

@@ -3,15 +3,20 @@ ScimKit Commercial License
 
 Copyright (c) 2026 CODE BLINDERS DAWID ALEJSKI. All rights reserved.
 
-License version: 2026-12-30
-Effective date: 2026-12-30
+License version: 2027-01-01
+Effective date: 2027-01-01
 
 This Commercial License is granted by Dawid Alejski, operating under the
 business name CODE BLINDERS DAWID ALEJSKI, ul. Łódzka 103, 62-060 Witobel,
 Poland, NIP 7773396742 (the "Licensor"), to the person or legal entity
 identified in the applicable purchase confirmation, license certificate or
 Enterprise Order Form (the "Licensed Entity" or "Licensee") that has paid the
-applicable commercial fee. These terms apply unless a separately signed
+applicable commercial fee. This Commercial License is available to any
+organization. Organizations whose Annual Gross Revenue is at or above USD
+1,000,000 (calculated as described in the Small Business License) require a
+Commercial License; eligible smaller organizations may use the Small Business
+License (see LICENSE-SMALL-BUSINESS.md) or may purchase this Commercial
+License voluntarily. These terms apply unless a separately signed
 written agreement states otherwise. If this Commercial License and an
 Enterprise Order Form conflict, the Order Form prevails for that Enterprise
 transaction.

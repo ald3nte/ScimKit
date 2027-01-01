@@ -86,6 +86,9 @@ jobs:
         run: |
           dotnet restore ScimKit.sln
           dotnet build ScimKit.sln -c Release --no-restore
+      - name: Verify legal metadata
+        shell: pwsh
+        run: pwsh -NoProfile -File scripts/verify-legal-metadata.ps1
       - name: Pack the four library projects
         run: |
           mkdir -p artifacts/packages

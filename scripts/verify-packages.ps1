@@ -21,7 +21,7 @@ $packages = @(
 )
 $expectedRootAssets = @(
     'LICENSE.md',
-    'licenses/LICENSE-COMMUNITY.md',
+    'licenses/LICENSE-SMALL-BUSINESS.md',
     'licenses/LICENSE-COMMERCIAL.md',
     'README.md',
     'icon.png',

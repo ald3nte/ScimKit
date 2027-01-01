@@ -2,7 +2,7 @@
 
 ScimKit includes or depends on the following third-party software. These
 components are governed by their own licenses, independent of ScimKit's
-Community/Commercial dual license.
+Small Business/Commercial dual license.
 
 ## Microsoft.EntityFrameworkCore
 

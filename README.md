@@ -4,9 +4,9 @@
 
 ScimKit runs entirely in-process in your ASP.NET Core application. It ships a span-based SCIM filter parser (no regexes), an RFC 7644 PATCH engine with Entra ID / Okta compatibility, multi-tenant bearer authentication with token rotation, privacy-safe OpenTelemetry metrics/traces, EF Core stores with set-based group membership updates, and a testing harness with ready-made provisioner scenarios.
 
-> **License:** source-available dual license. **Free for individuals and non-commercial use** under the Community License; **commercial and company use requires a paid Commercial License**. See [License](#license) and [`LICENSE.md`](https://github.com/ald3nte/ScimKit/blob/main/LICENSE.md).
+> **License:** source-available dual license (not OSI open source). **Free** under the Small Business License for individuals and for organizations with Annual Gross Revenue **below USD 1,000,000** (including commercial production); **Commercial License required at or above USD 1,000,000**. See [License](#license) and [`LICENSE.md`](https://github.com/ald3nte/ScimKit/blob/main/LICENSE.md).
 >
-> Status: **1.0.0** (stable). Targets `net10.0` and `net11.0`; see [Versioning and support policy](https://github.com/ald3nte/ScimKit/blob/main/docs/operations/versioning-and-support.md).
+> Status: **1.1.0** (stable). Targets `net10.0` and `net11.0`; see [Versioning and support policy](https://github.com/ald3nte/ScimKit/blob/main/docs/operations/versioning-and-support.md).
 
 ## Project links
 
@@ -217,7 +217,8 @@ For applications that already call `AddScimKit` and `MapScimKit`, `ScimWebApplic
 - [Build and operations checklist](https://github.com/ald3nte/ScimKit/blob/main/docs/operations/release-checklist.md) - local verification, packaging and production operation notes.
 - [Live provider compatibility evidence](https://github.com/ald3nte/ScimKit/blob/main/docs/operations/live-provider-evidence.md) - verified Entra ID, Okta and Google Workspace flows and explicitly unverified items.
 - [Benchmark snapshot](https://github.com/ald3nte/ScimKit/blob/main/docs/operations/benchmark-snapshot.md) — indicative filter parser/evaluator measurements.
-- [1.0.0 release evidence](https://github.com/ald3nte/ScimKit/blob/main/docs/operations/release-evidence-1.0.0.md) — verification results, SQL provider matrix, live Paddle E2E test and release checks.
+- [1.1.0 release evidence](https://github.com/ald3nte/ScimKit/blob/main/docs/operations/release-evidence-1.1.0.md) — license model, verification results, SQL provider matrix and release checks.
+- [1.0.0 release evidence](https://github.com/ald3nte/ScimKit/blob/main/docs/operations/release-evidence-1.0.0.md) — prior stable release evidence and live Paddle E2E test.
 
 ## Repository layout
 
@@ -248,17 +249,16 @@ Local development uses the repository-local SDK pinned in `global.json` (`.NET S
 
 ## License
 
-ScimKit uses a **dual-license** model:
+ScimKit uses a **source-available dual-license** model (not OSI open source):
 
-- **Community License** — free for individuals for personal, educational, hobby and non-commercial open-source use, plus a 30-day evaluation period in any organization (including a production pilot). See [`LICENSE-COMMUNITY.md`](https://github.com/ald3nte/ScimKit/blob/main/LICENSE-COMMUNITY.md).
-- **Commercial License** — required for any business or organizational use, including internal business tools, client work and hosted/SaaS offerings. Commercial Standard is **$199/year per legal entity**; Commercial Enterprise starts from **$899/year**. See [`LICENSE-COMMERCIAL.md`](https://github.com/ald3nte/ScimKit/blob/main/LICENSE-COMMERCIAL.md) and the [pricing page](https://scimkit.codeblinders.dev/pricing.html).
+- **Small Business License (free)** — for natural persons (personal, educational, hobby, non-commercial research and non-commercial open source) and for any company or other legal entity, together with its Affiliates, whose **Annual Gross Revenue is below USD 1,000,000**, including commercial production use. Also includes a 30-day evaluation period in any organization (including a production pilot). See [`LICENSE-SMALL-BUSINESS.md`](https://github.com/ald3nte/ScimKit/blob/main/LICENSE-SMALL-BUSINESS.md).
+- **Commercial License (paid)** — required for organizations with Annual Gross Revenue **at or above USD 1,000,000**, and available voluntarily to smaller organizations that want a certificate, support, updates or Enterprise terms. Commercial Standard is **$199/year per legal entity**; Commercial Enterprise starts from **$899/year**. See [`LICENSE-COMMERCIAL.md`](https://github.com/ald3nte/ScimKit/blob/main/LICENSE-COMMERCIAL.md) and the [pricing page](https://scimkit.codeblinders.dev/pricing.html).
 
-If you are unsure which license applies, business use requires the Commercial License. Individual developers and non-commercial open-source projects can use the Community License for free.
+If you are unsure which license applies, an organization at or above USD 1,000,000 Annual Gross Revenue requires the Commercial License.
 
 | Plan | Price | Who / how it is used | Purchase / contact |
 |---|---|---|---|
-| **Community** | Free | Individuals: personal, educational, hobby and non-commercial open-source use; 30-day evaluation in any organization (including a production pilot) | Use under [`LICENSE-COMMUNITY.md`](https://github.com/ald3nte/ScimKit/blob/main/LICENSE-COMMUNITY.md) |
-| **Commercial Standard** | **$199 / year** per legal entity | Production business use, unlimited developers, updates and email support (initial response target 2 business days) | [Buy Commercial Standard](https://scimkit.codeblinders.dev/pricing.html) or contact `sales@codeblinders.dev` |
+| **Small Business** | Free | Individuals; organizations with Annual Gross Revenue below USD 1,000,000 (including commercial production use); 30-day evaluation in any organization (including a production pilot) | Use under [`LICENSE-SMALL-BUSINESS.md`](https://github.com/ald3nte/ScimKit/blob/main/LICENSE-SMALL-BUSINESS.md) |
+| **Commercial Standard** | **$199 / year** per legal entity | Required at or above USD 1,000,000 Annual Gross Revenue; optional below. Unlimited developers, updates and email support (initial response target 2 business days) | [Buy Commercial Standard](https://scimkit.codeblinders.dev/pricing.html) or contact `sales@codeblinders.dev` |
 | **Commercial Enterprise** | **From $899 / year** | Priority support (1 business day), multi-entity coverage, integration support and custom terms | [Contact sales](mailto:sales@codeblinders.dev) |
-
 Commercial licenses are annual (12 months) with a perpetual fallback for versions delivered during the paid term; the first purchase can be refunded within 14 days. See the [pricing page](https://scimkit.codeblinders.dev/pricing.html) and [`LICENSE-COMMERCIAL.md`](https://github.com/ald3nte/ScimKit/blob/main/LICENSE-COMMERCIAL.md) for details. Licensor: CODE BLINDERS DAWID ALEJSKI, ul. Łódzka 103, 62-060 Witobel, Poland, NIP 7773396742. Purchases through Paddle checkout are processed by Paddle as merchant of record.

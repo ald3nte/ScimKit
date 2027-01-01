@@ -2,6 +2,13 @@
 
 All notable changes to ScimKit are documented here. The format follows Keep a Changelog and the project uses Semantic Versioning.
 
+## [1.1.0] - 2027-01-01
+
+### Changed
+- Replaced the non-commercial Community License with the free **Small Business License**: free for individuals and for organizations with Annual Gross Revenue below USD 1,000,000 (consolidated with affiliates), including commercial production use; a 30-day evaluation remains available for any organization.
+- The Commercial License is required for organizations with Annual Gross Revenue at or above USD 1,000,000 and remains available voluntarily to smaller organizations. Commercial Standard stays at $199/year per legal entity; Commercial Enterprise starts from $899/year.
+- Updated website pricing, FAQ, Terms of Service, checkout acceptance metadata and license files to version 2027-01-01. Packages include `LICENSE-SMALL-BUSINESS.md` (replacing `LICENSE-COMMUNITY.md`).
+- No public API or behavioral changes; all four packages are versioned 1.1.0. Version 1.0.0 remains available under its original license terms and is superseded by 1.1.0.
 ## [1.0.0] - 2026-12-30
 
 ### Added
